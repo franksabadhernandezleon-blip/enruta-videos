@@ -11,7 +11,7 @@ tools/
 exports
 
 # Temporales y proyectos locales previos (no subir al repo de HyperFrames)
-assets/
+/assets/
 mg_pwa/
 pip_ref/
 viral/

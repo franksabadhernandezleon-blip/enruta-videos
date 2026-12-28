@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:03,440
+¿Tienes moto y quieres más carreras y entregas?
+
+2
+00:00:03,440 --> 00:00:04,920
+Escucha esto.
+
+3
+00:00:04,920 --> 00:00:07,780
+Deja de esperar en una esquina sin saber qué sale.
+
+4
+00:00:07,780 --> 00:00:11,740
+Con Enruta recibes mototaxi y delivery directo.
+
+5
+00:00:11,740 --> 00:00:15,320
+Tú ves la ruta, la tarifa clara y cuándo conectarte.
+
+6
+00:00:15,320 --> 00:00:17,800
+Cero rodeos, todo desde la app.
+
+7
+00:00:17,800 --> 00:00:21,440
+Ve al enlace que te dejé en la descripción:
+
+8
+00:00:21,440 --> 00:00:25,040
+instala Enruta (PWA) desde la web y activa tu cuenta.
+
+9
+00:00:25,040 --> 00:00:26,680
+Nos vemos en la calle.
+
+10
+00:00:26,680 --> 00:00:30,050
+Entra al link y activa tu primera ruta · @enruta58
