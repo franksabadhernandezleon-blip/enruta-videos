@@ -41,22 +41,30 @@ jobs:
             libxdamage1 libxfixes3 libxrandr2 libgbm1 \
             libpango-1.0-0 libcairo2 libasound2t64
 
-      - name: Cachear navegador de HyperFrames
+      - name: Cachear navegadores (HyperFrames y Playwright)
         uses: actions/cache@v4
         with:
           path: |
             ~/.cache/hyperframes
+            ~/.cache/ms-playwright
           key: hf-browser-${{ runner.os }}-${{ hashFiles('package-lock.json', 'package.json') }}
 
       - name: Instalar dependencias del proyecto
         run: npm ci --no-audit --no-fund
 
-      - name: Asegurar Chromium de HyperFrames y verificar entorno
+      - name: Asegurar Chromium de HyperFrames (y Playwright opcional) y validar composición
+        env:
+          PROJECT_DIR: ${{ inputs.project_dir }}
         run: |
           npx hyperframes browser ensure
+          if node -e "require.resolve('playwright')" 2>/dev/null; then
+            npx playwright install chromium
+          fi
           npx hyperframes doctor
+          npx hyperframes lint "${PROJECT_DIR}" --json
+          npx hyperframes check "${PROJECT_DIR}" --json || true
 
-      - name: Renderizar reel 1080x1920 con HyperFrames
+      - name: Renderizar reel 1080x1920 (30 fps) con HyperFrames
         env:
           PROJECT_DIR: ${{ inputs.project_dir }}
           COMPOSITION: ${{ inputs.composition }}

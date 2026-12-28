@@ -4,296 +4,192 @@
       position: absolute;
       inset: 0;
       font-family: 'Montserrat', 'Liberation Sans', sans-serif;
-      color: #ffffff;
+      color: #F4F6F5;
       overflow: hidden;
-      background: #0B1F2A;
+      background: #0F2D37;
     }
     .bg-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 42% 45%, #163E52 0%, #0B1F2A 62%, #061219 100%);
+      background: radial-gradient(circle at 50% 44%, #194756 0%, #0F2D37 60%, #07171D 100%);
     }
-    .top-bar {
+    .top-hit {
       position: absolute;
-      top: 100px;
-      left: 68px;
-      right: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      top: 96px;
+      left: 64px;
+      right: 64px;
     }
-    .top-kicker {
-      padding: 12px 24px;
+    .hit-title {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.06;
+    }
+    .hit-title span {
+      color: #FBBF24;
+    }
+    .hit-bar {
+      margin-top: 16px;
+      height: 10px;
+      width: 420px;
       border-radius: 999px;
-      background: rgba(251, 191, 36, 0.16);
-      border: 2px solid #FBBF24;
-      color: #FBBF24;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #FBBF24 0%, #E05A47 100%);
+      transform-origin: left center;
     }
-    .top-logo {
-      width: 68px;
-      height: auto;
-    }
-    .headline {
+    .phone-stage {
       position: absolute;
-      top: 190px;
-      left: 68px;
-      right: 68px;
-      font-size: 62px;
-      font-weight: 900;
-      line-height: 1.05;
-    }
-    .headline span {
-      color: #FBBF24;
-    }
-    .tilted-viewport {
-      position: absolute;
-      top: 370px;
-      left: -60px;
-      right: -60px;
-      height: 830px;
+      top: 295px;
+      left: 0;
+      right: 0;
+      height: 970px;
       display: flex;
       align-items: center;
-      transform: rotate(-4deg);
-      overflow: visible;
+      justify-content: center;
+      perspective: 1400px;
     }
-    .carousel-track {
-      display: flex;
-      gap: 44px;
-      padding-left: 160px;
-      will-change: transform;
-    }
-    .ui-card {
-      width: 780px;
-      flex-shrink: 0;
-      border-radius: 34px;
-      padding: 36px 38px;
-      background: #0F2D37;
-      border: 3px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+    .phone-frame {
+      position: relative;
+      width: 565px;
+      height: 930px;
+      border-radius: 48px;
+      padding: 16px;
+      background: #081920;
+      border: 4px solid #FBBF24;
+      box-shadow: -24px 34px 72px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
       box-sizing: border-box;
     }
-    .ui-card.is-amber {
-      border-color: #FBBF24;
+    .screen-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #0F2D37;
     }
-    .ui-card.is-terra {
-      border-color: #E04F26;
+    .screen-layer {
+      position: absolute;
+      inset: 0;
     }
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
+    .screen-img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
-    .card-tag {
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: #E04F26;
-      color: #ffffff;
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 1px;
+    .avatar-logo {
+      position: absolute;
+      left: 50%;
+      top: 112px;
+      width: 116px;
+      height: auto;
+      transform: translateX(-50%);
     }
-    .card-tag.amber {
-      background: #FBBF24;
-      color: #0F2D37;
-    }
-    .card-title {
-      font-size: 44px;
-      font-weight: 900;
-      margin-bottom: 18px;
-    }
-    .hex-legend {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-    .leg-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(7, 20, 28, 0.72);
-      font-size: 22px;
-      font-weight: 800;
-    }
-    .swatch {
-      width: 16px;
-      height: 16px;
+    .tap-ring {
+      position: absolute;
+      left: 50%;
+      top: 586px;
+      width: 110px;
+      height: 110px;
+      margin-left: -55px;
+      margin-top: -55px;
       border-radius: 50%;
+      border: 6px solid #FBBF24;
+      background: rgba(251, 191, 36, 0.24);
+      opacity: 0;
+      pointer-events: none;
     }
-    .balance-box {
-      padding: 28px;
-      border-radius: 24px;
-      background: #081821;
-      border: 2px solid #FBBF24;
-      margin-bottom: 20px;
-    }
-    .bal-lbl {
-      font-size: 22px;
-      font-weight: 700;
-      color: rgba(244, 246, 245, 0.74);
-    }
-    .bal-bs {
-      font-size: 62px;
+    .float-pill {
+      position: absolute;
+      padding: 18px 28px;
+      border-radius: 22px;
+      background: #153B48;
+      border: 3px solid #FBBF24;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+      font-size: 27px;
       font-weight: 900;
-      color: #ffffff;
-      margin-top: 6px;
     }
-    .bal-usd {
-      font-size: 30px;
-      font-weight: 800;
+    .pill-bcv {
+      left: 48px;
+      bottom: 130px;
       color: #FBBF24;
-      margin-top: 6px;
     }
-    .freeze-pill {
-      display: inline-block;
-      padding: 14px 24px;
-      border-radius: 16px;
-      background: rgba(251, 191, 36, 0.16);
-      border: 2px solid #FBBF24;
-      color: #FBBF24;
-      font-size: 26px;
-      font-weight: 900;
+    .pill-pay {
+      right: 48px;
+      top: 430px;
+      border-color: #E05A47;
+      color: #F4F6F5;
     }
-    .pay-grid {
-      display: grid;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .pay-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 22px 26px;
-      border-radius: 20px;
-      background: #081821;
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      font-size: 30px;
-      font-weight: 900;
-    }
-    .pay-pill.is-pm {
+    .pill-bio {
+      left: 72px;
+      right: 72px;
+      bottom: 84px;
+      text-align: center;
+      background: #E05A47;
       border-color: #FBBF24;
-    }
-    .pay-pill.is-bin {
-      border-color: #E04F26;
-    }
-    .pay-badge {
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: #FBBF24;
-      color: #0F2D37;
-      font-size: 20px;
-      font-weight: 900;
-    }
-    .pay-badge.terra {
-      background: #E04F26;
-      color: #ffffff;
-    }
-    .bonus-strip {
-      padding: 16px 24px;
-      border-radius: 18px;
-      background: rgba(16, 185, 129, 0.16);
-      border: 2px solid #10B981;
-      color: #6EE7B7;
-      font-size: 25px;
-      font-weight: 800;
+      color: #F4F6F5;
+      white-space: nowrap;
+      opacity: 0;
     }
   </style>
   <div id="root" data-composition-id="s4_carousel" data-width="1080" data-height="1920">
     <div class="bg-vignette"></div>
 
-    <div id="s4-top" class="top-bar">
-      <div class="top-kicker">CONTROL REAL EN TU CELULAR</div>
-      <img class="top-logo" src="assets/enruta_icon.png" alt="Enruta" />
+    <div id="s4-hit" class="top-hit">
+      <div id="s4-t1" class="hit-title">SALDO <span>BCV FIJO</span> Y RETIRO</div>
+      <div id="s4-t2" class="hit-title" style="display:none;">TOCA EL <span>LINK EN LA BIO</span></div>
+      <div id="s4-bar" class="hit-bar"></div>
     </div>
 
-    <div id="s4-head" class="headline">
-      ZONAS CALIENTES Y <span>SALDO SEGURO</span>
-    </div>
-
-    <div class="tilted-viewport">
-      <div id="s4-track" class="carousel-track">
-        <!-- Card 1: Mapa de demanda -->
-        <div id="s4-c1" class="ui-card is-amber">
-          <div class="card-head">
-            <span class="card-tag amber">EN VIVO · CADA 30s</span>
-            <span style="font-size:24px;font-weight:800;color:#6EE7B7;">📍 Zona detectada</span>
+    <div class="phone-stage">
+      <div id="s4-phone" class="phone-frame">
+        <div class="screen-viewport">
+          <div id="s4-wallet" class="screen-layer">
+            <img id="s4-wallet-img" class="screen-img" src="assets/view_wallet_bcv.svg" alt="Billetera ENRUTA BCV" />
           </div>
-          <div class="card-title">Mapa de demanda</div>
-          <svg viewBox="0 0 680 260" style="width:100%;height:260px;background:#081821;border-radius:22px;border:2px solid rgba(255,255,255,0.12);">
-            <polygon points="150,45 215,82 215,158 150,195 85,158 85,82" fill="rgba(15,118,110,0.45)" stroke="#0F766E" stroke-width="4" />
-            <polygon id="s4-hex-hot" points="340,35 415,78 415,162 340,205 265,162 265,78" fill="rgba(224,90,71,0.50)" stroke="#E05A47" stroke-width="5" />
-            <polygon id="s4-hex-med" points="525,65 595,105 595,185 525,225 455,185 455,105" fill="rgba(251,191,36,0.42)" stroke="#FBBF24" stroke-width="5" />
-            <text x="340" y="128" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="900">MUY ALTA</text>
-            <text x="525" y="153" text-anchor="middle" fill="#FBBF24" font-size="24" font-weight="900">MEDIA</text>
-          </svg>
-          <div class="hex-legend">
-            <div class="leg-dot"><span class="swatch" style="background:#0F766E;"></span>Baja</div>
-            <div class="leg-dot"><span class="swatch" style="background:#FBBF24;"></span>Media</div>
-            <div class="leg-dot"><span class="swatch" style="background:#EA580C;"></span>Alta</div>
-            <div class="leg-dot"><span class="swatch" style="background:#E05A47;"></span>Muy alta</div>
+          <div id="s4-tiktok" class="screen-layer" style="opacity:0;">
+            <img class="screen-img" src="assets/view_tiktok_bio.svg" alt="Perfil TikTok @enruta58" />
+            <img class="avatar-logo" src="assets/enruta_icon.png" alt="ENRUTA" />
+            <div id="s4-tap" class="tap-ring"></div>
           </div>
-        </div>
-
-        <!-- Card 2: Billetera virtual BCV congelado -->
-        <div id="s4-c2" class="ui-card is-amber">
-          <div class="card-head">
-            <span class="card-tag amber">BILLETERA VIRTUAL</span>
-            <span style="font-size:24px;font-weight:800;color:#FBBF24;">Viajes: recibes 90%</span>
-          </div>
-          <div class="card-title">Saldo BCV congelado</div>
-          <div class="balance-box">
-            <div class="bal-lbl">Saldo disponible para cobrar</div>
-            <div class="bal-bs">Bs. 4.820,00</div>
-            <div class="bal-usd">Ref. $50.80 USD</div>
-          </div>
-          <div id="s4-bcv" class="freeze-pill">✓ Monto congelado a tasa BCV del pedido</div>
-        </div>
-
-        <!-- Card 3: Pago móvil / Binance Pay -->
-        <div id="s4-c3" class="ui-card is-terra">
-          <div class="card-head">
-            <span class="card-tag">MIS DATOS DE COBRO</span>
-            <span style="font-size:24px;font-weight:800;color:#FBBF24;">Solicitar pago</span>
-          </div>
-          <div class="card-title">Retira como prefieras</div>
-          <div class="pay-grid">
-            <div id="s4-pm" class="pay-pill is-pm">
-              <span>Pago Móvil</span>
-              <span class="pay-badge">INMEDIATO</span>
-            </div>
-            <div id="s4-bin" class="pay-pill is-bin">
-              <span>Binance Pay</span>
-              <span class="pay-badge terra">USDT · USD</span>
-            </div>
-          </div>
-          <div class="bonus-strip">🏆 Bonos y Retos acreditados directo en USD</div>
         </div>
       </div>
+
+      <div id="s4-p-bcv" class="float-pill pill-bcv">TASA BCV FIJA ✓</div>
+      <div id="s4-p-pay" class="float-pill pill-pay">PAGO MÓVIL · BINANCE PAY</div>
+      <div id="s4-p-bio" class="float-pill pill-bio">@enruta58 · INSTALA LA PWA</div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s4-top", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.02);
-    tl.fromTo("#s4-head", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 0.08);
-    tl.fromTo("#s4-c1", { opacity: 0, scale: 0.9, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s4-hit", { opacity: 0, x: -45 }, { opacity: 1, x: 0, duration: 0.34, ease: "power4.out" }, 0.02);
+    tl.fromTo("#s4-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0.14);
 
-    // Beat 1: Mapa de demanda pulse (0..2.35s)
-    tl.to("#s4-hex-hot", { scale: 1.07, transformOrigin: "center center", duration: 0.45, yoyo: true, repeat: 2, ease: "sine.inOut" }, 0.45);
+    // Phase 1: Billetera BCV + Pago Móvil / Binance Pay (0..4.35s)
+    tl.fromTo(
+      "#s4-phone",
+      { opacity: 0, y: 70, rotateY: -16, rotateX: 6, scale: 0.9 },
+      { opacity: 1, y: 0, rotateY: -8, rotateX: 3, scale: 1, duration: 0.45, ease: "power3.out" },
+      0.08
+    );
+    tl.to("#s4-wallet-img", { y: -115, duration: 3.6, ease: "sine.inOut" }, 0.45);
+    tl.fromTo("#s4-p-bcv", { opacity: 0, x: -55 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 0.55);
+    tl.fromTo("#s4-p-pay", { opacity: 0, x: 55 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 2.15);
 
-    // Beat 2: Carousel glides to BCV congelado (2.35s -> 4.65s)
-    tl.to("#s4-track", { x: -824, duration: 0.55, ease: "power3.inOut" }, 2.25);
-    tl.fromTo("#s4-bcv", { scale: 0.92 }, { scale: 1.04, duration: 0.32, yoyo: true, repeat: 1, ease: "power2.out" }, 2.90);
+    // Phase 2: Transition to TikTok @enruta58 + bio link tap (4.35..8.35s)
+    tl.to("#s4-p-bcv", { opacity: 0, x: -40, duration: 0.25 }, 4.20);
+    tl.to("#s4-p-pay", { opacity: 0, x: 40, duration: 0.25 }, 4.20);
+    tl.set("#s4-t1", { display: "none" }, 4.35);
+    tl.set("#s4-t2", { display: "block" }, 4.35);
+    tl.fromTo("#s4-t2", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power4.out" }, 4.35);
 
-    // Beat 3: Carousel glides to Pago Móvil / Binance Pay (4.65s -> 6.96s)
-    tl.to("#s4-track", { x: -1648, duration: 0.52, ease: "power3.inOut" }, 4.55);
-    tl.fromTo("#s4-pm", { x: -24 }, { x: 0, scale: 1.03, duration: 0.28, ease: "power3.out" }, 5.10);
-    tl.fromTo("#s4-bin", { x: 24 }, { x: 0, scale: 1.03, duration: 0.28, ease: "power3.out" }, 5.45);
+    tl.to("#s4-phone", { rotateY: 8, scale: 1.03, duration: 0.55, ease: "power2.inOut" }, 4.30);
+    tl.to("#s4-wallet", { xPercent: -100, opacity: 0, duration: 0.42, ease: "power3.inOut" }, 4.35);
+    tl.fromTo("#s4-tiktok", { xPercent: 100, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.44, ease: "power3.out" }, 4.40);
+    tl.fromTo("#s4-p-bio", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 5.05);
+
+    // Animated tap pulse directly on the TikTok bio link
+    tl.fromTo("#s4-tap", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.18, duration: 0.45, ease: "power2.out" }, 5.45);
+    tl.to("#s4-tap", { scale: 1.45, opacity: 0, duration: 0.45, ease: "power2.in" }, 5.95);
+    tl.fromTo("#s4-tap", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.15, duration: 0.42, ease: "power2.out", immediateRender: false }, 6.55);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s4_carousel"] = tl;

@@ -4,16 +4,16 @@
       position: absolute;
       inset: 0;
       font-family: 'Montserrat', 'Liberation Sans', sans-serif;
-      color: #ffffff;
+      color: #F4F6F5;
       overflow: hidden;
-      background: #0B1F2A;
+      background: #0F2D37;
     }
     .bg-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 68% 36%, #174056 0%, #0B1F2A 58%, #061219 100%);
+      background: radial-gradient(circle at 65% 40%, #194756 0%, #0F2D37 58%, #07171D 100%);
     }
-    .top-header {
+    .top-bar {
       position: absolute;
       top: 96px;
       left: 64px;
@@ -22,21 +22,21 @@
       align-items: center;
       justify-content: space-between;
     }
-    .hdr-brand {
+    .brand-row {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
-    .hdr-logo {
-      width: 68px;
+    .brand-logo {
+      width: 64px;
       height: auto;
     }
-    .hdr-title {
+    .brand-name {
       font-size: 32px;
       font-weight: 900;
       letter-spacing: 2px;
     }
-    .hdr-pill {
+    .top-pill {
       padding: 12px 24px;
       border-radius: 999px;
       background: #FBBF24;
@@ -44,257 +44,159 @@
       font-size: 24px;
       font-weight: 900;
     }
-    .scene-title {
+    .kicker {
       position: absolute;
-      top: 196px;
+      top: 190px;
       left: 64px;
       right: 64px;
       font-size: 56px;
       font-weight: 900;
       line-height: 1.06;
     }
-    .scene-title span {
+    .kicker span {
       color: #FBBF24;
     }
     .phone-stage {
       position: absolute;
-      top: 340px;
+      top: 320px;
       left: 0;
       right: 0;
-      height: 920px;
+      height: 940px;
       display: flex;
       align-items: center;
       justify-content: center;
       perspective: 1400px;
     }
-    .phone-3d {
-      width: 690px;
-      border-radius: 46px;
-      padding: 26px;
-      background: linear-gradient(155deg, #163E52 0%, #0B1F2A 100%);
-      border: 4px solid rgba(251, 191, 36, 0.55);
-      box-shadow: -28px 34px 70px rgba(0, 0, 0, 0.65);
-      transform-style: preserve-3d;
-    }
-    .phone-notch {
-      width: 170px;
-      height: 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      margin: 0 auto 22px auto;
-    }
-    .tabs-bar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .tab {
-      flex: 1;
-      text-align: center;
-      padding: 12px 10px;
-      border-radius: 14px;
-      background: rgba(15, 45, 55, 0.9);
-      font-size: 22px;
-      font-weight: 800;
-      color: rgba(244, 246, 245, 0.72);
-    }
-    .tab.is-active {
-      background: #FBBF24;
-      color: #0F2D37;
-    }
-    .map-box {
-      position: relative;
-      height: 280px;
-      border-radius: 24px;
-      background: #081821;
-      border: 2px solid rgba(255, 255, 255, 0.12);
+    .phone-frame {
+      width: 560px;
+      height: 920px;
+      border-radius: 48px;
+      padding: 16px;
+      background: #081920;
+      border: 4px solid #FBBF24;
+      box-shadow: -28px 34px 72px rgba(0, 0, 0, 0.65);
       overflow: hidden;
-      margin-bottom: 20px;
+      box-sizing: border-box;
     }
-    .map-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 48px 48px;
+    .screen-viewport {
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #0F2D37;
     }
-    .map-chip {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(15, 45, 55, 0.94);
-      border: 1.5px solid #10B981;
-      color: #6EE7B7;
-      font-size: 20px;
-      font-weight: 800;
+    .screen-img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
     .float-card {
-      border-radius: 24px;
-      padding: 24px 26px;
-      background: #0F2D37;
-      border: 2px solid rgba(224, 79, 38, 0.85);
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5);
+      position: absolute;
+      width: 440px;
+      padding: 20px 24px;
+      border-radius: 22px;
+      background: #153B48;
+      border: 3px solid #FBBF24;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.58);
     }
-    .fc-head {
+    .float-moto {
+      left: 44px;
+      top: 430px;
+      border-color: #E05A47;
+    }
+    .float-deliv {
+      right: 44px;
+      bottom: 80px;
+      border-color: #FBBF24;
+    }
+    .fc-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 8px;
     }
-    .fc-type {
-      padding: 8px 18px;
+    .fc-tag {
+      padding: 6px 14px;
       border-radius: 999px;
-      background: #E04F26;
-      color: #ffffff;
-      font-size: 22px;
+      background: #E05A47;
+      color: #F4F6F5;
+      font-size: 20px;
       font-weight: 900;
     }
-    .fc-type.is-delivery {
+    .fc-tag.amber {
       background: #FBBF24;
       color: #0F2D37;
     }
-    .fc-gain {
-      font-size: 42px;
+    .fc-val {
+      font-size: 32px;
       font-weight: 900;
       color: #FBBF24;
     }
-    .fc-row {
-      font-size: 25px;
-      font-weight: 700;
-      line-height: 1.38;
-      color: #F4F6F5;
-      margin-bottom: 8px;
-    }
-    .fc-row strong {
-      color: #FBBF24;
-    }
-    .fc-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    .fc-txt {
       font-size: 22px;
-      font-weight: 800;
-    }
-    .pill-ok {
-      color: #6EE7B7;
-    }
-    .action-btn {
-      padding: 12px 24px;
-      border-radius: 14px;
-      background: #E04F26;
-      color: #ffffff;
-    }
-    .mode-badge-float {
-      position: absolute;
-      right: 48px;
-      bottom: 64px;
-      padding: 18px 28px;
-      border-radius: 22px;
-      background: #0F2D37;
-      border: 3px solid #FBBF24;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-      font-size: 28px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-    .mode-badge-float span {
-      color: #FBBF24;
+      font-weight: 700;
+      color: #F4F6F5;
     }
   </style>
   <div id="root" data-composition-id="s2_radar" data-width="1080" data-height="1920">
     <div class="bg-vignette"></div>
 
-    <div id="s2-hdr" class="top-header">
-      <div class="hdr-brand">
-        <img class="hdr-logo" src="assets/enruta_icon.png" alt="Enruta" />
-        <span class="hdr-title">ENRUTA</span>
+    <div id="s2-top" class="top-bar">
+      <div class="brand-row">
+        <img class="brand-logo" src="assets/enruta_icon.png" alt="Enruta" />
+        <span class="brand-name">ENRUTA</span>
       </div>
-      <div class="hdr-pill">RADAR EN VIVO</div>
+      <div class="top-pill">RADAR ACTIVO</div>
     </div>
 
-    <div id="s2-title" class="scene-title">
-      VES TODO <span>ANTES DE ACEPTAR</span>
+    <div id="s2-kicker" class="kicker">
+      RUTA Y GANANCIA <span>VISIBLES</span>
     </div>
 
     <div class="phone-stage">
-      <div id="s2-phone" class="phone-3d">
-        <div class="phone-notch"></div>
-        <div class="tabs-bar">
-          <div class="tab is-active">Radar (4)</div>
-          <div class="tab">Mi ruta</div>
-          <div class="tab">Demanda</div>
-        </div>
-
-        <div id="s2-map" class="map-box">
-          <div class="map-grid"></div>
-          <svg viewBox="0 0 600 260" style="position:absolute;inset:0;width:100%;height:100%;">
-            <path d="M 85 200 Q 220 55 340 135 T 515 70" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="14" stroke-linecap="round" />
-            <path id="s2-route" d="M 85 200 Q 220 55 340 135 T 515 70" fill="none" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620" />
-            <circle cx="85" cy="200" r="14" fill="#10B981" stroke="#ffffff" stroke-width="4" />
-            <circle cx="515" cy="70" r="15" fill="#E04F26" stroke="#ffffff" stroke-width="4" />
-          </svg>
-          <div class="map-chip">✓ Cliente Verificado</div>
-        </div>
-
-        <div id="s2-card-moto" class="float-card">
-          <div class="fc-head">
-            <span class="fc-type">MOTOTAXI · Carrera</span>
-            <span class="fc-gain">+$4.50</span>
-          </div>
-          <div class="fc-row"><strong>Recoger en:</strong> Av. Bolívar · Centro</div>
-          <div class="fc-row"><strong>Entregar en:</strong> Urb. Los Pinos · 3.4 km</div>
-          <div class="fc-footer">
-            <span class="pill-ok">Exclusiva al aceptar</span>
-            <span class="action-btn">Aceptar pedido</span>
-          </div>
-        </div>
-
-        <div id="s2-card-deliv" class="float-card" style="display:none;">
-          <div class="fc-head">
-            <span class="fc-type is-delivery">DELIVERY · Listo</span>
-            <span class="fc-gain">+$5.20</span>
-          </div>
-          <div class="fc-row"><strong>Recoger en:</strong> Comercio · Listo para retiro</div>
-          <div class="fc-row"><strong>Entregar en:</strong> Sector Las Palmas · 2.8 km</div>
-          <div class="fc-footer">
-            <span class="pill-ok">Pago Móvil confirmado</span>
-            <span class="action-btn">Aceptar pedido</span>
-          </div>
+      <div id="s2-phone" class="phone-frame">
+        <div class="screen-viewport">
+          <img id="s2-screen" class="screen-img" src="assets/view_radar.svg" alt="Vista Radar ENRUTA" />
         </div>
       </div>
 
-      <div id="s2-float" class="mode-badge-float">
-        <span>MOTOTAXI</span> + DELIVERY
+      <div id="s2-c1" class="float-card float-moto">
+        <div class="fc-top">
+          <span class="fc-tag">MOTOTAXI</span>
+          <span class="fc-val">+$4.50</span>
+        </div>
+        <div class="fc-txt">Carrera disponible · 3.4 km</div>
+      </div>
+
+      <div id="s2-c2" class="float-card float-deliv">
+        <div class="fc-top">
+          <span class="fc-tag amber">DELIVERY</span>
+          <span class="fc-val">+$5.20</span>
+        </div>
+        <div class="fc-txt">Pedido listo para retiro · 2.8 km</div>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s2-hdr", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.02);
-    tl.fromTo("#s2-title", { opacity: 0, x: -45 }, { opacity: 1, x: 0, duration: 0.38, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s2-top", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.02);
+    tl.fromTo("#s2-kicker", { opacity: 0, x: -48 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 0.08);
+
+    // Floating 3D smartphone with continuous parallax
     tl.fromTo(
       "#s2-phone",
-      { opacity: 0, y: 90, rotateY: -22, rotateX: 10, scale: 0.88 },
-      { opacity: 1, y: 0, rotateY: -12, rotateX: 5, scale: 1, duration: 0.55, ease: "power3.out" },
-      0.12
+      { opacity: 0, y: 80, rotateY: -18, rotateX: 8, scale: 0.88 },
+      { opacity: 1, y: 0, rotateY: -10, rotateX: 4, scale: 1, duration: 0.52, ease: "power3.out" },
+      0.10
     );
-    tl.to("#s2-phone", { rotateY: -4, rotateX: 2, y: -16, duration: 5.5, ease: "sine.inOut" }, 0.7);
-    tl.to("#s2-route", { strokeDashoffset: 0, duration: 1.5, ease: "power2.out" }, 0.55);
-    tl.fromTo("#s2-float", { opacity: 0, x: 70, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 0.65);
+    tl.to("#s2-phone", { rotateY: -3, rotateX: 2, y: -18, duration: 4.3, ease: "sine.inOut" }, 0.65);
+    tl.fromTo("#s2-screen", { y: 0 }, { y: -120, duration: 4.2, ease: "sine.inOut" }, 0.55);
 
-    // Action micro-cut at 3.85s (global ~8.45s: mototaxi -> delivery)
-    tl.to("#s2-card-moto", { opacity: 0, y: -20, duration: 0.22, ease: "power2.in" }, 3.80);
-    tl.set("#s2-card-moto", { display: "none" }, 4.02);
-    tl.set("#s2-card-deliv", { display: "block", opacity: 0, y: 24 }, 4.02);
-    tl.to("#s2-card-deliv", { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 4.04);
-    tl.to("#s2-float", { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, 4.05);
-    tl.to("#s2-float", { x: -18, duration: 2.0, ease: "power1.out" }, 4.30);
+    // Floating Mototaxi + Delivery cards
+    tl.fromTo("#s2-c1", { opacity: 0, x: -70, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.38, ease: "power4.out" }, 0.75);
+    tl.to("#s2-c1", { x: 16, y: -14, duration: 3.6, ease: "sine.inOut" }, 1.2);
+    tl.fromTo("#s2-c2", { opacity: 0, x: 70, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.38, ease: "power4.out" }, 2.15);
+    tl.to("#s2-c2", { x: -16, y: -16, duration: 2.3, ease: "sine.inOut" }, 2.6);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s2_radar"] = tl;

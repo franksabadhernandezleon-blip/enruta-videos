@@ -4,197 +4,181 @@
       position: absolute;
       inset: 0;
       font-family: 'Montserrat', 'Liberation Sans', sans-serif;
-      color: #ffffff;
+      color: #F4F6F5;
       overflow: hidden;
-      background: #0B1F2A;
+      background: #0F2D37;
     }
     .bg-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 48%, #163C4F 0%, #0B1F2A 64%, #061219 100%);
+      background: radial-gradient(circle at 38% 44%, #194756 0%, #0F2D37 60%, #07171D 100%);
     }
     .top-hit {
       position: absolute;
-      top: 120px;
-      left: 72px;
-      right: 72px;
-    }
-    .hit-q {
-      font-size: 76px;
-      font-weight: 900;
-      line-height: 1.02;
-      color: #ffffff;
-    }
-    .hit-q span {
-      color: #E04F26;
-    }
-    .hit-line {
-      margin-top: 20px;
-      height: 10px;
-      width: 560px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #E04F26 0%, #FBBF24 75%, rgba(251, 191, 36, 0) 100%);
-      transform-origin: left center;
-    }
-    .compare-row {
-      position: absolute;
-      top: 330px;
-      left: 72px;
-      right: 72px;
-      display: flex;
-      gap: 20px;
-    }
-    .cmp-card {
-      flex: 1;
-      padding: 24px 28px;
-      border-radius: 22px;
-      background: #0F2D37;
-      border: 2px solid rgba(255, 255, 255, 0.14);
-    }
-    .cmp-card.is-low {
-      border-color: #E04F26;
-    }
-    .cmp-lbl {
-      font-size: 22px;
-      font-weight: 700;
-      color: rgba(244, 246, 245, 0.72);
-      margin-bottom: 8px;
-    }
-    .cmp-val {
-      font-size: 46px;
-      font-weight: 900;
-    }
-    .cmp-tag {
-      margin-top: 6px;
-      font-size: 22px;
-      font-weight: 800;
-      color: #E04F26;
-    }
-    .arc-stage {
-      position: absolute;
-      top: 540px;
+      top: 100px;
       left: 64px;
       right: 64px;
-      height: 700px;
+    }
+    .hit-title {
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1.04;
+    }
+    .hit-title span {
+      color: #FBBF24;
+    }
+    .hit-bar {
+      margin-top: 18px;
+      height: 10px;
+      width: 440px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #E05A47 0%, #FBBF24 100%);
+      transform-origin: left center;
+    }
+    .phone-stage {
+      position: absolute;
+      top: 290px;
+      left: 0;
+      right: 0;
+      height: 980px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
+      perspective: 1400px;
     }
-    .arc-svg {
-      width: 820px;
-      height: 360px;
-      overflow: visible;
+    .phone-frame {
+      width: 570px;
+      height: 940px;
+      border-radius: 48px;
+      padding: 16px;
+      background: #081920;
+      border: 4px solid #E05A47;
+      box-shadow: 26px 34px 72px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      box-sizing: border-box;
     }
-    .presets-arc {
-      position: relative;
-      width: 860px;
-      height: 150px;
-      margin-top: -195px;
+    .screen-viewport {
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #0F2D37;
+    }
+    .screen-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .bid-pop {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      bottom: 84px;
+      padding: 28px 32px;
+      border-radius: 28px;
+      background: #153B48;
+      border: 4px solid #FBBF24;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+    }
+    .bp-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 28px;
-      box-sizing: border-box;
+      margin-bottom: 18px;
     }
-    .preset-pill {
-      padding: 22px 38px;
-      border-radius: 999px;
-      background: #0F2D37;
-      border: 3px solid rgba(255, 255, 255, 0.2);
-      font-size: 40px;
+    .bp-kicker {
+      font-size: 24px;
       font-weight: 900;
-      color: #ffffff;
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+      color: #FBBF24;
+      letter-spacing: 1px;
     }
-    .preset-pill.mid {
-      transform: translateY(-48px);
-    }
-    .preset-pill.is-lit {
-      background: #FBBF24;
-      border-color: #FBBF24;
-      color: #0F2D37;
-    }
-    .bid-cta {
-      margin-top: 86px;
-      padding: 28px 54px;
-      border-radius: 26px;
-      background: #E04F26;
-      border: 3px solid #FBBF24;
-      font-size: 44px;
-      font-weight: 900;
-      color: #ffffff;
-      box-shadow: 0 24px 50px rgba(224, 79, 38, 0.35);
-      text-align: center;
-    }
-    .bid-final {
-      margin-top: 26px;
-      padding: 14px 32px;
+    .bp-diff {
+      padding: 8px 18px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.18);
-      border: 2px solid #10B981;
-      color: #6EE7B7;
-      font-size: 28px;
+      background: rgba(224, 90, 71, 0.22);
+      border: 2px solid #E05A47;
+      color: #F4F6F5;
+      font-size: 21px;
       font-weight: 800;
+    }
+    .bp-presets {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .bp-pill {
+      flex: 1;
+      text-align: center;
+      padding: 18px 0;
+      border-radius: 18px;
+      background: #0F2D37;
+      border: 2px solid #235464;
+      font-size: 34px;
+      font-weight: 900;
+      color: #F4F6F5;
+    }
+    .bp-cta {
+      text-align: center;
+      padding: 22px 28px;
+      border-radius: 20px;
+      background: #FBBF24;
+      color: #0F2D37;
+      font-size: 34px;
+      font-weight: 900;
     }
   </style>
   <div id="root" data-composition-id="s3_mode_bid" data-width="1080" data-height="1920">
     <div class="bg-vignette"></div>
 
     <div id="s3-hit" class="top-hit">
-      <div class="hit-q">¿OFERTA <span>BAJA?</span></div>
-      <div id="s3-line" class="hit-line"></div>
+      <div class="hit-title">TÚ ELIGES <span>TU PRECIO</span></div>
+      <div id="s3-bar" class="hit-bar"></div>
     </div>
 
-    <div id="s3-cmp" class="compare-row">
-      <div class="cmp-card">
-        <div class="cmp-lbl">Tarifa del sistema</div>
-        <div class="cmp-val">$4.20</div>
-      </div>
-      <div class="cmp-card is-low">
-        <div class="cmp-lbl">Oferta del cliente</div>
-        <div class="cmp-val">$3.20</div>
-        <div class="cmp-tag">▼ Por debajo</div>
-      </div>
-    </div>
-
-    <div class="arc-stage">
-      <svg class="arc-svg" viewBox="0 0 820 360">
-        <path d="M 60 280 A 380 280 0 0 1 760 280" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="18" stroke-linecap="round" />
-        <path id="s3-arc" d="M 60 280 A 380 280 0 0 1 760 280" fill="none" stroke="#FBBF24" stroke-width="18" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900" />
-      </svg>
-
-      <div class="presets-arc">
-        <div id="s3-p1" class="preset-pill">+$0.50</div>
-        <div id="s3-p2" class="preset-pill mid">+$1.00</div>
-        <div id="s3-p3" class="preset-pill">+$2.00</div>
+    <div class="phone-stage">
+      <div id="s3-phone" class="phone-frame">
+        <div class="screen-viewport">
+          <img id="s3-screen" class="screen-img" src="assets/view_trip_addresses.svg" alt="TripAddressesScreen ENRUTA" />
+        </div>
       </div>
 
-      <div id="s3-btn" class="bid-cta">PULSA CONTRAOFERTAR</div>
-      <div id="s3-done" class="bid-final">NUEVA TARIFA ENVIADA · $4.20 ✓</div>
+      <div id="s3-pop" class="bid-pop">
+        <div class="bp-head">
+          <span class="bp-kicker">CONTRAOFERTAR EN #FBBF24</span>
+          <span class="bp-diff">Oferta cliente: $3.20</span>
+        </div>
+        <div class="bp-presets">
+          <div id="s3-o1" class="bp-pill">+$0.50</div>
+          <div id="s3-o2" class="bp-pill">+$1.00</div>
+          <div id="s3-o3" class="bp-pill">+$2.00</div>
+        </div>
+        <div id="s3-cta" class="bp-cta">CONTRAOFERTAR · $4.20 ✓</div>
+      </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s3-hit", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.32, ease: "power4.out" }, 0.02);
-    tl.fromTo("#s3-line", { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: "power3.out" }, 0.14);
-    tl.fromTo("#s3-cmp", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.28);
+    tl.fromTo("#s3-hit", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.34, ease: "power4.out" }, 0.02);
+    tl.fromTo("#s3-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: "power3.out" }, 0.14);
 
-    // Curved sweep across Contraofertar presets
-    tl.to("#s3-arc", { strokeDashoffset: 0, duration: 1.85, ease: "power2.inOut" }, 1.15);
-    tl.fromTo("#s3-p1", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.26, ease: "power3.out" }, 0.95);
-    tl.fromTo("#s3-p2", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.26, ease: "power3.out" }, 1.10);
-    tl.fromTo("#s3-p3", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.26, ease: "power3.out" }, 1.25);
+    // Floating smartphone showing TripAddressesScreen -> scrolls down to negotiation panel
+    tl.fromTo(
+      "#s3-phone",
+      { opacity: 0, y: 70, rotateY: 16, rotateX: 6, scale: 0.9 },
+      { opacity: 1, y: 0, rotateY: 8, rotateX: 3, scale: 1, duration: 0.48, ease: "power3.out" },
+      0.08
+    );
+    tl.to("#s3-phone", { rotateY: 2, y: -12, duration: 5.8, ease: "sine.inOut" }, 0.6);
+    tl.to("#s3-screen", { y: -165, duration: 1.6, ease: "power2.inOut" }, 2.1);
 
-    tl.to("#s3-p1", { backgroundColor: "#FBBF24", borderColor: "#FBBF24", color: "#0F2D37", scale: 1.08, duration: 0.22 }, 1.50);
-    tl.to("#s3-p1", { backgroundColor: "#0F2D37", borderColor: "rgba(255,255,255,0.2)", color: "#ffffff", scale: 1, duration: 0.20 }, 1.95);
-    tl.to("#s3-p2", { backgroundColor: "#FBBF24", borderColor: "#FBBF24", color: "#0F2D37", scale: 1.12, duration: 0.25 }, 2.00);
-    tl.to("#s3-p3", { borderColor: "#E04F26", duration: 0.25 }, 2.55);
-
-    tl.fromTo("#s3-btn", { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power4.out" }, 1.35);
-    tl.to("#s3-btn", { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.inOut" }, 2.25);
-    tl.to("#s3-btn", { backgroundColor: "#FBBF24", color: "#0F2D37", duration: 0.24 }, 2.55);
-    tl.fromTo("#s3-done", { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out" }, 2.95);
+    // Contraofertar pop-out card in #FBBF24 (right at "¿Está baja? Pulsa Contraofertar...")
+    tl.fromTo("#s3-pop", { opacity: 0, y: 60, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "power4.out" }, 3.45);
+    tl.to("#s3-o1", { backgroundColor: "#FBBF24", borderColor: "#FBBF24", color: "#0F2D37", scale: 1.06, duration: 0.2 }, 4.05);
+    tl.to("#s3-o1", { backgroundColor: "#0F2D37", borderColor: "#235464", color: "#F4F6F5", scale: 1, duration: 0.18 }, 4.45);
+    tl.to("#s3-o2", { backgroundColor: "#FBBF24", borderColor: "#FBBF24", color: "#0F2D37", scale: 1.09, duration: 0.24 }, 4.50);
+    tl.to("#s3-o3", { borderColor: "#E05A47", duration: 0.22 }, 5.05);
+    tl.to("#s3-cta", { scale: 0.95, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.inOut" }, 5.30);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s3_mode_bid"] = tl;

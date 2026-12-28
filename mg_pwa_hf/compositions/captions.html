@@ -17,17 +17,16 @@
     .cap-box {
       display: inline-block;
       max-width: 920px;
-      padding: 16px 28px;
+      padding: 15px 28px;
       border-radius: 18px;
-      background: rgba(7, 20, 28, 0.90);
-      border: 2px solid #E04F26;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      font-size: 38px;
+      background: rgba(15, 45, 55, 0.94);
+      border: 2px solid #E05A47;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+      font-size: 37px;
       font-weight: 800;
       line-height: 1.24;
-      color: #ffffff;
+      color: #F4F6F5;
       white-space: pre-line;
-      letter-spacing: 0.2px;
     }
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
@@ -35,52 +34,55 @@
   </div>
   <script>
     const FALLBACK_SRT = `1
-00:00:00,000 --> 00:00:03,150
-¿Carreras a ciegas esperando
-en una esquina?
+00:00:00,000 --> 00:00:02,050
+¿Tu moto parada en una esquina?
 
 2
-00:00:03,150 --> 00:00:04,600
-Eso se acabó.
+00:00:02,050 --> 00:00:04,000
+Activa rutas en ENRUTA.
 
 3
-00:00:04,600 --> 00:00:08,750
-En ENRUTA ves origen, destino
-y ganancia en el Radar,
+00:00:04,000 --> 00:00:06,750
+En tu Radar ves origen, destino
 
 4
-00:00:08,750 --> 00:00:10,940
-tanto en mototaxi como en delivery.
+00:00:06,750 --> 00:00:09,050
+y ganancia en mototaxi o delivery
+antes de aceptar.
 
 5
-00:00:10,940 --> 00:00:12,640
-¿Oferta baja?
+00:00:09,050 --> 00:00:12,000
+Revisa la ruta y la oferta del cliente.
 
 6
-00:00:12,640 --> 00:00:15,400
+00:00:12,000 --> 00:00:13,450
+¿Está baja?
+
+7
+00:00:13,450 --> 00:00:16,050
 Pulsa Contraofertar
 y súbele tú mismo.
 
-7
-00:00:15,400 --> 00:00:17,810
-Muévete con el Mapa de demanda,
-
 8
-00:00:17,810 --> 00:00:20,050
-protege tu saldo a tasa BCV congelada
+00:00:16,050 --> 00:00:18,450
+Protege tu saldo a tasa BCV fija,
 
 9
-00:00:20,050 --> 00:00:22,360
-y retira por Pago Móvil o Binance Pay.
+00:00:18,450 --> 00:00:20,800
+cobra por Pago Móvil o Binance Pay
 
 10
-00:00:22,360 --> 00:00:25,200
-Cero tiendas: instala la web-app
-desde el enlace de la bio
+00:00:20,800 --> 00:00:22,150
+y toca el link de nuestra bio.
 
 11
-00:00:25,200 --> 00:00:28,270
-y activa tu primera ruta · @enruta58`;
+00:00:22,150 --> 00:00:26,100
+Instala la aplicación web en tu inicio
+y activa tu primera ruta.
+
+12
+00:00:26,100 --> 00:00:30,170
+Síguenos en TikTok @enruta58`;
 
     function parseTs(ts) {
       const m = ts.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
@@ -137,7 +139,7 @@ y activa tu primera ruta · @enruta58`;
         const durOut = Math.min(0.08, (tEnd - tStart) * 0.18);
 
         tl.set(group, { visibility: "visible", opacity: 0 }, tStart);
-        tl.fromTo(group, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: durIn, ease: "power3.out" }, tStart);
+        tl.fromTo(group, { opacity: 0, y: 12, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: durIn, ease: "power3.out" }, tStart);
         tl.to(group, { opacity: 0, duration: durOut, ease: "power2.in" }, Math.max(tStart + durIn, tEnd - durOut));
         tl.set(group, { opacity: 0, visibility: "hidden" }, tEnd);
       });
