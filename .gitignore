@@ -25,6 +25,6 @@ concat.txt
 dist/
 renders/
 .hyperframes/
-enruta_*
-guion_*
-voz_*
+/enruta_*
+/guion_*
+/voz_*
