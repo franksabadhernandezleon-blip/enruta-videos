@@ -3,27 +3,31 @@
     #root {
       position: absolute;
       inset: 0;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', 'Liberation Sans', sans-serif;
       pointer-events: none;
     }
     .cap-group {
       position: absolute;
-      left: 72px;
-      right: 72px;
-      bottom: 340px;
+      left: 64px;
+      right: 64px;
+      bottom: 360px;
       text-align: center;
       overflow: visible;
     }
     .cap-box {
       display: inline-block;
-      padding: 16px 30px;
+      max-width: 920px;
+      padding: 16px 28px;
       border-radius: 18px;
-      background: rgba(7, 20, 28, 0.86);
-      border: 2px solid rgba(224, 79, 38, 0.9);
-      font-size: 40px;
-      font-weight: 700;
-      line-height: 1.28;
+      background: rgba(7, 20, 28, 0.90);
+      border: 2px solid #E04F26;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.24;
       color: #ffffff;
+      white-space: pre-line;
+      letter-spacing: 0.2px;
     }
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
@@ -31,44 +35,52 @@
   </div>
   <script>
     const FALLBACK_SRT = `1
-00:00:00,000 --> 00:00:03,440
-¿Tienes moto y quieres más carreras y entregas?
+00:00:00,000 --> 00:00:03,150
+¿Carreras a ciegas esperando
+en una esquina?
 
 2
-00:00:03,440 --> 00:00:04,920
-Escucha esto.
+00:00:03,150 --> 00:00:04,600
+Eso se acabó.
 
 3
-00:00:04,920 --> 00:00:07,780
-Deja de esperar en una esquina sin saber qué sale.
+00:00:04,600 --> 00:00:08,750
+En ENRUTA ves origen, destino
+y ganancia en el Radar,
 
 4
-00:00:07,780 --> 00:00:11,740
-Con Enruta recibes mototaxi y delivery directo.
+00:00:08,750 --> 00:00:10,940
+tanto en mototaxi como en delivery.
 
 5
-00:00:11,740 --> 00:00:15,320
-Tú ves la ruta, la tarifa clara y cuándo conectarte.
+00:00:10,940 --> 00:00:12,640
+¿Oferta baja?
 
 6
-00:00:15,320 --> 00:00:17,800
-Cero rodeos, todo desde la app.
+00:00:12,640 --> 00:00:15,400
+Pulsa Contraofertar
+y súbele tú mismo.
 
 7
-00:00:17,800 --> 00:00:21,440
-Ve al enlace que te dejé en la descripción:
+00:00:15,400 --> 00:00:17,810
+Muévete con el Mapa de demanda,
 
 8
-00:00:21,440 --> 00:00:25,040
-instala Enruta (PWA) desde la web y activa tu cuenta.
+00:00:17,810 --> 00:00:20,050
+protege tu saldo a tasa BCV congelada
 
 9
-00:00:25,040 --> 00:00:26,680
-Nos vemos en la calle.
+00:00:20,050 --> 00:00:22,360
+y retira por Pago Móvil o Binance Pay.
 
 10
-00:00:26,680 --> 00:00:30,050
-Entra al link y activa tu primera ruta · @enruta58`;
+00:00:22,360 --> 00:00:25,200
+Cero tiendas: instala la web-app
+desde el enlace de la bio
+
+11
+00:00:25,200 --> 00:00:28,270
+y activa tu primera ruta · @enruta58`;
 
     function parseTs(ts) {
       const m = ts.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
@@ -86,7 +98,7 @@ Entra al link y activa tu primera ruta · @enruta58`;
           if (!tsLine) return null;
           const [s, e] = tsLine.split("-->");
           const idx = lines.indexOf(tsLine);
-          const text = lines.slice(idx + 1).join(" ").trim();
+          const text = lines.slice(idx + 1).join("\n").trim();
           return { start: parseTs(s), end: parseTs(e), text };
         })
         .filter((c) => c && c.text && c.end > c.start);
@@ -119,17 +131,18 @@ Entra al link y activa tu primera ruta · @enruta58`;
         group.appendChild(box);
         host.appendChild(group);
 
-        const tStart = i === 0 && cue.start === 0 ? 0.12 : cue.start;
+        const tStart = i === 0 && cue.start === 0 ? 0.04 : cue.start;
         const tEnd = cue.end;
-        const durIn = Math.min(0.14, (tEnd - tStart) * 0.25);
-        const durOut = Math.min(0.1, (tEnd - tStart) * 0.2);
+        const durIn = Math.min(0.12, (tEnd - tStart) * 0.22);
+        const durOut = Math.min(0.08, (tEnd - tStart) * 0.18);
 
         tl.set(group, { visibility: "visible", opacity: 0 }, tStart);
-        tl.fromTo(group, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: durIn, ease: "power3.out" }, tStart);
+        tl.fromTo(group, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: durIn, ease: "power3.out" }, tStart);
         tl.to(group, { opacity: 0, duration: durOut, ease: "power2.in" }, Math.max(tStart + durIn, tEnd - durOut));
         tl.set(group, { opacity: 0, visibility: "hidden" }, tEnd);
       });
 
+      window.__timelines = window.__timelines || {};
       window.__timelines["captions"] = tl;
     })();
   </script>

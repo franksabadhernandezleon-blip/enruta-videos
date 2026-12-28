@@ -2,14 +2,14 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>Enruta PWA Reel</title>
+    <title>Enruta PWA Reel v2</title>
   </head>
   <body>
     <div
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="30.2"
+      data-duration="28.42"
       data-width="1080"
       data-height="1920"
     >
@@ -20,43 +20,43 @@
         data-track-kind="graphics"
         data-track-index="1"
         data-start="0"
-        data-duration="4.92"
+        data-duration="4.60"
         data-width="1080"
         data-height="1920"
         style="z-index: 1;"
       ></div>
       <div
-        id="s2_direct"
-        data-composition-id="s2_direct"
-        data-composition-src="compositions/s2_direct.html"
+        id="s2_radar"
+        data-composition-id="s2_radar"
+        data-composition-src="compositions/s2_radar.html"
         data-track-kind="graphics"
         data-track-index="1"
-        data-start="4.92"
-        data-duration="6.82"
+        data-start="4.60"
+        data-duration="6.34"
         data-width="1080"
         data-height="1920"
         style="z-index: 1;"
       ></div>
       <div
-        id="s3_control"
-        data-composition-id="s3_control"
-        data-composition-src="compositions/s3_control.html"
+        id="s3_mode_bid"
+        data-composition-id="s3_mode_bid"
+        data-composition-src="compositions/s3_mode_bid.html"
         data-track-kind="graphics"
         data-track-index="1"
-        data-start="11.74"
-        data-duration="6.06"
+        data-start="10.94"
+        data-duration="4.46"
         data-width="1080"
         data-height="1920"
         style="z-index: 1;"
       ></div>
       <div
-        id="s4_pwa"
-        data-composition-id="s4_pwa"
-        data-composition-src="compositions/s4_pwa.html"
+        id="s4_carousel"
+        data-composition-id="s4_carousel"
+        data-composition-src="compositions/s4_carousel.html"
         data-track-kind="graphics"
         data-track-index="1"
-        data-start="17.80"
-        data-duration="7.24"
+        data-start="15.40"
+        data-duration="6.96"
         data-width="1080"
         data-height="1920"
         style="z-index: 1;"
@@ -67,8 +67,8 @@
         data-composition-src="compositions/s5_cta.html"
         data-track-kind="graphics"
         data-track-index="1"
-        data-start="25.04"
-        data-duration="5.16"
+        data-start="22.36"
+        data-duration="6.06"
         data-width="1080"
         data-height="1920"
         style="z-index: 1;"
@@ -80,7 +80,7 @@
         data-track-kind="captions"
         data-track-index="2"
         data-start="0"
-        data-duration="30.2"
+        data-duration="28.42"
         data-width="1080"
         data-height="1920"
         style="z-index: 2;"
@@ -90,13 +90,14 @@
         class="clip"
         src="assets/voz.mp3"
         data-start="0"
-        data-duration="30.048"
+        data-duration="28.272"
         data-volume="1"
         data-track-index="3"
       ></audio>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
     <script>
+      window.__timelines = window.__timelines || {};
       window.__timelines["main"] = gsap.timeline({ paused: true });
     </script>
   </body>

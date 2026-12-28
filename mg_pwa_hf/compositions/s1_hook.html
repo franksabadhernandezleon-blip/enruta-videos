@@ -3,106 +3,224 @@
     #root {
       position: absolute;
       inset: 0;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Montserrat', 'Liberation Sans', sans-serif;
       color: #ffffff;
       overflow: hidden;
+      background: #0B1F2A;
     }
     .bg-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 35%, #133447 0%, #0B1F2A 58%, #07141C 100%);
+      background: radial-gradient(ellipse at 50% 38%, #15394D 0%, #0B1F2A 62%, #061219 100%);
     }
-    .diag-wrap {
+    .grid-glow {
       position: absolute;
-      top: 140px;
-      left: -180px;
-      width: 1440px;
-      height: 22px;
-      transform: rotate(-8deg);
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(251, 191, 36, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(251, 191, 36, 0.05) 1px, transparent 1px);
+      background-size: 72px 72px;
+      opacity: 0.5;
     }
-    .diag-bar {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, rgba(224,79,38,0) 0%, #E04F26 25%, #E04F26 75%, rgba(224,79,38,0) 100%);
-    }
-    .hero-block {
+    .stage {
       position: absolute;
-      top: 260px;
-      left: 80px;
-      right: 80px;
+      top: 160px;
+      left: 72px;
+      right: 72px;
+      height: 1120px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
+      align-items: flex-start;
+      justify-content: flex-start;
     }
-    .logo-wrap {
-      margin-bottom: 36px;
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 46px;
     }
     .logo-img {
-      width: 300px;
+      width: 108px;
       height: auto;
       display: block;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
     }
-    .pill {
-      display: inline-block;
-      padding: 14px 34px;
+    .mode-pill {
+      padding: 12px 26px;
       border-radius: 999px;
-      border: 3px solid #E04F26;
-      background: rgba(224, 79, 38, 0.16);
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: #ffffff;
-      margin-bottom: 34px;
+      border: 2px solid #FBBF24;
+      background: rgba(15, 45, 55, 0.92);
+      color: #FBBF24;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
     }
-    .title-main {
-      font-size: 88px;
+    .kinetic-wrap {
+      width: 100%;
+      position: relative;
+    }
+    .k-word-1 {
+      font-size: 104px;
       font-weight: 900;
-      line-height: 1.08;
-      margin: 0 0 22px 0;
+      line-height: 0.98;
+      letter-spacing: -2px;
       color: #ffffff;
     }
-    .title-accent {
+    .k-word-2 {
+      font-size: 116px;
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -2px;
       color: #E04F26;
+      margin-top: 8px;
     }
-    .sub-pill {
-      display: inline-block;
-      padding: 16px 38px;
+    .contrast-bar {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      margin: 26px 0 26px 0;
+      background: linear-gradient(90deg, #FBBF24 0%, #E04F26 65%, rgba(224, 79, 38, 0) 100%);
+      transform-origin: left center;
+    }
+    .k-sub {
+      font-size: 40px;
+      font-weight: 700;
+      color: rgba(244, 246, 245, 0.88);
+      letter-spacing: 0.5px;
+    }
+    .blind-ticket {
+      margin-top: 48px;
+      width: 100%;
+      padding: 32px 36px;
+      border-radius: 26px;
+      background: rgba(15, 45, 55, 0.94);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-left: 12px solid #E04F26;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+    .blind-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .blind-kicker {
+      font-size: 24px;
+      font-weight: 800;
+      color: #E04F26;
+      letter-spacing: 1.5px;
+    }
+    .blind-q {
+      font-size: 42px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .blind-badge {
+      padding: 16px 26px;
       border-radius: 18px;
-      background: #E04F26;
+      background: rgba(224, 79, 38, 0.18);
+      border: 2px solid #E04F26;
       font-size: 40px;
       font-weight: 900;
-      letter-spacing: 1px;
+      color: #FBBF24;
+    }
+    .impact-panel {
+      position: absolute;
+      top: 290px;
+      left: 0;
+      right: 0;
+      padding: 46px 42px;
+      border-radius: 30px;
+      background: #0F2D37;
+      border: 3px solid #FBBF24;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+    }
+    .impact-stripe {
+      height: 10px;
+      width: 240px;
+      border-radius: 999px;
+      background: #E04F26;
+      margin-bottom: 24px;
+    }
+    .impact-title {
+      font-size: 92px;
+      font-weight: 900;
+      line-height: 1.02;
       color: #ffffff;
+      margin-bottom: 26px;
+    }
+    .impact-title span {
+      color: #FBBF24;
+    }
+    .active-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 28px;
+      border-radius: 999px;
+      background: #FBBF24;
+      color: #0F2D37;
+      font-size: 30px;
+      font-weight: 900;
+    }
+    .dot-live {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #10B981;
     }
   </style>
   <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
     <div class="bg-vignette"></div>
-    <div class="diag-wrap" data-layout-ignore>
-      <div id="s1-diag" class="diag-bar"></div>
-    </div>
-    <div class="hero-block">
-      <div id="s1-logo" class="logo-wrap clip" data-start="0.05" data-duration="4.85">
+    <div id="s1-grid" class="grid-glow"></div>
+    <div class="stage">
+      <div id="s1-brand" class="top-brand">
         <img class="logo-img" src="assets/enruta_icon.png" alt="Enruta" />
+        <div class="mode-pill">MOTOTAXI &amp; DELIVERY · PWA</div>
       </div>
-      <div id="s1-pill" class="pill clip" data-start="0.2" data-duration="4.7">
-        <span>MOTOTAXI &amp; DELIVERY</span>
+
+      <div id="s1-kinetic" class="kinetic-wrap">
+        <div id="s1-w1" class="k-word-1">¿CARRERAS</div>
+        <div id="s1-w2" class="k-word-2">A CIEGAS?</div>
+        <div id="s1-bar" class="contrast-bar"></div>
+        <div id="s1-sub" class="k-sub">ESPERANDO SIN SABER QUÉ SALE</div>
+
+        <div id="s1-ticket" class="blind-ticket">
+          <div class="blind-left">
+            <div class="blind-kicker">SIN TRANSPARENCIA</div>
+            <div class="blind-q">¿Origen? ¿Tarifa? ¿Ruta?</div>
+          </div>
+          <div class="blind-badge">???</div>
+        </div>
       </div>
-      <h1 id="s1-title" class="title-main clip" data-start="0.35" data-duration="4.55">
-        <span>¿MÁS CARRERAS</span><br /><span class="title-accent">TODOS LOS DÍAS?</span>
-      </h1>
-      <div id="s1-cta" class="sub-pill clip" data-start="3.45" data-duration="1.45">
-        <span>ESCUCHA ESTO</span>
+
+      <div id="s1-impact" class="impact-panel">
+        <div class="impact-stripe"></div>
+        <div class="impact-title">ESO SE<br /><span>ACABÓ.</span></div>
+        <div class="active-chip">
+          <span class="dot-live"></span>
+          <span>Activo · recibiendo viajes y pedidos</span>
+        </div>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s1-diag", { x: -320, opacity: 0 }, { x: 0, opacity: 0.9, duration: 0.55, ease: "power3.out" }, 0.05);
-    tl.fromTo("#s1-logo", { opacity: 0, scale: 0.82, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.05);
-    tl.fromTo("#s1-pill", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2);
-    tl.fromTo("#s1-title", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.35);
-    tl.fromTo("#s1-cta", { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "power4.out" }, 3.45);
+    tl.to("#s1-grid", { y: -40, duration: 4.6, ease: "none" }, 0);
+    tl.fromTo("#s1-brand", { opacity: 0, y: -26 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 0.02);
+    tl.fromTo("#s1-w1", { opacity: 0, x: -70, scale: 1.08 }, { opacity: 1, x: 0, scale: 1, duration: 0.26, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s1-w2", { opacity: 0, x: 90, scale: 1.12 }, { opacity: 1, x: 0, scale: 1, duration: 0.28, ease: "power4.out" }, 0.26);
+    tl.fromTo("#s1-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.38, ease: "power3.out" }, 0.45);
+    tl.fromTo("#s1-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.58);
+    tl.fromTo("#s1-ticket", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "power3.out" }, 0.95);
+    tl.to("#s1-ticket", { x: -12, rotation: -1.5, duration: 0.14, yoyo: true, repeat: 3, ease: "power1.inOut" }, 1.85);
+    tl.to("#s1-kinetic", { opacity: 0, x: -140, scale: 0.92, duration: 0.28, ease: "power3.in" }, 2.95);
+    tl.fromTo("#s1-impact", { opacity: 0, scale: 0.86, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "power4.out" }, 3.12);
+    tl.to("#s1-impact", { scale: 1.02, duration: 1.1, ease: "power1.out" }, 3.46);
+    window.__timelines = window.__timelines || {};
     window.__timelines["s1_hook"] = tl;
   </script>
 </template>

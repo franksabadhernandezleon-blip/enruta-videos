@@ -3,87 +3,207 @@
     #root {
       position: absolute;
       inset: 0;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Montserrat', 'Liberation Sans', sans-serif;
       color: #ffffff;
       overflow: hidden;
+      background: #0B1F2A;
     }
     .bg-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 38%, #163C52 0%, #0B1F2A 58%, #07141C 100%);
+      background: radial-gradient(ellipse at 50% 44%, #174056 0%, #0B1F2A 60%, #061219 100%);
     }
-    .top-accent {
+    .pwa-phase {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 18px;
+      top: 190px;
+      left: 72px;
+      right: 72px;
+    }
+    .pwa-kicker {
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1.04;
+      color: #ffffff;
+    }
+    .pwa-kicker span {
+      color: #FBBF24;
+    }
+    .pwa-bar {
+      margin: 22px 0 34px 0;
+      height: 10px;
+      width: 480px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #E04F26 0%, #FBBF24 100%);
+      transform-origin: left center;
+    }
+    .pwa-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 32px;
+      border-radius: 26px;
+      background: #0F2D37;
+      border: 3px solid #FBBF24;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+    }
+    .pwa-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .pwa-ico {
+      width: 78px;
+      height: auto;
+    }
+    .pwa-ttl {
+      font-size: 34px;
+      font-weight: 900;
+    }
+    .pwa-sub {
+      font-size: 22px;
+      font-weight: 700;
+      color: rgba(244, 246, 245, 0.78);
+      margin-top: 4px;
+    }
+    .pwa-btn {
+      padding: 16px 26px;
+      border-radius: 16px;
       background: #E04F26;
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 900;
+      white-space: nowrap;
     }
-    .center-box {
+    .outro-phase {
       position: absolute;
-      top: 250px;
-      left: 80px;
-      right: 80px;
+      top: 170px;
+      left: 64px;
+      right: 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      opacity: 0;
     }
-    .logo-img {
-      width: 320px;
+    .outro-logo {
+      width: 200px;
       height: auto;
       display: block;
-      margin-bottom: 34px;
+      margin-bottom: 22px;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5));
     }
-    .brand {
-      font-size: 98px;
+    .outro-brand {
+      font-size: 94px;
       font-weight: 900;
-      letter-spacing: 6px;
-      margin: 0 0 18px 0;
-    }
-    .cta-card {
-      padding: 24px 44px;
-      border-radius: 22px;
-      background: #E04F26;
-      font-size: 42px;
-      font-weight: 900;
+      letter-spacing: 5px;
       margin-bottom: 28px;
     }
-    .handle-pill {
-      padding: 14px 36px;
+    .cta-pill {
+      padding: 24px 48px;
+      border-radius: 24px;
+      background: #E04F26;
+      border: 3px solid #FBBF24;
+      font-size: 40px;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 22px 48px rgba(224, 79, 38, 0.38);
+      margin-bottom: 36px;
+    }
+    .search-shell {
+      width: 900px;
+      padding: 22px 30px;
       border-radius: 999px;
-      border: 3px solid #E04F26;
-      background: rgba(11, 31, 42, 0.85);
-      font-size: 36px;
-      font-weight: 800;
-      letter-spacing: 1px;
+      background: rgba(15, 45, 55, 0.96);
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-sizing: border-box;
+    }
+    .search-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+    .search-text-wrap {
+      flex: 1;
+      text-align: left;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 31px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+    .search-text-wrap span {
+      color: #FBBF24;
+    }
+    .search-tag {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #FBBF24;
+      color: #0F2D37;
+      font-size: 22px;
+      font-weight: 900;
+      flex-shrink: 0;
     }
   </style>
   <div id="root" data-composition-id="s5_cta" data-width="1080" data-height="1920">
     <div class="bg-vignette"></div>
-    <div class="top-accent" data-layout-ignore></div>
-    <div class="center-box">
-      <div id="s5-logo" class="clip" data-start="0.05" data-duration="5.11">
-        <img class="logo-img" src="assets/enruta_icon.png" alt="Enruta" />
+
+    <!-- Phase 1: Cero tiendas · 100% PWA -->
+    <div id="s5-pwa" class="pwa-phase">
+      <div class="pwa-kicker">CERO TIENDAS.<br /><span>100% WEB-APP.</span></div>
+      <div id="s5-bar" class="pwa-bar"></div>
+      <div class="pwa-banner">
+        <div class="pwa-left">
+          <img class="pwa-ico" src="assets/enruta_icon.png" alt="Enruta" />
+          <div>
+            <div class="pwa-ttl">Instala ENRUTA</div>
+            <div class="pwa-sub">Directo a tu inicio desde el navegador</div>
+          </div>
+        </div>
+        <div id="s5-dl" class="pwa-btn">Descargar app</div>
       </div>
-      <h2 id="s5-brand" class="brand clip" data-start="0.15" data-duration="5.01">
-        <span>ENRUTA</span>
-      </h2>
-      <div id="s5-cta" class="cta-card clip" data-start="1.5" data-duration="3.66">
-        <span>ACTIVA TU PRIMERA RUTA</span>
-      </div>
-      <div id="s5-handle" class="handle-pill clip" data-start="1.9" data-duration="3.26">
-        <span>PWA WEB · @enruta58</span>
+    </div>
+
+    <!-- Phase 2: Clean TikTok Search Cierre -->
+    <div id="s5-outro" class="outro-phase">
+      <img id="s5-logo" class="outro-logo" src="assets/enruta_icon.png" alt="Enruta" />
+      <div id="s5-brand" class="outro-brand">ENRUTA</div>
+      <div id="s5-cta" class="cta-pill">ACTIVA TU PRIMERA RUTA</div>
+      <div id="s5-search" class="search-shell">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <div id="s5-q" class="search-text-wrap">
+          TikTok: <span>@enruta58</span> · ENLACE EN LA BIO
+        </div>
+        <div class="search-tag">IR</div>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s5-logo", { opacity: 0, scale: 0.78, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.05);
-    tl.fromTo("#s5-brand", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.15);
-    tl.fromTo("#s5-cta", { opacity: 0, scale: 0.9, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "power4.out" }, 1.5);
-    tl.fromTo("#s5-handle", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.9);
+    // Phase 1 (0..2.65s)
+    tl.fromTo("#s5-pwa", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.02);
+    tl.fromTo("#s5-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: "power3.out" }, 0.14);
+    tl.to("#s5-dl", { scale: 0.93, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.inOut" }, 1.25);
+    tl.to("#s5-pwa", { opacity: 0, y: -36, scale: 0.94, duration: 0.28, ease: "power3.in" }, 2.35);
+
+    // Phase 2: Clean TikTok Search Closing (2.60..6.06s)
+    tl.fromTo("#s5-outro", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.58);
+    tl.fromTo("#s5-logo", { opacity: 0, scale: 0.72, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "power4.out" }, 2.60);
+    tl.fromTo("#s5-brand", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 2.75);
+    tl.fromTo("#s5-cta", { opacity: 0, scale: 0.88, y: 22 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "power4.out" }, 3.05);
+    tl.fromTo("#s5-search", { opacity: 0, y: 26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 3.45);
+    tl.fromTo("#s5-q", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.85, ease: "power2.out" }, 3.70);
+    tl.to("#s5-cta", { scale: 1.04, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.65);
+
+    window.__timelines = window.__timelines || {};
     window.__timelines["s5_cta"] = tl;
   </script>
 </template>
