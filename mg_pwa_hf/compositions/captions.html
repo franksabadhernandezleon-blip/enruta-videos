@@ -1,0 +1,136 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Inter', sans-serif;
+      pointer-events: none;
+    }
+    .cap-group {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 340px;
+      text-align: center;
+      overflow: visible;
+    }
+    .cap-box {
+      display: inline-block;
+      padding: 16px 30px;
+      border-radius: 18px;
+      background: rgba(7, 20, 28, 0.86);
+      border: 2px solid rgba(224, 79, 38, 0.9);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #ffffff;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-host"></div>
+  </div>
+  <script>
+    const FALLBACK_SRT = `1
+00:00:00,000 --> 00:00:03,440
+¿Tienes moto y quieres más carreras y entregas?
+
+2
+00:00:03,440 --> 00:00:04,920
+Escucha esto.
+
+3
+00:00:04,920 --> 00:00:07,780
+Deja de esperar en una esquina sin saber qué sale.
+
+4
+00:00:07,780 --> 00:00:11,740
+Con Enruta recibes mototaxi y delivery directo.
+
+5
+00:00:11,740 --> 00:00:15,320
+Tú ves la ruta, la tarifa clara y cuándo conectarte.
+
+6
+00:00:15,320 --> 00:00:17,800
+Cero rodeos, todo desde la app.
+
+7
+00:00:17,800 --> 00:00:21,440
+Ve al enlace que te dejé en la descripción:
+
+8
+00:00:21,440 --> 00:00:25,040
+instala Enruta (PWA) desde la web y activa tu cuenta.
+
+9
+00:00:25,040 --> 00:00:26,680
+Nos vemos en la calle.
+
+10
+00:00:26,680 --> 00:00:30,050
+Entra al link y activa tu primera ruta · @enruta58`;
+
+    function parseTs(ts) {
+      const m = ts.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
+      if (!m) return 0;
+      return (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) + (+m[4]) / 1000;
+    }
+
+    function parseSrt(raw) {
+      return raw
+        .trim()
+        .split(/\r?\n\r?\n+/)
+        .map((block) => {
+          const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          const tsLine = lines.find((l) => l.includes("-->"));
+          if (!tsLine) return null;
+          const [s, e] = tsLine.split("-->");
+          const idx = lines.indexOf(tsLine);
+          const text = lines.slice(idx + 1).join(" ").trim();
+          return { start: parseTs(s), end: parseTs(e), text };
+        })
+        .filter((c) => c && c.text && c.end > c.start);
+    }
+
+    (async () => {
+      let srtText = FALLBACK_SRT;
+      try {
+        const res = await fetch("assets/clean.srt");
+        if (res.ok) {
+          const fetched = await res.text();
+          if (fetched.includes("-->")) srtText = fetched;
+        }
+      } catch (_) {}
+
+      const cues = parseSrt(srtText);
+      const host = document.getElementById("cap-host");
+      const tl = gsap.timeline({ paused: true });
+
+      cues.forEach((cue, i) => {
+        const group = document.createElement("div");
+        group.id = "cap-" + i;
+        group.className = "cap-group";
+        group.style.opacity = "0";
+        group.style.visibility = "hidden";
+
+        const box = document.createElement("div");
+        box.className = "cap-box";
+        box.textContent = cue.text;
+        group.appendChild(box);
+        host.appendChild(group);
+
+        const tStart = i === 0 && cue.start === 0 ? 0.12 : cue.start;
+        const tEnd = cue.end;
+        const durIn = Math.min(0.14, (tEnd - tStart) * 0.25);
+        const durOut = Math.min(0.1, (tEnd - tStart) * 0.2);
+
+        tl.set(group, { visibility: "visible", opacity: 0 }, tStart);
+        tl.fromTo(group, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: durIn, ease: "power3.out" }, tStart);
+        tl.to(group, { opacity: 0, duration: durOut, ease: "power2.in" }, Math.max(tStart + durIn, tEnd - durOut));
+        tl.set(group, { opacity: 0, visibility: "hidden" }, tEnd);
+      });
+
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

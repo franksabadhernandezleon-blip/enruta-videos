@@ -1,0 +1,12 @@
+{
+  "name": "videcoms",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hyperframes": "hyperframes"
+  },
+  "dependencies": {
+    "hyperframes": "^0.10.78"
+  }
+}

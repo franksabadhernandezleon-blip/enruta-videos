@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 35%, #14364A 0%, #0B1F2A 58%, #07141C 100%);
+    }
+    .diag-wrap {
+      position: absolute;
+      top: 170px;
+      left: -140px;
+      width: 1360px;
+      height: 18px;
+      transform: rotate(-5deg);
+    }
+    .diag-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(224,79,38,0) 0%, #E04F26 25%, #E04F26 75%, rgba(224,79,38,0) 100%);
+    }
+    .header-box {
+      position: absolute;
+      top: 240px;
+      left: 80px;
+      right: 80px;
+      text-align: center;
+    }
+    .pwa-pill {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background: #E04F26;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+    }
+    .h2 {
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .accent {
+      color: #E04F26;
+    }
+    .steps {
+      position: absolute;
+      top: 560px;
+      left: 80px;
+      right: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .step-card {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 34px;
+      border-radius: 24px;
+      background: rgba(17, 44, 61, 0.94);
+      border: 2px solid rgba(224, 79, 38, 0.65);
+    }
+    .step-num {
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      background: #E04F26;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .step-txt {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+  </style>
+  <div id="root" data-composition-id="s4_pwa" data-width="1080" data-height="1920">
+    <div class="bg-vignette"></div>
+    <div class="diag-wrap" data-layout-ignore>
+      <div id="s4-diag" class="diag-bar"></div>
+    </div>
+    <div id="s4-hdr" class="header-box clip" data-start="0.05" data-duration="7.19">
+      <div class="pwa-pill">INSTALACIÓN PWA · 100% WEB</div>
+      <h2 class="h2">EMPIEZA EN<br /><span class="accent">3 PASOS RÁPIDOS</span></h2>
+    </div>
+    <div class="steps">
+      <div id="s4-st1" class="step-card clip" data-start="1.4" data-duration="5.84">
+        <div class="step-num">1</div>
+        <div class="step-txt">ABRE EL LINK EN LA DESCRIPCIÓN</div>
+      </div>
+      <div id="s4-st2" class="step-card clip" data-start="3.5" data-duration="3.74">
+        <div class="step-num">2</div>
+        <div class="step-txt">INSTALA ENRUTA DESDE LA WEB</div>
+      </div>
+      <div id="s4-st3" class="step-card clip" data-start="5.0" data-duration="2.24">
+        <div class="step-num">3</div>
+        <div class="step-txt">REGÍSTRATE Y ACTIVA TU CUENTA</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-diag", { x: -240, opacity: 0 }, { x: 0, opacity: 0.9, duration: 0.5, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s4-hdr", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s4-st1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 1.4);
+    tl.fromTo("#s4-st2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 3.5);
+    tl.fromTo("#s4-st3", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 5.0);
+    window.__timelines["s4_pwa"] = tl;
+  </script>
+</template>

@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 35%, #133447 0%, #0B1F2A 58%, #07141C 100%);
+    }
+    .diag-wrap {
+      position: absolute;
+      top: 140px;
+      left: -180px;
+      width: 1440px;
+      height: 22px;
+      transform: rotate(-8deg);
+    }
+    .diag-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(224,79,38,0) 0%, #E04F26 25%, #E04F26 75%, rgba(224,79,38,0) 100%);
+    }
+    .hero-block {
+      position: absolute;
+      top: 260px;
+      left: 80px;
+      right: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .logo-wrap {
+      margin-bottom: 36px;
+    }
+    .logo-img {
+      width: 300px;
+      height: auto;
+      display: block;
+    }
+    .pill {
+      display: inline-block;
+      padding: 14px 34px;
+      border-radius: 999px;
+      border: 3px solid #E04F26;
+      background: rgba(224, 79, 38, 0.16);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffffff;
+      margin-bottom: 34px;
+    }
+    .title-main {
+      font-size: 88px;
+      font-weight: 900;
+      line-height: 1.08;
+      margin: 0 0 22px 0;
+      color: #ffffff;
+    }
+    .title-accent {
+      color: #E04F26;
+    }
+    .sub-pill {
+      display: inline-block;
+      padding: 16px 38px;
+      border-radius: 18px;
+      background: #E04F26;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+  </style>
+  <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
+    <div class="bg-vignette"></div>
+    <div class="diag-wrap" data-layout-ignore>
+      <div id="s1-diag" class="diag-bar"></div>
+    </div>
+    <div class="hero-block">
+      <div id="s1-logo" class="logo-wrap clip" data-start="0.05" data-duration="4.85">
+        <img class="logo-img" src="assets/enruta_icon.png" alt="Enruta" />
+      </div>
+      <div id="s1-pill" class="pill clip" data-start="0.2" data-duration="4.7">
+        <span>MOTOTAXI &amp; DELIVERY</span>
+      </div>
+      <h1 id="s1-title" class="title-main clip" data-start="0.35" data-duration="4.55">
+        <span>¿MÁS CARRERAS</span><br /><span class="title-accent">TODOS LOS DÍAS?</span>
+      </h1>
+      <div id="s1-cta" class="sub-pill clip" data-start="3.45" data-duration="1.45">
+        <span>ESCUCHA ESTO</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-diag", { x: -320, opacity: 0 }, { x: 0, opacity: 0.9, duration: 0.55, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s1-logo", { opacity: 0, scale: 0.82, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s1-pill", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s1-title", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.35);
+    tl.fromTo("#s1-cta", { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "power4.out" }, 3.45);
+    window.__timelines["s1_hook"] = tl;
+  </script>
+</template>

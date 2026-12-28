@@ -1,0 +1,80 @@
+name: Render ENRUTA HyperFrames
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_dir:
+        description: "Carpeta del proyecto HyperFrames dentro del repo"
+        required: true
+        default: "mg_pwa_hf"
+      composition:
+        description: "Archivo HTML dentro de project_dir"
+        required: true
+        default: "index.html"
+      output_name:
+        description: "Nombre base del MP4 de salida"
+        required: true
+        default: "enruta_mg_pwa"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Instalar FFmpeg, fuentes y librerías de Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg fonts-noto-core fonts-liberation \
+            libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 \
+            libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 \
+            libxdamage1 libxfixes3 libxrandr2 libgbm1 \
+            libpango-1.0-0 libcairo2 libasound2t64
+
+      - name: Cachear navegador de HyperFrames
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/hyperframes
+          key: hf-browser-${{ runner.os }}-${{ hashFiles('package-lock.json', 'package.json') }}
+
+      - name: Instalar dependencias del proyecto
+        run: npm ci --no-audit --no-fund
+
+      - name: Asegurar Chromium de HyperFrames y verificar entorno
+        run: |
+          npx hyperframes browser ensure
+          npx hyperframes doctor
+
+      - name: Renderizar reel 1080x1920 con HyperFrames
+        env:
+          PROJECT_DIR: ${{ inputs.project_dir }}
+          COMPOSITION: ${{ inputs.composition }}
+          OUTPUT_NAME: ${{ inputs.output_name }}
+        run: |
+          mkdir -p dist
+          npx hyperframes render "${PROJECT_DIR}" \
+            -c "${COMPOSITION}" \
+            -o "dist/${OUTPUT_NAME}.mp4" \
+            --resolution portrait \
+            --fps 30
+          ffprobe -v error \
+            -show_entries format=duration:stream=codec_name,width,height,r_frame_rate \
+            "$PWD/dist/${OUTPUT_NAME}.mp4"
+
+      - name: Subir MP4 como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.output_name }}-mp4
+          path: dist/${{ inputs.output_name }}.mp4
+          retention-days: 30

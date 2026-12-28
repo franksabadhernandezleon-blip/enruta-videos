@@ -1,0 +1,30 @@
+# Entornos, credenciales y binarios locales de Android
+.env
+.venv/
+.tmp/
+.pip-cache/
+node_modules/
+bin/
+ffmpeg/
+whisper.cpp/
+tools/
+exports
+
+# Temporales y proyectos locales previos (no subir al repo de HyperFrames)
+assets/
+mg_pwa/
+pip_ref/
+viral/
+skills_fallback/
+*.sh
+*.ppm
+*.wav
+*.tmp
+concat.mp4
+concat.txt
+dist/
+renders/
+.hyperframes/
+enruta_*
+guion_*
+voz_*
