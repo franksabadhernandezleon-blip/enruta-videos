@@ -10,23 +10,32 @@
       position: absolute;
       left: 64px;
       right: 64px;
-      bottom: 360px;
+      top: 1290px;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
       overflow: visible;
     }
     .cap-box {
       display: inline-block;
-      max-width: 920px;
-      padding: 15px 28px;
-      border-radius: 18px;
-      background: rgba(15, 45, 55, 0.94);
-      border: 2px solid #E05A47;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
-      font-size: 37px;
+      max-width: 930px;
+      padding: 16px 30px;
+      border-radius: 20px;
+      background: rgba(15, 45, 55, 0.84);
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+      font-size: 38px;
       font-weight: 800;
       line-height: 1.24;
       color: #F4F6F5;
       white-space: pre-line;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .cap-kw {
+      color: #FBBF24;
+      font-weight: 900;
     }
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
@@ -34,55 +43,76 @@
   </div>
   <script>
     const FALLBACK_SRT = `1
-00:00:00,000 --> 00:00:02,050
-¿Tu moto parada en una esquina?
+00:00:00,000 --> 00:00:01,800
+¿Qué sentido tiene rodar todo el día
 
 2
-00:00:02,050 --> 00:00:04,000
-Activa rutas en ENRUTA.
+00:00:01,800 --> 00:00:05,000
+si la app retiene tu plata
+y esperas días para retirar?
 
 3
-00:00:04,000 --> 00:00:06,750
-En tu Radar ves origen, destino
+00:00:05,000 --> 00:00:08,650
+En ENRUTA ves origen, destino
+y ganancia en el radar antes de aceptar,
 
 4
-00:00:06,750 --> 00:00:09,050
-y ganancia en mototaxi o delivery
-antes de aceptar.
+00:00:08,650 --> 00:00:10,050
+tanto en mototaxi como en delivery.
 
 5
-00:00:09,050 --> 00:00:12,000
-Revisa la ruta y la oferta del cliente.
+00:00:10,050 --> 00:00:13,000
+¿La oferta está baja?
+Contraofertas tú mismo.
 
 6
-00:00:12,000 --> 00:00:13,450
-¿Está baja?
+00:00:13,000 --> 00:00:15,100
+Y lo mejor: el cliente
+te paga directo a ti.
 
 7
-00:00:13,450 --> 00:00:16,050
-Pulsa Contraofertar
-y súbele tú mismo.
+00:00:15,100 --> 00:00:17,050
+Sin esperar liberaciones ni retiros.
 
 8
-00:00:16,050 --> 00:00:18,450
-Protege tu saldo a tasa BCV fija,
+00:00:17,050 --> 00:00:18,850
+Cero tiendas de apps.
 
 9
-00:00:18,450 --> 00:00:20,800
-cobra por Pago Móvil o Binance Pay
+00:00:18,850 --> 00:00:23,050
+Entra al link en la bio de @enruta58,
+ábrela en tu teléfono y activa tu cuenta.
 
 10
-00:00:20,800 --> 00:00:22,150
-y toca el link de nuestra bio.
+00:00:23,050 --> 00:00:26,000
+Tu moto, tu tarifa
+y tu plata al momento.
 
 11
-00:00:22,150 --> 00:00:26,100
-Instala la aplicación web en tu inicio
-y activa tu primera ruta.
+00:00:26,000 --> 00:00:29,510
+Síguenos en @enruta58
+y activa tu primera ruta.`;
 
-12
-00:00:26,100 --> 00:00:30,170
-Síguenos en TikTok @enruta58`;
+    const KW_REGEX = /(ENRUTA|@enruta58|tu plata al momento|tu plata|radar|mototaxi|delivery|Contraofertas|directo a ti|link en la bio|primera ruta|BCV|\+\$0\.50|\+\$1\.00|\+\$2\.00)/gi;
+
+    function appendHighlighted(container, text) {
+      let last = 0;
+      let match;
+      KW_REGEX.lastIndex = 0;
+      while ((match = KW_REGEX.exec(text)) !== null) {
+        if (match.index > last) {
+          container.appendChild(document.createTextNode(text.slice(last, match.index)));
+        }
+        const span = document.createElement("span");
+        span.className = "cap-kw";
+        span.textContent = match[0];
+        container.appendChild(span);
+        last = match.index + match[0].length;
+      }
+      if (last < text.length) {
+        container.appendChild(document.createTextNode(text.slice(last)));
+      }
+    }
 
     function parseTs(ts) {
       const m = ts.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
@@ -129,7 +159,7 @@ Síguenos en TikTok @enruta58`;
 
         const box = document.createElement("div");
         box.className = "cap-box";
-        box.textContent = cue.text;
+        appendHighlighted(box, cue.text);
         group.appendChild(box);
         host.appendChild(group);
 

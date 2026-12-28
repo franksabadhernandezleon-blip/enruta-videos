@@ -1,50 +1,50 @@
 1
-00:00:00,000 --> 00:00:02,050
-¿Tu moto parada en una esquina?
+00:00:00,000 --> 00:00:01,800
+¿Qué sentido tiene rodar todo el día
 
 2
-00:00:02,050 --> 00:00:04,000
-Activa rutas en ENRUTA.
+00:00:01,800 --> 00:00:05,000
+si la app retiene tu plata
+y esperas días para retirar?
 
 3
-00:00:04,000 --> 00:00:06,750
-En tu Radar ves origen, destino
+00:00:05,000 --> 00:00:08,650
+En ENRUTA ves origen, destino
+y ganancia en el radar antes de aceptar,
 
 4
-00:00:06,750 --> 00:00:09,050
-y ganancia en mototaxi o delivery
-antes de aceptar.
+00:00:08,650 --> 00:00:10,050
+tanto en mototaxi como en delivery.
 
 5
-00:00:09,050 --> 00:00:12,000
-Revisa la ruta y la oferta del cliente.
+00:00:10,050 --> 00:00:13,000
+¿La oferta está baja?
+Contraofertas tú mismo.
 
 6
-00:00:12,000 --> 00:00:13,450
-¿Está baja?
+00:00:13,000 --> 00:00:15,100
+Y lo mejor: el cliente
+te paga directo a ti.
 
 7
-00:00:13,450 --> 00:00:16,050
-Pulsa Contraofertar
-y súbele tú mismo.
+00:00:15,100 --> 00:00:17,050
+Sin esperar liberaciones ni retiros.
 
 8
-00:00:16,050 --> 00:00:18,450
-Protege tu saldo a tasa BCV fija,
+00:00:17,050 --> 00:00:18,850
+Cero tiendas de apps.
 
 9
-00:00:18,450 --> 00:00:20,800
-cobra por Pago Móvil o Binance Pay
+00:00:18,850 --> 00:00:23,050
+Entra al link en la bio de @enruta58,
+ábrela en tu teléfono y activa tu cuenta.
 
 10
-00:00:20,800 --> 00:00:22,150
-y toca el link de nuestra bio.
+00:00:23,050 --> 00:00:26,000
+Tu moto, tu tarifa
+y tu plata al momento.
 
 11
-00:00:22,150 --> 00:00:26,100
-Instala la aplicación web en tu inicio
+00:00:26,000 --> 00:00:29,510
+Síguenos en @enruta58
 y activa tu primera ruta.
-
-12
-00:00:26,100 --> 00:00:30,170
-Síguenos en TikTok @enruta58

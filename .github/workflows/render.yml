@@ -73,11 +73,18 @@ jobs:
           mkdir -p dist
           npx hyperframes render "${PROJECT_DIR}" \
             -c "${COMPOSITION}" \
-            -o "dist/${OUTPUT_NAME}.mp4" \
+            -o "dist/${OUTPUT_NAME}_raw.mp4" \
             --resolution portrait \
             --fps 30
+          ffmpeg -y -i "dist/${OUTPUT_NAME}_raw.mp4" \
+            -vf "scale=1080:1920,fps=30,format=yuv420p" \
+            -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p \
+            -af "loudnorm=I=-16:TP=-1.5:LRA=11" \
+            -c:a aac -b:a 192k -ar 48000 -movflags +faststart \
+            "dist/${OUTPUT_NAME}.mp4"
+          rm -f "dist/${OUTPUT_NAME}_raw.mp4"
           ffprobe -v error \
-            -show_entries format=duration:stream=codec_name,width,height,r_frame_rate \
+            -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt \
             "$PWD/dist/${OUTPUT_NAME}.mp4"
 
       - name: Subir MP4 como Artifact
