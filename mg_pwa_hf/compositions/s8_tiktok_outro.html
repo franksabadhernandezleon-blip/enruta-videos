@@ -35,18 +35,24 @@
       gap: 28px;
       margin-bottom: 44px;
     }
-    /* Crisp solid terracotta square without blurry yellow wash */
+    /* Dark #08171D tile with #E05A47 border so real orange enruta_icon.png pops cleanly */
     #s8-logo-tile {
       width: 168px;
       height: 168px;
       border-radius: 42px;
-      background: #E05A47;
-      border: 4px solid rgba(244, 246, 245, 0.28);
+      background: #08171D;
+      border: 4px solid #E05A47;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 20px 44px rgba(8, 23, 29, 0.62);
       flex-shrink: 0;
+    }
+    #s8-logo-tile img {
+      width: 132px;
+      height: 94px;
+      object-fit: contain;
+      display: block;
     }
     #s8-logo-text {
       font-size: 104px;
@@ -125,13 +131,7 @@
     <div class="s8-stage" id="s8-stage">
       <div class="s8-logo-lockup" id="s8-logo">
         <div id="s8-logo-tile">
-          <svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo ENRUTA">
-            <circle cx="28" cy="88" r="13" fill="#F4F6F5" />
-            <path d="M 38 82 C 56 76, 48 44, 78 38 L 94 34" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-            <polyline points="75,20 97,33 84,54" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M 28 52 L 50 52" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
-            <path d="M 68 86 L 96 86" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
-          </svg>
+          <img src="assets/enruta_icon.png" alt="ENRUTA" />
         </div>
         <div id="s8-logo-text">ENRUTA</div>
       </div>
