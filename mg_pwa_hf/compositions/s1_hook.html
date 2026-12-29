@@ -5,155 +5,119 @@
       inset: 0;
       font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
       overflow: hidden;
-      background: #F4F6F5;
+      background: #E05A47;
     }
-    .day-layer {
+    .bg-layer {
       position: absolute;
       inset: 0;
+    }
+    .bg-terra {
+      background: #E05A47;
+    }
+    .bg-bone {
       background: #F4F6F5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding-bottom: 320px;
-      text-align: center;
-    }
-    .day-word {
-      font-size: 152px;
-      font-weight: 900;
-      line-height: 0.95;
-      letter-spacing: -3px;
-      color: #0F2D37;
-      display: block;
-    }
-    .day-word.accent {
-      color: #E05A47;
-      margin-top: 10px;
-    }
-    .day-flash {
-      margin-top: 38px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 30px;
-      border-radius: 999px;
-      background: #0F2D37;
-      border: 3px solid #FBBF24;
-      color: #F4F6F5;
-      font-size: 28px;
-      font-weight: 900;
       opacity: 0;
     }
-    .day-flash img {
-      width: 40px;
-      height: auto;
-      display: block;
-    }
-    .night-layer {
+    .tag-top {
       position: absolute;
-      inset: 0;
-      background: #0F2D37;
-      opacity: 0;
-    }
-    .night-stage {
-      position: absolute;
-      top: 330px;
+      top: 84px;
       left: 56px;
-      right: 56px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: rgba(244, 246, 245, 0.45);
+      letter-spacing: 0.6px;
+      z-index: 10;
+    }
+    .center-word {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      top: 520px;
       text-align: center;
-      opacity: 0;
-    }
-    .reg-line1 {
-      font-size: 92px;
-      font-weight: 900;
-      line-height: 1.02;
-      letter-spacing: -2px;
-      color: #F4F6F5;
-    }
-    .reg-brand {
-      font-size: 158px;
+      font-size: 132px;
       font-weight: 900;
       line-height: 1.0;
-      letter-spacing: 2px;
-      color: #E05A47;
-      margin-top: 10px;
+      letter-spacing: -3px;
     }
-    .reg-ul {
-      margin-top: 24px;
-      width: 600px;
-      height: 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #E05A47 0%, #FBBF24 100%);
-      transform-origin: left center;
+    .w-com {
+      color: #F4F6F5;
+      filter: blur(2px);
     }
-    .phone-peek {
+    .w-tar {
+      color: #0F2D37;
+      text-shadow: -14px 16px 28px rgba(15, 45, 55, 0.28);
+      opacity: 0;
+    }
+    .w-q1 {
+      top: 460px;
+      font-size: 92px;
+      line-height: 1.08;
+      color: #F4F6F5;
+      opacity: 0;
+    }
+    .w-q2 {
+      top: 520px;
+      font-size: 120px;
+      color: #0F2D37;
+      filter: blur(3px);
+      opacity: 0;
+    }
+    .peek-edge {
       position: absolute;
       left: 50%;
-      top: 1060px;
+      top: 1120px;
       width: 494px;
-      height: 400px;
+      height: 160px;
       margin-left: -247px;
       border-radius: 44px 44px 0 0;
-      border: 10px solid #08171D;
+      border: 10px solid #0F2D37;
       border-bottom: none;
-      background: #0B1F2A;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-      box-sizing: border-box;
-      opacity: 0;
-      overflow: hidden;
-    }
-    .peek-notch {
-      width: 124px;
-      height: 18px;
-      border-radius: 999px;
       background: #08171D;
-      margin: 10px auto 12px auto;
-    }
-    .peek-shot {
-      width: 100%;
-      height: auto;
-      display: block;
+      box-shadow: 0 -10px 40px rgba(15, 45, 55, 0.28);
+      opacity: 0;
     }
   </style>
   <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
-    <div id="s1-day" class="day-layer">
-      <span id="s1-w1" class="day-word">¿MOTO</span>
-      <span id="s1-w2" class="day-word accent">PARADA?</span>
-      <div id="s1-flash" class="day-flash">
-        <img src="assets/enruta_icon.png" alt="ENRUTA" />
-        <span>ACTIVA INGRESOS HOY</span>
-      </div>
-    </div>
+    <!-- 00:00.000: Fondo #E05A47 + comisiones en #F4F6F5 + @enruta58 tenue -->
+    <div id="s1-b1" class="bg-layer bg-terra"></div>
+    <div class="tag-top">@enruta58</div>
+    <div id="s1-com" class="center-word w-com">comisiones</div>
 
-    <div id="s1-night" class="night-layer"></div>
-    <div id="s1-reg" class="night-stage">
-      <div id="s1-r1" class="reg-line1">REGÍSTRATE EN</div>
-      <div id="s1-r2" class="reg-brand">ENRUTA</div>
-      <div id="s1-ul" class="reg-ul"></div>
-    </div>
+    <!-- 00:00.500: Barrido a #F4F6F5 + tarifas en #0F2D37 desde la derecha -->
+    <div id="s1-b2" class="bg-layer bg-bone"></div>
+    <div id="s1-tar" class="center-word w-tar">tarifas</div>
 
-    <div id="s1-peek" class="phone-peek">
-      <div class="peek-notch"></div>
-      <img class="peek-shot" src="assets/shots/home.png" alt="ENRUTA Home" />
-    </div>
+    <!-- 00:01.000: Corte a #E05A47 + ¿Te quitan margen / por cada carrera? -->
+    <div id="s1-b3" class="bg-layer bg-terra" style="opacity:0;"></div>
+    <div id="s1-q1" class="center-word w-q1">¿Te quitan margen<br />por cada carrera?</div>
+
+    <!-- 00:01.500 - 00:03.000: Corte a #F4F6F5 + o entregas? + anticipo del borde inferior -->
+    <div id="s1-b4" class="bg-layer bg-bone"></div>
+    <div id="s1-q2" class="center-word w-q2">o entregas?</div>
+    <div id="s1-peek" class="peek-edge"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s1-w1", { opacity: 0, scale: 1.12, y: 24 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.04);
-    tl.fromTo("#s1-w2", { opacity: 0, scale: 1.12, y: 24 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.50);
-    tl.fromTo("#s1-flash", { opacity: 0, scale: 0.9, y: 18 }, { opacity: 1, scale: 1.02, y: 0, duration: 0.22, ease: "power4.out" }, 1.58);
+    // 00:00.000: comisiones con motion blur vertical
+    tl.fromTo("#s1-com", { scaleY: 1.24, y: -60 }, { scaleY: 1.0, y: 0, duration: 0.42, ease: "power3.out" }, 0.00);
 
-    tl.set("#s1-day", { display: "none" }, 2.20);
-    tl.set("#s1-night", { opacity: 1 }, 2.20);
-    tl.set("#s1-reg", { opacity: 1 }, 2.20);
-    tl.fromTo("#s1-r1", { opacity: 0, scale: 1.12, y: 20 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 2.20);
-    tl.fromTo("#s1-r2", { opacity: 0, scale: 1.12, y: 20 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 2.34);
-    tl.fromTo("#s1-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power3.out" }, 2.48);
+    // 00:00.500: Barrido a #F4F6F5 + tarifas desde la derecha
+    tl.fromTo("#s1-b2", { xPercent: 100, opacity: 1 }, { xPercent: 0, opacity: 1, duration: 0.24, ease: "power4.out" }, 0.50);
+    tl.set("#s1-com", { opacity: 0 }, 0.54);
+    tl.fromTo("#s1-tar", { x: 240, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, 0.52);
 
-    tl.fromTo("#s1-peek", { opacity: 0, y: 220 }, { opacity: 1, y: -90, duration: 0.45, ease: "power3.out" }, 4.00);
+    // 00:01.000: Corte a #E05A47 + ¿Te quitan margen / por cada carrera?
+    tl.set("#s1-b3", { opacity: 1 }, 1.00);
+    tl.set("#s1-tar", { opacity: 0 }, 1.00);
+    tl.fromTo("#s1-q1", { opacity: 0, scale: 1.10 }, { opacity: 1, scale: 1.0, duration: 0.20, ease: "power4.out" }, 1.00);
+
+    // 00:01.500 -> 00:02.500: Corte a #F4F6F5 + o entregas? (desenfoque -> nítido)
+    tl.set("#s1-b4", { opacity: 1 }, 1.50);
+    tl.set("#s1-q1", { opacity: 0 }, 1.50);
+    tl.fromTo("#s1-q2", { opacity: 0, scale: 1.08, filter: "blur(5px)" }, { opacity: 1, scale: 1.0, filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 1.50);
+
+    // 00:02.500 -> 00:03.000: Leve anticipo del borde inferior del smartphone
+    tl.fromTo("#s1-peek", { opacity: 0, y: 120 }, { opacity: 1, y: 20, duration: 0.45, ease: "power3.out" }, 2.50);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s1_hook"] = tl;

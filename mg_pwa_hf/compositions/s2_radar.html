@@ -4,58 +4,42 @@
       position: absolute;
       inset: 0;
       font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
-      color: #F4F6F5;
       overflow: hidden;
-      background: #0F2D37;
+      background: #F4F6F5;
     }
-    .urban-grid {
+    .prev-text {
       position: absolute;
-      inset: 0;
-      opacity: 0.12;
-    }
-    .top-hdr {
-      position: absolute;
-      top: 62px;
+      top: 520px;
       left: 48px;
       right: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .brand-row img {
-      width: 56px;
-      height: auto;
-    }
-    .brand-row span {
-      font-size: 32px;
+      text-align: center;
+      font-size: 120px;
       font-weight: 900;
-      letter-spacing: 2px;
-      color: #F4F6F5;
+      color: #0F2D37;
     }
-    .bcv-chip {
-      padding: 13px 26px;
-      border-radius: 999px;
-      background: #08171D;
-      border: 3px solid #FBBF24;
-      color: #FBBF24;
-      font-size: 24px;
+    .top-title {
+      position: absolute;
+      top: 76px;
+      left: 48px;
+      right: 48px;
+      text-align: center;
+      font-size: 62px;
       font-weight: 900;
-      letter-spacing: 0.4px;
-      white-space: nowrap;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      line-height: 1.06;
+      opacity: 0;
+    }
+    .t-enruta {
+      color: #E05A47;
+    }
+    .t-res {
+      color: #0F2D37;
     }
     .stage {
       position: absolute;
-      top: 150px;
+      top: 170px;
       left: 0;
       right: 0;
-      height: 1060px;
+      height: 1030px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -63,22 +47,28 @@
     }
     .phone-frame {
       width: 494px;
-      height: 1046px;
+      height: 1020px;
       border-radius: 44px;
-      border: 10px solid #08171D;
-      background: #08171D;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+      border: 10px solid #0F2D37;
+      background: #0F2D37;
+      box-shadow: 0 30px 60px rgba(15, 45, 55, 0.42);
       overflow: hidden;
-      position: relative;
       box-sizing: border-box;
+      position: relative;
+      z-index: 5;
     }
     .phone-screen {
       width: 100%;
       height: 100%;
       border-radius: 34px;
+      background: #0B1F2A;
       overflow: hidden;
-      background: #0F2D37;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 46px 20px 22px;
+      box-sizing: border-box;
+      color: #F4F6F5;
     }
     .notch {
       position: absolute;
@@ -88,120 +78,215 @@
       height: 18px;
       margin-left: -62px;
       border-radius: 999px;
-      background: #08171D;
-      z-index: 10;
+      background: #0F2D37;
+      z-index: 15;
     }
-    .shot-img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .radial-reveal {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      clip-path: circle(0% at 50% 50%);
-    }
-    .side-card {
-      position: absolute;
-      width: 260px;
-      padding: 14px 16px;
-      border-radius: 20px;
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+    .radar-hdr {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      box-sizing: border-box;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
-    .card-moto {
-      left: 16px;
-      top: 220px;
-      background: #F4F6F5;
-      border: 3.5px solid #FBBF24;
-      color: #0F2D37;
-    }
-    .card-deliv {
-      right: 16px;
-      bottom: 165px;
-      background: #0B1F2A;
-      border: 3.5px solid #E05A47;
-      color: #F4F6F5;
-    }
-    .badge-moto {
-      align-self: flex-start;
-      padding: 6px 15px;
-      border-radius: 999px;
-      background: #FBBF24;
-      color: #0F2D37;
-      font-size: 22px;
+    .radar-ttl {
+      font-size: 24px;
       font-weight: 900;
     }
-    .badge-deliv {
-      align-self: flex-start;
-      padding: 6px 15px;
-      border-radius: 999px;
-      background: #E05A47;
-      color: #F4F6F5;
-      font-size: 22px;
-      font-weight: 900;
+    .svc-sel {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .card-copy {
-      font-size: 18px;
+    .svc-btn {
+      flex: 1;
+      text-align: center;
+      padding: 9px 0;
+      border-radius: 12px;
+      background: #153B48;
+      border: 1.5px solid #235464;
+      font-size: 16px;
       font-weight: 800;
-      line-height: 1.24;
+      color: #B6CDD4;
+    }
+    .svc-btn.on {
+      background: #E05A47;
+      border-color: #E05A47;
+      color: #F4F6F5;
+    }
+    .radar-map {
+      height: 310px;
+      border-radius: 20px;
+      background: #0F2D37;
+      border: 1.5px solid #235464;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .order-item {
+      padding: 14px;
+      border-radius: 18px;
+      background: #153B48;
+      border: 1.5px solid #235464;
+      margin-bottom: 10px;
+    }
+    .oi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .badge-ver {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10B981;
+      color: #6EE7B7;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .badge-unver {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid #FBBF24;
+      color: #FBBF24;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .oi-sub {
+      font-size: 16px;
+      color: #B6CDD4;
+      font-weight: 700;
+    }
+    .par-icon {
+      position: absolute;
+      padding: 16px 20px;
+      border-radius: 22px;
+      background: #0F2D37;
+      border: 3px solid #FBBF24;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      font-size: 28px;
+      font-weight: 900;
+      color: #F4F6F5;
+      z-index: 3;
+      opacity: 0;
+    }
+    .p-moto {
+      left: 28px;
+      top: 230px;
+    }
+    .p-pkg {
+      right: 28px;
+      top: 320px;
+      border-color: #E05A47;
+    }
+    .p-pin {
+      left: 36px;
+      bottom: 160px;
+    }
+    .spark {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FBBF24;
+      box-shadow: 0 0 26px #FBBF24;
+      opacity: 0;
+      z-index: 2;
+    }
+    .sp1 { left: 160px; top: 190px; }
+    .sp2 { right: 150px; top: 560px; }
+    .sp3 { left: 180px; bottom: 260px; }
+    .wm-safe {
+      position: absolute;
+      right: 48px;
+      top: 1120px;
+      font-size: 20px;
+      font-weight: 800;
+      color: rgba(15, 45, 55, 0.55);
     }
   </style>
   <div id="root" data-composition-id="s2_radar" data-width="1080" data-height="1920">
-    <svg class="urban-grid" viewBox="0 0 1080 1920">
-      <path d="M0 240 L1080 190 M0 520 L1080 580 M0 880 L1080 820 M0 1160 L1080 1240 M180 0 L220 1920 M540 0 L520 1920 M880 0 L920 1920" stroke="#F4F6F5" stroke-width="3" fill="none" />
-      <path d="M90 360 Q480 280 960 440" stroke="#FBBF24" stroke-width="3" stroke-dasharray="12 14" fill="none" />
-    </svg>
+    <div id="s2-prev" class="prev-text">o entregas?</div>
 
-    <div id="s2-hdr" class="top-hdr">
-      <div class="brand-row">
-        <img src="assets/enruta_icon.png" alt="ENRUTA" />
-        <span>ENRUTA</span>
-      </div>
-      <div class="bcv-chip">TASA BCV · 949,22 Bs/USD</div>
+    <div id="s2-title" class="top-title">
+      <span class="t-enruta">ENRUTA</span> <span class="t-res">lo resuelve.</span>
     </div>
 
-    <div class="stage">
+    <div id="s2-stage" class="stage">
+      <!-- Parallax icons & #FBBF24 sparkles -->
+      <div id="s2-pmoto" class="par-icon p-moto">🏍️</div>
+      <div id="s2-ppkg" class="par-icon p-pkg">📦</div>
+      <div id="s2-ppin" class="par-icon p-pin">📍</div>
+      <div id="s2-sp1" class="spark sp1"></div>
+      <div id="s2-sp2" class="spark sp2"></div>
+      <div id="s2-sp3" class="spark sp3"></div>
+
+      <!-- Smartphone frame #0F2D37 showing full Radar PWA UI -->
       <div id="s2-phone" class="phone-frame">
         <div class="phone-screen">
           <div class="notch"></div>
-          <img id="s2-shot" class="shot-img" src="assets/shots/home.png" alt="CatalogPage ENRUTA" />
-        </div>
-      </div>
+          <div class="radar-hdr">
+            <span class="radar-ttl">Radar de pedidos</span>
+            <span style="font-size:15px;font-weight:800;color:#FBBF24;">● Activo</span>
+          </div>
 
-      <div id="s2-reveal" class="radial-reveal">
-        <div id="s2-moto" class="side-card card-moto">
-          <span class="badge-moto">Mototaxi</span>
-          <span class="card-copy">Traslados en tu zona</span>
-        </div>
-        <div id="s2-deliv" class="side-card card-deliv">
-          <span class="badge-deliv">Delivery</span>
-          <span class="card-copy">Entregas de comercios</span>
+          <div class="svc-sel">
+            <div class="svc-btn on">Mototaxi</div>
+            <div class="svc-btn">Delivery</div>
+            <div class="svc-btn">Ambos</div>
+          </div>
+
+          <div class="radar-map">
+            <svg viewBox="0 0 434 310" style="width:100%;height:100%;display:block;">
+              <path d="M0 90 L434 65 M0 205 L434 225 M130 0 L105 310 M300 0 L330 310" stroke="rgba(244,246,245,0.12)" stroke-width="2.5" fill="none" />
+              <path id="s2-route" d="M84 240 Q190 95 270 165 T360 88" fill="none" stroke="#E05A47" stroke-width="8" stroke-linecap="round" stroke-dasharray="480" stroke-dashoffset="480" />
+              <circle cx="84" cy="240" r="12" fill="#FBBF24" stroke="#F4F6F5" stroke-width="3" />
+              <circle cx="360" cy="88" r="12" fill="#E05A47" stroke="#F4F6F5" stroke-width="3" />
+            </svg>
+          </div>
+
+          <div class="order-item">
+            <div class="oi-head">
+              <strong style="font-size:18px;">Carrera · 2.3 km</strong>
+              <span class="badge-ver">✓ Verificado</span>
+            </div>
+            <div class="oi-sub">Av. Bolívar → Urb. Los Pinos · +$4.50</div>
+          </div>
+
+          <div class="order-item" style="border-color:#FBBF24;">
+            <div class="oi-head">
+              <strong style="font-size:18px;">Delivery · 1.8 km</strong>
+              <span class="badge-unver">No verificado</span>
+            </div>
+            <div class="oi-sub">Comercio Centro → Las Palmas · +$5.00</div>
+          </div>
         </div>
       </div>
     </div>
+
+    <div class="wm-safe">@enruta58</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s2-hdr", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.02);
+    // 00:03.000: Smartphone rises from bottom covering "o entregas?"
+    tl.fromTo("#s2-phone", { y: 920, scale: 0.94 }, { y: 0, scale: 1.0, duration: 0.52, ease: "power3.out" }, 0.00);
+    tl.to("#s2-prev", { opacity: 0, duration: 0.25 }, 0.15);
 
-    tl.fromTo(
-      "#s2-phone",
-      { opacity: 0, y: 55, scale: 0.90, rotateY: -8 },
-      { opacity: 1, y: 0, scale: 1.0, rotateY: -4, duration: 0.48, ease: "power3.out" },
-      0.04
-    );
-    tl.to("#s2-phone", { rotateY: 2, y: -12, duration: 6.0, ease: "sine.inOut" }, 0.55);
+    // 00:03.500: ENRUTA lo resuelve. enters + moto, package, pin parallax peek
+    tl.fromTo("#s2-title", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.45);
+    tl.fromTo("#s2-pmoto", { opacity: 0, x: 110 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.55);
+    tl.fromTo("#s2-ppkg", { opacity: 0, x: -110 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.62);
+    tl.fromTo("#s2-ppin", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.70);
 
-    tl.to("#s2-reveal", { clipPath: "circle(140% at 50% 50%)", duration: 0.90, ease: "power3.out" }, 0.85);
-    tl.fromTo("#s2-moto", { x: -30 }, { x: 0, duration: 0.48, ease: "power3.out" }, 0.92);
-    tl.to("#s2-moto", { y: -12, duration: 4.5, ease: "sine.inOut" }, 1.55);
-    tl.fromTo("#s2-deliv", { x: 30 }, { x: 0, duration: 0.48, ease: "power3.out" }, 2.05);
-    tl.to("#s2-deliv", { y: 12, duration: 3.4, ease: "sine.inOut" }, 2.65);
+    // 00:04.000 - 00:04.500: Route draws + pins & #FBBF24 sparkles expand outward
+    tl.to("#s2-route", { strokeDashoffset: 0, duration: 0.95, ease: "power2.out" }, 0.85);
+    tl.fromTo(["#s2-sp1", "#s2-sp2", "#s2-sp3"], { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1.15, duration: 0.45, stagger: 0.08, ease: "power3.out" }, 1.45);
+    tl.to("#s2-pmoto", { x: -18, y: -20, duration: 0.8, ease: "power2.out" }, 1.50);
+    tl.to("#s2-ppkg", { x: 18, y: -16, duration: 0.8, ease: "power2.out" }, 1.50);
+    tl.to("#s2-ppin", { x: -16, y: 18, duration: 0.8, ease: "power2.out" }, 1.50);
+
+    // 00:05.000 - 00:05.500: Max lateral spread then subtle exit drift before 00:06.000
+    tl.to("#s2-stage", { y: -24, scale: 0.98, duration: 0.48, ease: "power2.in" }, 2.50);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s2_radar"] = tl;

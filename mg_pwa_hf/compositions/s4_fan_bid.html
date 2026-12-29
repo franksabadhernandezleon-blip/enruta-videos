@@ -1,0 +1,198 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+      overflow: hidden;
+      background: #0F2D37;
+    }
+    .bg-rad {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, #E05A47 0%, #0F2D37 68%);
+    }
+    .terra-rise {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1920px;
+      height: 1100px;
+      background: #E05A47;
+      border-radius: 60px 60px 0 0;
+      z-index: 4;
+    }
+    .wave-top {
+      position: absolute;
+      top: -640px;
+      left: -140px;
+      right: -140px;
+      height: 620px;
+      background: #F4F6F5;
+      border-radius: 0 0 50% 50%;
+      box-shadow: 0 24px 50px rgba(15, 45, 55, 0.25);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 110px;
+      box-sizing: border-box;
+      z-index: 20;
+    }
+    .wave-title {
+      font-size: 74px;
+      font-weight: 900;
+      color: #0F2D37;
+      letter-spacing: -1.5px;
+    }
+    .wave-title span {
+      color: #E05A47;
+    }
+    .fan-stage {
+      position: absolute;
+      top: 290px;
+      left: 0;
+      right: 0;
+      height: 920px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      z-index: 10;
+    }
+    .fan-card {
+      position: absolute;
+      width: 390px;
+      height: 800px;
+      border-radius: 40px;
+      border: 9px solid #08171D;
+      background: #0F2D37;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      box-sizing: border-box;
+      color: #F4F6F5;
+    }
+    .fc-inner {
+      width: 100%;
+      height: 100%;
+      padding: 36px 22px 24px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .fc-hdr {
+      font-size: 22px;
+      font-weight: 900;
+      color: #FBBF24;
+    }
+    .fc-shot {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .bid-row {
+      display: flex;
+      gap: 10px;
+    }
+    .bid-pill {
+      flex: 1;
+      text-align: center;
+      padding: 14px 0;
+      border-radius: 14px;
+      background: #FBBF24;
+      color: #0F2D37;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .bid-pill.active {
+      background: #E05A47;
+      color: #F4F6F5;
+    }
+    .fc-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: #153B48;
+      border: 2px solid #235464;
+    }
+    .fc-status {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1.5px solid #10B981;
+      color: #6EE7B7;
+      font-size: 18px;
+      font-weight: 800;
+    }
+  </style>
+  <div id="root" data-composition-id="s4_fan_bid" data-width="1080" data-height="1920">
+    <div class="bg-rad"></div>
+    <div id="s4-terra" class="terra-rise"></div>
+
+    <!-- 00:14.000: Upper #F4F6F5 wave with "negocia tu tarifa" -->
+    <div id="s4-wave" class="wave-top">
+      <div id="s4-wt" class="wave-title">negocia <span>tu tarifa</span></div>
+    </div>
+
+    <!-- 00:12.500: 3 PWA views in tilted fan (Radar, Puja de tarifa, Detalle) -->
+    <div id="s4-fan" class="fan-stage">
+      <!-- Left: Radar de rutas -->
+      <div id="s4-c1" class="fan-card" style="z-index: 1;">
+        <img class="fc-shot" src="assets/shots/home.png" alt="Radar de rutas" />
+      </div>
+
+      <!-- Center: Puja de tarifa & estado del repartidor -->
+      <div id="s4-c2" class="fan-card" style="z-index: 3; border-color: #FBBF24;">
+        <div class="fc-inner">
+          <div class="fc-hdr">PUJA DE TARIFA</div>
+          <span class="fc-status">● Repartidor activo</span>
+          <div class="fc-box">
+            <div style="font-size:16px;color:#B6CDD4;font-weight:700;">Oferta del cliente</div>
+            <div style="font-size:44px;font-weight:900;color:#F4F6F5;margin-top:4px;">$3.20</div>
+          </div>
+          <div class="bid-row">
+            <div class="bid-pill">+$0.50</div>
+            <div class="bid-pill active">+$1.00</div>
+            <div class="bid-pill">+$2.00</div>
+          </div>
+          <div class="fc-box" style="border-color:#FBBF24;">
+            <div style="font-size:16px;color:#B6CDD4;font-weight:700;">Tu contraoferta</div>
+            <div style="font-size:46px;font-weight:900;color:#FBBF24;margin-top:4px;">$4.20</div>
+          </div>
+          <div style="margin-top:auto;padding:16px;border-radius:16px;background:#E05A47;text-align:center;font-size:22px;font-weight:900;">
+            Negociación directa
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Detalle del pedido / solicitud -->
+      <div id="s4-c3" class="fan-card" style="z-index: 2;">
+        <img class="fc-shot" src="assets/shots/rider_modal.png" alt="Detalle del pedido" />
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 00:12.500: Blurred transition into 3 PWA fan views
+    tl.fromTo("#s4-fan", { opacity: 0, filter: "blur(8px)", scale: 0.92 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.45, ease: "power3.out" }, 0.30);
+    tl.fromTo("#s4-c1", { x: -340, rotateY: 20, scale: 0.86 }, { x: -245, rotateY: 16, scale: 0.88, duration: 0.50, ease: "power3.out" }, 0.30);
+    tl.fromTo("#s4-c2", { y: 40, scale: 0.92 }, { y: 0, scale: 1.0, duration: 0.50, ease: "power3.out" }, 0.34);
+    tl.fromTo("#s4-c3", { x: 340, rotateY: -20, scale: 0.86 }, { x: 245, rotateY: -16, scale: 0.88, duration: 0.50, ease: "power3.out" }, 0.38);
+
+    // 00:13.500: #E05A47 rises from bottom nudging fan upward
+    tl.to("#s4-terra", { y: -420, duration: 0.65, ease: "power3.out" }, 1.50);
+    tl.to("#s4-fan", { y: -36, duration: 0.65, ease: "power3.out" }, 1.50);
+
+    // 00:14.000 - 00:14.500: Upper #F4F6F5 wave settles with "negocia tu tarifa"
+    tl.to("#s4-wave", { y: 500, duration: 0.55, ease: "power3.out" }, 2.00);
+    tl.fromTo("#s4-wt", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.25);
+
+    // Parallax drift across the 3 screens + 00:15.500 wave widens before 16s wipe
+    tl.to("#s4-c1", { x: -275, y: 18, duration: 1.4, ease: "sine.inOut" }, 2.30);
+    tl.to("#s4-c3", { x: 275, y: -18, duration: 1.4, ease: "sine.inOut" }, 2.30);
+    tl.to("#s4-wave", { y: 550, scaleX: 1.08, duration: 0.45, ease: "power2.inOut" }, 3.50);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s4_fan_bid"] = tl;
+  </script>
+</template>

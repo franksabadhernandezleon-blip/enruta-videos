@@ -1,0 +1,142 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+      overflow: hidden;
+      background: #F4F6F5;
+    }
+    .curve-band {
+      position: absolute;
+      top: -120px;
+      bottom: -120px;
+      width: 420px;
+      border-radius: 50%;
+      background: #E05A47;
+      pointer-events: none;
+    }
+    .band-left {
+      left: -460px;
+    }
+    .band-right {
+      right: -460px;
+      top: 420px;
+    }
+    .pan-world {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 260px;
+      box-sizing: border-box;
+    }
+    .dual-row {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+      justify-content: center;
+    }
+    .mode-card {
+      width: 440px;
+      height: 540px;
+      border-radius: 34px;
+      border: 6px solid #E05A47;
+      background: #F4F6F5;
+      box-shadow: 0 24px 54px rgba(15, 45, 55, 0.16);
+      padding: 40px 32px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 22px;
+    }
+    .mc-ico {
+      font-size: 96px;
+      line-height: 1;
+    }
+    .mc-title {
+      font-size: 56px;
+      font-weight: 900;
+      color: #0F2D37;
+      letter-spacing: 1px;
+    }
+    .mc-sub {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0F2D37;
+      opacity: 0.78;
+    }
+    .mc-pill {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: #FBBF24;
+      color: #0F2D37;
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .mc-pill.terra {
+      background: #E05A47;
+      color: #F4F6F5;
+    }
+    .rad-mask {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #E05A47 0%, #0F2D37 68%);
+      clip-path: circle(0% at 50% 48%);
+      z-index: 30;
+    }
+  </style>
+  <div id="root" data-composition-id="s3_modes" data-width="1080" data-height="1920">
+    <div id="s3-band-l" class="curve-band band-left"></div>
+    <div id="s3-band-r" class="curve-band band-right"></div>
+
+    <div id="s3-world" class="pan-world">
+      <div class="dual-row">
+        <div id="s3-moto" class="mode-card">
+          <div class="mc-ico">🏍️</div>
+          <div class="mc-title">MOTOTAXI</div>
+          <div class="mc-sub">Viajes directos y tu ruta activa</div>
+          <div class="mc-pill">ACTIVO</div>
+        </div>
+
+        <div id="s3-deliv" class="mode-card">
+          <div id="s3-deliv-ico" class="mc-ico">📦</div>
+          <div class="mc-title">DELIVERY</div>
+          <div class="mc-sub">Pedidos de comercios en tu zona</div>
+          <div class="mc-pill terra">COMERCIOS</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s3-rad" class="rad-mask"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-moto", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.02);
+    tl.fromTo("#s3-deliv", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.06);
+
+    // 00:07.000 - 00:08.500: Curved #E05A47 band left; MOTOTAXI focus + zoom
+    tl.to("#s3-band-l", { x: 240, duration: 0.65, ease: "power3.out" }, 1.00);
+    tl.to("#s3-moto", { scale: 1.12, boxShadow: "0 28px 60px rgba(251, 191, 36, 0.45)", borderColor: "#FBBF24", duration: 0.65, ease: "power3.out" }, 1.00);
+    tl.to("#s3-deliv", { opacity: 0.35, scale: 0.90, duration: 0.55, ease: "power2.out" }, 1.00);
+    tl.to("#s3-world", { x: 210, scale: 1.08, duration: 0.80, ease: "power3.inOut" }, 1.40);
+
+    // 00:09.000 - 00:11.000: Horizontal pan right -> DELIVERY focus + right curve climbs
+    tl.to("#s3-band-l", { x: -120, duration: 0.55, ease: "power2.in" }, 2.95);
+    tl.to("#s3-world", { x: -230, scale: 1.08, duration: 0.75, ease: "power3.inOut" }, 3.00);
+    tl.to("#s3-moto", { opacity: 0.32, scale: 0.90, filter: "blur(3px)", duration: 0.45 }, 3.00);
+    tl.to("#s3-deliv", { opacity: 1, scale: 1.12, boxShadow: "0 28px 60px rgba(224, 90, 71, 0.40)", duration: 0.55, ease: "power3.out" }, 3.15);
+    tl.to("#s3-band-r", { x: -220, y: -320, duration: 0.85, ease: "power3.out" }, 3.50);
+
+    // 00:11.500 - 00:12.000: DELIVERY blur + radial expansion
+    tl.to("#s3-deliv-ico", { scale: 1.25, filter: "blur(6px)", duration: 0.35, ease: "power2.in" }, 5.45);
+    tl.to("#s3-rad", { clipPath: "circle(140% at 50% 48%)", duration: 0.50, ease: "power3.inOut" }, 5.50);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s3_modes"] = tl;
+  </script>
+</template>

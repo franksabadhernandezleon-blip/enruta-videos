@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+      overflow: hidden;
+      background: #E05A47;
+    }
+    .panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 240px;
+      text-align: center;
+    }
+    .p1 { background: #E05A47; color: #F4F6F5; }
+    .p2 { background: #F4F6F5; color: #0F2D37; opacity: 0; }
+    .p3 { background: #0F2D37; color: #F4F6F5; opacity: 0; }
+    .p4 { background: #F4F6F5; opacity: 0; }
+    .big-verb {
+      font-size: 164px;
+      font-weight: 900;
+      letter-spacing: -4px;
+      line-height: 0.95;
+    }
+    .verb-sub {
+      margin-top: 22px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: rgba(15, 45, 55, 0.25);
+      border: 2px solid #F4F6F5;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .emblem-box {
+      width: 440px;
+      height: 360px;
+      border-radius: 42px;
+      background: #E05A47;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 28px 60px rgba(224, 90, 71, 0.32);
+    }
+    .emblem-box img {
+      width: 170px;
+      height: auto;
+      display: block;
+    }
+  </style>
+  <div id="root" data-composition-id="s6_rhythm_cuts" data-width="1080" data-height="1920">
+    <!-- 00:18.500: valida (#E05A47 / #F4F6F5) -->
+    <div id="s6-p1" class="panel p1">
+      <div id="s6-v1" class="big-verb">valida</div>
+      <div class="verb-sub">Registro por código de WhatsApp</div>
+    </div>
+
+    <!-- 00:19.000: puja (#F4F6F5 / #0F2D37) -->
+    <div id="s6-p2" class="panel p2">
+      <div id="s6-v2" class="big-verb">puja</div>
+    </div>
+
+    <!-- 00:19.500: cobra (#0F2D37 / #F4F6F5) -->
+    <div id="s6-p3" class="panel p3">
+      <div id="s6-v3" class="big-verb">cobra</div>
+    </div>
+
+    <!-- 00:20.000 - 00:20.500: contraction to rounded #E05A47 square ENRUTA icon on #F4F6F5 -->
+    <div id="s6-p4" class="panel p4">
+      <div id="s6-box" class="emblem-box">
+        <img id="s6-ico" src="assets/enruta_icon.png" alt="ENRUTA" />
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 00:18.500: valida
+    tl.fromTo("#s6-v1", { scale: 1.14, y: 20 }, { scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.00);
+
+    // 00:19.000: puja (fast vertical entrance)
+    tl.set("#s6-p2", { opacity: 1 }, 0.50);
+    tl.fromTo("#s6-v2", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: "power4.out" }, 0.50);
+
+    // 00:19.500: cobra
+    tl.set("#s6-p3", { opacity: 1 }, 1.00);
+    tl.fromTo("#s6-v3", { scale: 1.12, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.20, ease: "power4.out" }, 1.00);
+
+    // 00:20.000 -> 00:20.500: contracts to #E05A47 rounded rect then square ENRUTA icon centered on #F4F6F5
+    tl.set("#s6-p4", { opacity: 1 }, 1.48);
+    tl.fromTo("#s6-box", { width: 920, height: 1400, borderRadius: 60 }, { width: 240, height: 240, borderRadius: 44, duration: 0.48, ease: "power3.inOut" }, 1.50);
+    tl.fromTo("#s6-ico", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out" }, 1.70);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s6_rhythm_cuts"] = tl;
+  </script>
+</template>

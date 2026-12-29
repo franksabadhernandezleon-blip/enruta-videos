@@ -1,0 +1,189 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+      overflow: hidden;
+      background: #F4F6F5;
+      color: #0F2D37;
+    }
+    .arc-edge {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      border: 22px solid rgba(251, 191, 36, 0.38);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .arc-tr {
+      top: -220px;
+      right: -220px;
+    }
+    .arc-bl {
+      bottom: 240px;
+      left: -260px;
+      border-color: rgba(224, 90, 71, 0.28);
+    }
+    .scene-zoom {
+      position: absolute;
+      inset: 0;
+    }
+    .center-block {
+      position: absolute;
+      top: 260px;
+      left: 56px;
+      right: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      min-height: 260px;
+      position: relative;
+    }
+    .icon-square {
+      width: 240px;
+      height: 240px;
+      border-radius: 44px;
+      background: #E05A47;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 26px 54px rgba(224, 90, 71, 0.30);
+      border: 5px solid transparent;
+      flex-shrink: 0;
+    }
+    .icon-square img {
+      width: 170px;
+      height: auto;
+      display: block;
+    }
+    .copy-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+    }
+    .tu-ruta {
+      font-size: 84px;
+      font-weight: 900;
+      line-height: 0.98;
+      color: #0F2D37;
+      letter-spacing: -2px;
+    }
+    .tu-ganancia {
+      font-size: 84px;
+      font-weight: 900;
+      line-height: 0.98;
+      color: #E05A47;
+      letter-spacing: -2px;
+    }
+    .brand-lock {
+      margin-top: 34px;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      color: #0F2D37;
+      opacity: 0;
+    }
+    .direct-note {
+      margin-top: 14px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #0F2D37;
+      opacity: 0;
+      text-align: center;
+    }
+    .cta-row {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      opacity: 0;
+    }
+    .pwa-btn {
+      padding: 24px 56px;
+      border-radius: 999px;
+      background: #0F2D37;
+      border: 4px solid #FBBF24;
+      color: #F4F6F5;
+      font-size: 38px;
+      font-weight: 900;
+      box-shadow: 0 22px 48px rgba(15, 45, 55, 0.28);
+    }
+    .quad-pill {
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: #FBBF24;
+      color: #0F2D37;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .url-hint {
+      font-size: 24px;
+      font-weight: 800;
+      color: #E05A47;
+    }
+  </style>
+  <div id="root" data-composition-id="s7_brand_close" data-width="1080" data-height="1920">
+    <div id="s7-arc1" class="arc-edge arc-tr"></div>
+    <div id="s7-arc2" class="arc-edge arc-bl"></div>
+
+    <div id="s7-zoom" class="scene-zoom">
+      <div class="center-block">
+        <div class="hero-row">
+          <div id="s7-ico" class="icon-square">
+            <img src="assets/enruta_icon.png" alt="ENRUTA" />
+          </div>
+          <div id="s7-copy" class="copy-col">
+            <div class="tu-ruta">Tu ruta.</div>
+            <div class="tu-ganancia">Tu ganancia.</div>
+          </div>
+        </div>
+
+        <div id="s7-brand" class="brand-lock">ENRUTA</div>
+        <div id="s7-note" class="direct-note">Cobro directo sin intermediarios · Acceso rápido</div>
+
+        <div id="s7-cta-wrap" class="cta-row">
+          <div id="s7-cta" class="pwa-btn">Entra como PWA</div>
+          <div class="quad-pill">Súmate al cuadrante · Red local</div>
+          <div class="url-hint">enruta-pb2w.onrender.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 00:20.500: Square ENRUTA icon centered -> 00:21.000 shifts left as Tu ruta peeks
+    tl.fromTo("#s7-ico", { x: 245, scale: 1 }, { x: 245, scale: 1, duration: 0.35 }, 0.00);
+    tl.to("#s7-ico", { x: 0, duration: 0.45, ease: "power3.inOut" }, 0.45);
+    tl.fromTo("#s7-copy", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.65);
+
+    // 00:21.500: Brand lockup + Entra como PWA pill + quick access settle
+    tl.fromTo("#s7-brand", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.95);
+    tl.fromTo("#s7-note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 1.15);
+    tl.fromTo("#s7-cta-wrap", { opacity: 0, y: 20, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.5)" }, 1.25);
+
+    // 00:22.000 - 00:22.500: Soft #FBBF24 arcs on opposite edges
+    tl.fromTo("#s7-arc1", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.50, ease: "power2.out" }, 1.50);
+    tl.fromTo("#s7-arc2", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.50, ease: "power2.out" }, 2.00);
+
+    // 00:24.000: Soft micro-pulse on Entra como PWA CTA
+    tl.to("#s7-cta", { scale: 1.05, duration: 0.28, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.45);
+    // 00:24.500: Subtle #FBBF24 glint on ENRUTA emblem border
+    tl.to("#s7-ico", { borderColor: "#FBBF24", boxShadow: "0 0 36px rgba(251, 191, 36, 0.7)", duration: 0.28, yoyo: true, repeat: 1 }, 4.00);
+    // 00:25.000 - 00:25.500: Slight zoom-in 1.00 -> 1.02 preparing cut
+    tl.to("#s7-zoom", { scale: 1.02, duration: 0.90, ease: "power1.in" }, 4.50);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s7_brand_close"] = tl;
+  </script>
+</template>

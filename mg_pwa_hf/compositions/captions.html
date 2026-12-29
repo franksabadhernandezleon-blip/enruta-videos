@@ -10,8 +10,8 @@
       position: absolute;
       left: 56px;
       right: 56px;
-      top: 1240px;
-      height: 145px;
+      top: 1220px;
+      height: 160px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -23,18 +23,18 @@
       max-width: 930px;
       padding: 12px 24px;
       border-radius: 16px;
-      background: rgba(15, 45, 55, 0.86);
-      border: 1.5px solid rgba(251, 191, 36, 0.52);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.40);
-      font-size: 35px;
-      font-weight: 600;
+      background: rgba(15, 45, 55, 0.85);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      font-size: 36px;
+      font-weight: 700;
       line-height: 1.24;
       color: #F4F6F5;
       white-space: pre-line;
     }
     .cap-kw {
       color: #FBBF24;
-      font-weight: 800;
+      font-weight: 900;
     }
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
@@ -42,52 +42,43 @@
   </div>
   <script>
     const FALLBACK_SRT = `1
-00:00:00,000 --> 00:00:02,200
-¿Tienes moto y quieres
-empezar a generar?
+00:00:00,200 --> 00:00:02,800
+¿Te quitan margen por cada carrera
+o entregas?
 
 2
-00:00:02,200 --> 00:00:04,450
-Regístrate hoy en ENRUTA.
+00:00:03,000 --> 00:00:05,800
+ENRUTA lo resuelve en el radar.
 
 3
-00:00:04,450 --> 00:00:08,800
-Desde la misma app mueves mototaxi
-y entregas de comercios en tu zona,
+00:00:06,200 --> 00:00:11,600
+Mototaxi o delivery, con badges
+y tu ruta activa.
 
 4
-00:00:08,800 --> 00:00:11,160
-con la tasa BCV siempre visible.
+00:00:12,400 --> 00:00:16,000
+Negocia tu tarifa directo,
+sin intermediarios.
 
 5
-00:00:11,160 --> 00:00:14,100
-Entras a tu perfil, tocas
-Trabajar con nosotros,
+00:00:16,500 --> 00:00:18,400
+Cobra sin peajes:
+cliente a repartidor.
 
 6
-00:00:14,100 --> 00:00:17,500
-llenas tus datos, subes foto
-de cédula y moto,
+00:00:18,500 --> 00:00:20,400
+Valida por WhatsApp. Puja. Cobra.
 
 7
-00:00:17,500 --> 00:00:18,880
-y envías tu solicitud en minutos.
+00:00:20,800 --> 00:00:25,600
+Tu ruta. Tu ganancia.
+Entra como PWA.
 
 8
-00:00:18,880 --> 00:00:22,240
-Y lo mejor: el dinero va directo
-de la cuenta del cliente a la tuya,
+00:00:26,200 --> 00:00:29,600
+Busca @enruta58 y súmate al cuadrante.`;
 
-9
-00:00:22,240 --> 00:00:24,750
-sin intermediarios ni esperar retiros.
-
-10
-00:00:24,750 --> 00:00:28,680
-Entra al link en la bio de @enruta58
-y empieza a rodar hoy.`;
-
-    const KW_REGEX = /(ENRUTA|BCV|@enruta58|Trabajar con nosotros|mototaxi|entregas|solicitud|directo|sin intermediarios|link en la bio)/gi;
+    const KW_REGEX = /(ENRUTA|PWA|@enruta58|radar|Mototaxi|delivery|directo|WhatsApp|sin peajes)/gi;
 
     function appendHighlighted(container, text) {
       let last = 0;
@@ -124,7 +115,7 @@ y empieza a rodar hoy.`;
           if (!tsLine) return null;
           const [s, e] = tsLine.split("-->");
           const idx = lines.indexOf(tsLine);
-          const text = lines.slice(idx + 1).join("\n").trim();
+          const text = lines.slice(idx + 1).join("\n").replace(/\*\*/g, "").trim();
           return { start: parseTs(s), end: parseTs(e), text };
         })
         .filter((c) => c && c.text && c.end > c.start);
@@ -157,7 +148,7 @@ y empieza a rodar hoy.`;
         group.appendChild(box);
         host.appendChild(group);
 
-        const tStart = i === 0 && cue.start === 0 ? 0.04 : cue.start;
+        const tStart = cue.start;
         const tEnd = cue.end;
         const durIn = Math.min(0.12, (tEnd - tStart) * 0.22);
         const durOut = Math.min(0.08, (tEnd - tStart) * 0.18);
