@@ -15,9 +15,9 @@
     }
     .top-hit {
       position: absolute;
-      top: 84px;
-      left: 64px;
-      right: 64px;
+      top: 78px;
+      left: 60px;
+      right: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -32,7 +32,7 @@
       color: #E05A47;
     }
     .step-badge {
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
       background: #0F2D37;
       color: #FBBF24;
@@ -41,10 +41,10 @@
     }
     .stage {
       position: absolute;
-      top: 176px;
+      top: 168px;
       left: 0;
       right: 0;
-      height: 1000px;
+      height: 980px;
       perspective: 1200px;
       overflow: hidden;
     }
@@ -57,8 +57,8 @@
     }
     .fan-card {
       position: absolute;
-      width: 390px;
-      height: 780px;
+      width: 370px;
+      height: 760px;
       border-radius: 38px;
       border: 8px solid #08171D;
       background: #08171D;
@@ -74,10 +74,10 @@
     .phone-focus {
       position: absolute;
       left: 50%;
-      top: 10px;
-      width: 500px;
-      height: 980px;
-      margin-left: -250px;
+      top: 6px;
+      width: 450px;
+      height: 950px;
+      margin-left: -225px;
       border-radius: 44px;
       border: 10px solid #08171D;
       background: #08171D;
@@ -98,9 +98,9 @@
       position: absolute;
       top: 10px;
       left: 50%;
-      width: 126px;
-      height: 20px;
-      margin-left: -63px;
+      width: 120px;
+      height: 18px;
+      margin-left: -60px;
       border-radius: 999px;
       background: #08171D;
       z-index: 20;
@@ -116,25 +116,25 @@
     }
     .ring-account {
       position: absolute;
-      right: 26px;
-      top: 562px;
-      width: 214px;
-      height: 98px;
-      border-radius: 18px;
+      right: 22px;
+      top: 525px;
+      width: 192px;
+      height: 88px;
+      border-radius: 16px;
       border: 5px solid #FBBF24;
-      background: rgba(251, 191, 36, 0.16);
-      box-shadow: 0 0 26px rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.18);
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.6);
       opacity: 0;
     }
     .tap-dot {
       position: absolute;
-      right: 112px;
-      top: 590px;
-      width: 58px;
-      height: 58px;
+      right: 95px;
+      top: 545px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       border: 4px solid #F4F6F5;
-      background: rgba(251, 191, 36, 0.4);
+      background: rgba(251, 191, 36, 0.45);
       opacity: 0;
     }
     .hl-box {
@@ -143,41 +143,54 @@
       right: 24px;
       border-radius: 16px;
       border: 5px solid #FBBF24;
-      background: rgba(251, 191, 36, 0.12);
+      background: rgba(251, 191, 36, 0.14);
       opacity: 0;
     }
-    .hl-1 {
-      top: 140px;
-      height: 220px;
+    .hl-fields {
+      top: 105px;
+      height: 280px;
     }
-    .hl-2 {
-      top: 390px;
-      height: 360px;
-    }
-    .hl-send {
-      top: 840px;
-      height: 82px;
-      border-color: #E05A47;
-      background: rgba(224, 90, 71, 0.2);
-    }
-    .step-pill {
+    .upload-flash {
       position: absolute;
-      left: 56px;
-      right: 56px;
-      bottom: 36px;
-      padding: 18px 26px;
-      border-radius: 20px;
-      background: #0F2D37;
-      border: 3px solid #FBBF24;
-      color: #F4F6F5;
-      font-size: 25px;
-      font-weight: 800;
-      text-align: center;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      left: 24px;
+      right: 24px;
+      height: 68px;
+      border-radius: 14px;
+      border: 4px solid #FBBF24;
+      background: rgba(251, 191, 36, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 16px;
+      box-sizing: border-box;
       opacity: 0;
     }
-    .step-pill span {
-      color: #FBBF24;
+    .u-f1 {
+      top: 472px;
+    }
+    .u-f2 {
+      top: 562px;
+    }
+    .chk-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FBBF24;
+      color: #0F2D37;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+    .send-pulse {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 34px;
+      height: 64px;
+      border-radius: 16px;
+      border: 5px solid #FBBF24;
+      background: rgba(224, 90, 71, 0.35);
+      box-shadow: 0 0 34px rgba(224, 90, 71, 0.8);
+      opacity: 0;
     }
   </style>
   <div id="root" data-composition-id="s3_mode_bid" data-width="1080" data-height="1920">
@@ -189,7 +202,7 @@
     </div>
 
     <div class="stage">
-      <!-- 00:12.0 - 00:14.2: Fan carousel of 3 real PWA captures -->
+      <!-- 0.00-1.15s: Fast tilted fan of 3 captures -->
       <div id="s3-fan" class="fan-group">
         <div id="s3-f1" class="fan-card" style="z-index: 1;">
           <img src="assets/shots/home.png" alt="Inicio ENRUTA" />
@@ -198,11 +211,11 @@
           <img src="assets/shots/account.png" alt="Mi Cuenta ENRUTA" />
         </div>
         <div id="s3-f3" class="fan-card" style="z-index: 2;">
-          <img src="assets/shots/rider_modal.png" alt="Modal Trabaja con Nosotros" />
+          <img src="assets/shots/rider_modal.png" alt="Trabaja con Nosotros" />
         </div>
       </div>
 
-      <!-- 00:14.2 - 00:20.0: Focused smartphone with account.png -> rider_modal.png -->
+      <!-- 1.15-7.72s: Direct zoom to account.png -> rider_modal.png (no duplicate bottom pills) -->
       <div id="s3-phone" class="phone-focus">
         <div class="phone-screen">
           <div class="notch"></div>
@@ -214,58 +227,50 @@
           </div>
 
           <div id="s3-mod" class="screen-layer" style="opacity: 0;">
-            <img id="s3-mod-img" class="screen-img" src="assets/shots/rider_modal.png" alt="Trabaja con Nosotros" />
-            <div id="s3-hl1" class="hl-box hl-1"></div>
-            <div id="s3-hl2" class="hl-box hl-2"></div>
-            <div id="s3-hl3" class="hl-box hl-send"></div>
+            <img class="screen-img" src="assets/shots/rider_modal.png" alt="Trabaja con Nosotros" />
+            <div id="s3-hl1" class="hl-box hl-fields"></div>
+            <div id="s3-uf1" class="upload-flash u-f1"><span class="chk-badge">✓ CÉDULA CARGADA</span></div>
+            <div id="s3-uf2" class="upload-flash u-f2"><span class="chk-badge">✓ MOTO CARGADA</span></div>
+            <div id="s3-send" class="send-pulse"></div>
           </div>
         </div>
       </div>
-
-      <div id="s3-pill1" class="step-pill">Toca <span>Trabajar con nosotros / Motorizado</span></div>
-      <div id="s3-pill2" class="step-pill"><span>Cédula, Moto, Pago</span> y fotos en minutos</div>
-      <div id="s3-pill3" class="step-pill">Pulsa <span>Enviar Solicitud</span> y listo</div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s3-top", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.34, ease: "power4.out" }, 0.02);
+    tl.fromTo("#s3-top", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.30, ease: "power4.out" }, 0.02);
 
-    // 0.00-2.20s: Tilted fan carousel (home.png, account.png, rider_modal.png)
-    tl.fromTo("#s3-f1", { x: -340, rotateY: 22, scale: 0.84, opacity: 0 }, { x: -245, rotateY: 16, scale: 0.88, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.06);
-    tl.fromTo("#s3-f2", { y: 40, rotateY: 0, scale: 0.90, opacity: 0 }, { y: 0, rotateY: -4, scale: 1.0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.08);
-    tl.fromTo("#s3-f3", { x: 340, rotateY: -22, scale: 0.84, opacity: 0 }, { x: 245, rotateY: -16, scale: 0.88, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.10);
-    tl.to("#s3-f1", { x: -275, rotateY: 18, duration: 1.5, ease: "sine.inOut" }, 0.55);
-    tl.to("#s3-f3", { x: 275, rotateY: -18, duration: 1.5, ease: "sine.inOut" }, 0.55);
-    tl.to("#s3-f2", { scale: 1.04, rotateY: 4, duration: 1.5, ease: "sine.inOut" }, 0.55);
+    // Tight 1.10s fan carousel (0.00 -> 1.12s)
+    tl.fromTo("#s3-f1", { x: -320, rotateY: 22, scale: 0.84, opacity: 0 }, { x: -235, rotateY: 16, scale: 0.88, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.04);
+    tl.fromTo("#s3-f2", { y: 36, rotateY: 0, scale: 0.90, opacity: 0 }, { y: 0, rotateY: -4, scale: 1.0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.06);
+    tl.fromTo("#s3-f3", { x: 320, rotateY: -22, scale: 0.84, opacity: 0 }, { x: 235, rotateY: -16, scale: 0.88, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.08);
+    tl.to("#s3-fan", { opacity: 0, scale: 1.08, duration: 0.22, ease: "power2.in" }, 1.02);
 
-    // 2.20-4.00s: Zoom fast to account.png + pulse #FBBF24 on "Trabajar con nosotros / Motorizado"
-    tl.to("#s3-fan", { opacity: 0, scale: 1.06, duration: 0.24, ease: "power2.in" }, 2.08);
-    tl.fromTo("#s3-phone", { opacity: 0, scale: 0.92, rotateY: -4 }, { opacity: 1, scale: 1.0, rotateY: 0, duration: 0.30, ease: "power3.out" }, 2.18);
-    tl.fromTo("#s3-acc-ring", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1.03, duration: 0.30, ease: "power3.out" }, 2.45);
-    tl.fromTo("#s3-pill1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 2.45);
-    tl.fromTo("#s3-acc-tap", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 0.85, duration: 0.28, ease: "power3.out" }, 3.15);
-    tl.to("#s3-acc-tap", { scale: 1.4, opacity: 0, duration: 0.28, ease: "power2.out" }, 3.45);
+    // 1.15-3.05s: Direct zoom to Mi Cuenta + tap on "Trabajar con nosotros / Motorizado"
+    tl.fromTo("#s3-phone", { opacity: 0, scale: 0.90, rotateY: -4 }, { opacity: 1, scale: 1.0, rotateY: 0, duration: 0.28, ease: "power3.out" }, 1.14);
+    tl.fromTo("#s3-acc-ring", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1.03, duration: 0.28, ease: "power3.out" }, 1.48);
+    tl.fromTo("#s3-acc-tap", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 0.85, duration: 0.26, ease: "power3.out" }, 2.25);
+    tl.to("#s3-acc-tap", { scale: 1.45, opacity: 0, duration: 0.26, ease: "power2.out" }, 2.52);
 
-    // 4.00-8.00s: Transition to rider_modal.png + vertical pan + #FBBF24 highlights
-    tl.to("#s3-pill1", { opacity: 0, duration: 0.2 }, 3.85);
-    tl.to("#s3-acc", { xPercent: -100, opacity: 0, duration: 0.36, ease: "power3.inOut" }, 3.92);
-    tl.fromTo("#s3-mod", { xPercent: 100, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 3.95);
-    tl.to("#s3-phone", { rotateY: 3, y: -12, duration: 3.8, ease: "sine.inOut" }, 4.2);
+    // 3.00-7.72s: Transition into rider_modal.png
+    tl.to("#s3-acc", { xPercent: -100, opacity: 0, duration: 0.34, ease: "power3.inOut" }, 2.95);
+    tl.fromTo("#s3-mod", { xPercent: 100, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 2.98);
+    tl.to("#s3-phone", { rotateY: 3, y: -10, duration: 4.5, ease: "sine.inOut" }, 3.20);
 
-    // Highlight 1: Cédula + Moto + Modelo y Placa
-    tl.fromTo("#s3-hl1", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out" }, 4.40);
-    tl.fromTo("#s3-pill2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 4.40);
+    // Highlight Cédula + Moto + Placa
+    tl.fromTo("#s3-hl1", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out" }, 3.55);
+    tl.to("#s3-hl1", { opacity: 0, duration: 0.22 }, 4.55);
 
-    // Pan slightly + Highlight 2: Datos de Pago + Fotos
-    tl.to("#s3-hl1", { opacity: 0, duration: 0.2 }, 5.65);
-    tl.fromTo("#s3-hl2", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out" }, 5.75);
+    // Animated upload flash + checks on cedula_frente.jpg and moto_bera_placa.jpg
+    tl.fromTo("#s3-uf1", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.7)" }, 4.65);
+    tl.fromTo("#s3-uf2", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.7)" }, 5.25);
 
-    // Highlight 3: Enviar Solicitud pulse
-    tl.to("#s3-hl2", { opacity: 0, duration: 0.2 }, 6.80);
-    tl.to("#s3-pill2", { opacity: 0, duration: 0.2 }, 6.80);
-    tl.fromTo("#s3-hl3", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1.03, duration: 0.28, ease: "back.out(1.7)" }, 6.90);
-    tl.fromTo("#s3-pill3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 6.90);
+    // Stronger pulse on "Enviar Solicitud"
+    tl.to("#s3-uf1", { opacity: 0, duration: 0.2 }, 6.05);
+    tl.to("#s3-uf2", { opacity: 0, duration: 0.2 }, 6.05);
+    tl.fromTo("#s3-send", { opacity: 0, scale: 0.90 }, { opacity: 1, scale: 1.04, duration: 0.24, ease: "back.out(1.8)" }, 6.18);
+    tl.to("#s3-send", { scale: 0.96, opacity: 0.65, duration: 0.26, yoyo: true, repeat: 2, ease: "sine.inOut" }, 6.45);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s3_mode_bid"] = tl;

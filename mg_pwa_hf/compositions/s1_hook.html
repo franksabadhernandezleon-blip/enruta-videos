@@ -30,6 +30,25 @@
       color: #E05A47;
       margin-top: 10px;
     }
+    .day-flash {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: #0F2D37;
+      border: 3px solid #FBBF24;
+      color: #F4F6F5;
+      font-size: 26px;
+      font-weight: 800;
+      opacity: 0;
+    }
+    .day-flash img {
+      width: 36px;
+      height: auto;
+      display: block;
+    }
     .night-layer {
       position: absolute;
       inset: 0;
@@ -73,10 +92,10 @@
     .phone-peek {
       position: absolute;
       left: 50%;
-      top: 1120px;
-      width: 560px;
+      top: 1100px;
+      width: 450px;
       height: 360px;
-      margin-left: -280px;
+      margin-left: -225px;
       border-radius: 44px 44px 0 0;
       border: 10px solid #08171D;
       border-bottom: none;
@@ -87,11 +106,11 @@
       overflow: hidden;
     }
     .peek-notch {
-      width: 132px;
-      height: 22px;
+      width: 120px;
+      height: 20px;
       border-radius: 999px;
       background: #08171D;
-      margin: 12px auto 16px auto;
+      margin: 10px auto 12px auto;
     }
     .peek-shot {
       width: 100%;
@@ -100,10 +119,14 @@
     }
   </style>
   <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
-    <!-- 00:00.0 - 00:02.2: Blanco Hueso + word by word -->
+    <!-- 00:00.0 - 00:02.2: Blanco Hueso + word by word + subtle retention flash at 1.60s -->
     <div id="s1-day" class="day-layer">
       <span id="s1-w1" class="day-word">¿MOTO</span>
       <span id="s1-w2" class="day-word accent">PARADA?</span>
+      <div id="s1-flash" class="day-flash">
+        <img src="assets/enruta_icon.png" alt="ENRUTA" />
+        <span>ACTIVA INGRESOS HOY</span>
+      </div>
     </div>
 
     <!-- 00:02.2 - 00:04.45: Hard cut to Azul Petróleo -->
@@ -114,7 +137,6 @@
       <div id="s1-ul" class="reg-ul"></div>
     </div>
 
-    <!-- Smartphone top peeking in final 0.4s -->
     <div id="s1-peek" class="phone-peek">
       <div class="peek-notch"></div>
       <img class="peek-shot" src="assets/shots/home.png" alt="ENRUTA Home" />
@@ -122,9 +144,10 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // 180ms kinetic typographic hits (cubic-bezier(0.2, 0.9, 0.3, 1), scale 1.12 -> 1.0)
     tl.fromTo("#s1-w1", { opacity: 0, scale: 1.12, y: 24 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.04);
-    tl.fromTo("#s1-w2", { opacity: 0, scale: 1.12, y: 24 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.52);
+    tl.fromTo("#s1-w2", { opacity: 0, scale: 1.12, y: 24 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.50);
+    // Subtle micro-subtitle + logo flash in final 0.55s of "¿MOTO PARADA?"
+    tl.fromTo("#s1-flash", { opacity: 0, scale: 0.9, y: 18 }, { opacity: 1, scale: 1.02, y: 0, duration: 0.22, ease: "power4.out" }, 1.58);
 
     // Hard cut at 2.20s -> REGÍSTRATE EN ENRUTA
     tl.set("#s1-day", { display: "none" }, 2.20);
@@ -134,8 +157,8 @@
     tl.fromTo("#s1-r2", { opacity: 0, scale: 1.12, y: 20 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 2.34);
     tl.fromTo("#s1-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power3.out" }, 2.48);
 
-    // Smartphone peeking from bottom in last 0.4s (4.05..4.45s)
-    tl.fromTo("#s1-peek", { opacity: 0, y: 220 }, { opacity: 1, y: -90, duration: 0.40, ease: "power3.out" }, 4.05);
+    // Smartphone peeking from bottom in final 0.45s (4.00..4.45s)
+    tl.fromTo("#s1-peek", { opacity: 0, y: 220 }, { opacity: 1, y: -90, duration: 0.45, ease: "power3.out" }, 4.00);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s1_hook"] = tl;
