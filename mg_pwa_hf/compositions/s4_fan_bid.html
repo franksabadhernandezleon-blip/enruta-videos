@@ -17,24 +17,12 @@
         linear-gradient(90deg, rgba(244, 246, 245, 0.05) 2px, transparent 2px);
       background-size: 90px 90px;
     }
-    .s4-radial {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 2400px;
-      height: 2400px;
-      margin-left: -1200px;
-      margin-top: -1200px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #E05A47 0%, #0F2D37 58%);
-      z-index: 2;
-    }
     .s4-wave-top {
       position: absolute;
       top: -40px;
       left: -60px;
       width: 1200px;
-      height: 410px;
+      height: 390px;
       background: #F4F6F5;
       border-bottom-left-radius: 540px 130px;
       border-bottom-right-radius: 540px 130px;
@@ -44,11 +32,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding-top: 40px;
+      padding-top: 38px;
       text-align: center;
     }
     .s4-kicker {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: 5px;
       color: #E05A47;
@@ -56,21 +44,19 @@
       margin-bottom: 8px;
     }
     .s4-title {
-      font-size: 74px;
+      font-size: 70px;
       font-weight: 900;
       line-height: 1.02;
       color: #0F2D37;
       letter-spacing: -2px;
     }
-    .s4-title span {
-      color: #E05A47;
-    }
+    .s4-title span { color: #E05A47; }
     .s4-bottom-bar {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 430px;
+      height: 410px;
       background: linear-gradient(180deg, #E05A47 0%, #C44634 100%);
       border-top-left-radius: 84px;
       border-top-right-radius: 84px;
@@ -81,15 +67,15 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: 390px;
-      height: 760px;
+      top: 380px;
+      height: 750px;
       z-index: 20;
     }
     .s4-card {
       position: absolute;
       top: 20px;
       width: 390px;
-      height: 720px;
+      height: 710px;
       border-radius: 40px;
       background: #08171D;
       padding: 10px;
@@ -97,19 +83,13 @@
       border: 3px solid rgba(244, 246, 245, 0.16);
       overflow: hidden;
     }
-    #s4-c1 {
-      left: 48px;
-      z-index: 18;
-    }
-    #s4-c3 {
-      right: 48px;
-      z-index: 18;
-    }
+    #s4-c1 { left: 48px; z-index: 18; }
+    #s4-c3 { right: 48px; z-index: 18; }
     #s4-c2 {
       left: 315px;
       top: 0;
       width: 450px;
-      height: 750px;
+      height: 740px;
       z-index: 24;
       border: 4px solid #FBBF24;
       box-shadow: 0 38px 80px rgba(8, 23, 29, 0.72), 0 0 36px rgba(251, 191, 36, 0.28);
@@ -150,14 +130,14 @@
       background: rgba(8, 23, 29, 0.95);
       border: 3px solid #FBBF24;
       border-radius: 26px;
-      padding: 18px 18px 16px;
+      padding: 16px 18px;
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
     }
     .s4-bid-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .s4-bid-label {
       font-size: 20px;
@@ -185,7 +165,7 @@
       text-align: center;
       font-size: 24px;
       font-weight: 900;
-      padding: 12px 6px;
+      padding: 11px 6px;
       border-radius: 14px;
       background: #0F2D37;
       color: #F4F6F5;
@@ -217,10 +197,9 @@
 
   <div id="root" data-composition-id="s4_fan_bid" data-width="1080" data-height="1920">
     <div class="s4-grid"></div>
-    <div class="s4-radial" id="s4-radial"></div>
 
     <div class="s4-wave-top" id="s4-wave">
-      <div class="s4-kicker">TU TARIFA · SIN RODEOS</div>
+      <div class="s4-kicker">TU TARIFA · TASA BCV</div>
       <div class="s4-title">Contraoferta <span>al toque</span></div>
     </div>
 
@@ -229,22 +208,22 @@
     <div class="s4-fan" id="s4-fan">
       <div class="s4-card" id="s4-c1">
         <div class="s4-screen">
-          <img src="assets/shots/home.png" alt="Inicio ENRUTA Tasa BCV" />
-          <div class="s4-tag-top">BCV 949,22 Bs</div>
+          <img src="assets/shots/account.png" alt="Mi Cuenta ENRUTA" />
+          <div class="s4-tag-top">REGISTRO MOTORIZADO</div>
         </div>
       </div>
 
       <div class="s4-card" id="s4-c3">
         <div class="s4-screen">
-          <img src="assets/shots/rider_modal.png" alt="Registro motorizado ENRUTA" />
+          <img src="assets/shots/rider_modal.png" alt="Solicitud Motorizado ENRUTA" />
           <div class="s4-tag-top">ACTIVA TU CUENTA</div>
         </div>
       </div>
 
       <div class="s4-card" id="s4-c2">
         <div class="s4-screen">
-          <img src="assets/shots/account.png" alt="Perfil y acceso motorizado ENRUTA" />
-          <div class="s4-tag-top">MOTORIZADO PWA</div>
+          <img src="assets/shots/radar_active.png" alt="Radar Activo ENRUTA" />
+          <div class="s4-tag-top">RADAR EN VIVO</div>
           <div class="s4-bid-float" id="s4-bid-box">
             <div class="s4-bid-row">
               <span class="s4-bid-label">Contraofertar</span>
@@ -266,29 +245,26 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    gsap.set("#s4-radial", { scale: 0.08, opacity: 1 });
-    gsap.set("#s4-wave", { y: -380, opacity: 0 });
-    gsap.set("#s4-bottom", { y: 420, opacity: 0 });
-    gsap.set("#s4-c1", { x: 240, y: 120, rotation: 0, scale: 0.78, opacity: 0 });
-    gsap.set("#s4-c3", { x: -240, y: 120, rotation: 0, scale: 0.78, opacity: 0 });
-    gsap.set("#s4-c2", { y: 190, scale: 0.84, opacity: 0 });
-    gsap.set("#s4-bid-box", { y: 40, opacity: 0, scale: 0.92 });
-    gsap.set("#s4-note", { y: 40, opacity: 0 });
+    gsap.set("#s4-wave", { y: -360, opacity: 0 });
+    gsap.set("#s4-bottom", { y: 400, opacity: 0 });
+    gsap.set("#s4-c1", { x: 220, y: 80, rotation: 0, scale: 0.82, opacity: 0 });
+    gsap.set("#s4-c3", { x: -220, y: 80, rotation: 0, scale: 0.82, opacity: 0 });
+    gsap.set("#s4-c2", { scale: 1.08, y: 40, opacity: 1 });
+    gsap.set("#s4-bid-box", { y: 30, opacity: 0, scale: 0.92 });
+    gsap.set("#s4-note", { y: 32, opacity: 0 });
 
-    tl.to("#s4-radial", { scale: 1.35, opacity: 0, duration: 0.65, ease: "power2.out" }, 0.0)
-      .to("#s4-wave", { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 0.25)
-      .to("#s4-bottom", { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.30)
-      .to("#s4-c2", { y: 0, scale: 1.0, opacity: 1, duration: 0.50, ease: "back.out(1.2)" }, 0.32)
-      .to("#s4-c1", { x: 0, y: 26, rotation: -8, scale: 0.94, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.42)
-      .to("#s4-c3", { x: 0, y: 26, rotation: 8, scale: 0.94, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.42)
-      .to("#s4-bid-box", { y: 0, opacity: 1, scale: 1.0, duration: 0.42, ease: "back.out(1.5)" }, 0.95)
-      .to("#s4-note", { y: 0, opacity: 1, duration: 0.38, ease: "power2.out" }, 1.15)
-      .to("#s4-chip-mid", { scale: 1.14, duration: 0.22, ease: "power2.out" }, 1.65)
-      .to("#s4-chip-mid", { scale: 1.0, duration: 0.24, ease: "power2.inOut" }, 1.88)
-      .to("#s4-c1", { y: 12, rotation: -10, duration: 1.45, ease: "sine.inOut" }, 1.20)
-      .to("#s4-c3", { y: 40, rotation: 10, duration: 1.45, ease: "sine.inOut" }, 1.20)
-      .to("#s4-c2", { y: -12, scale: 1.03, duration: 1.45, ease: "sine.inOut" }, 1.20)
-      .to("#s4-fan", { scale: 1.04, y: -14, duration: 1.10, ease: "power1.inOut" }, 2.75);
+    tl.to("#s4-wave", { y: 0, opacity: 1, duration: 0.40, ease: "power3.out" }, 0.05)
+      .to("#s4-bottom", { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.08)
+      .to("#s4-c2", { y: 0, scale: 1.0, duration: 0.42, ease: "power3.out" }, 0.05)
+      .to("#s4-c1", { x: 0, y: 24, rotation: -8, scale: 0.94, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.16)
+      .to("#s4-c3", { x: 0, y: 24, rotation: 8, scale: 0.94, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.16)
+      .to("#s4-bid-box", { y: 0, opacity: 1, scale: 1.0, duration: 0.36, ease: "back.out(1.4)" }, 0.55)
+      .to("#s4-note", { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 0.72)
+      .to("#s4-chip-mid", { scale: 1.14, duration: 0.20, ease: "power2.out" }, 1.10)
+      .to("#s4-chip-mid", { scale: 1.0, duration: 0.22, ease: "power2.inOut" }, 1.32)
+      .to("#s4-c1", { y: 10, rotation: -10, duration: 1.45, ease: "sine.inOut" }, 1.10)
+      .to("#s4-c3", { y: 38, rotation: 10, duration: 1.45, ease: "sine.inOut" }, 1.10)
+      .to("#s4-fan", { scale: 1.04, y: -12, duration: 1.10, ease: "power1.inOut" }, 1.85);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s4_fan_bid"] = tl;

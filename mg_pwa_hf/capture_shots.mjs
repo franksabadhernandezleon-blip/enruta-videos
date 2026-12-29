@@ -81,6 +81,7 @@ try {
     ["#shot-home", "home.png"],
     ["#shot-account", "account.png"],
     ["#shot-rider-modal", "rider_modal.png"],
+    ["#shot-radar-active", "radar_active.png"],
   ];
 
   for (const [selector, filename] of targets) {
@@ -108,6 +109,7 @@ try {
       uploadCedula: relBox("shot-rider-modal", "upload-cedula"),
       uploadMoto: relBox("shot-rider-modal", "upload-moto"),
       btnEnviar: relBox("shot-rider-modal", "btn-enviar"),
+      btnContraofertar: relBox("shot-radar-active", "btn-contraofertar"),
     };
   });
 

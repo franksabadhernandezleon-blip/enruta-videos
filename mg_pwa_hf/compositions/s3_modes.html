@@ -1,5 +1,6 @@
 <template>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     #root {
       position: absolute;
       inset: 0;
@@ -16,13 +17,8 @@
       background: #E05A47;
       pointer-events: none;
     }
-    .band-left {
-      left: -460px;
-    }
-    .band-right {
-      right: -460px;
-      top: 420px;
-    }
+    .band-left { left: -460px; }
+    .band-right { right: -460px; top: 420px; }
     .pan-world {
       position: absolute;
       inset: 0;
@@ -30,7 +26,7 @@
       align-items: center;
       justify-content: center;
       padding-bottom: 260px;
-      box-sizing: border-box;
+      z-index: 10;
     }
     .dual-row {
       display: flex;
@@ -46,7 +42,6 @@
       background: #F4F6F5;
       box-shadow: 0 24px 54px rgba(15, 45, 55, 0.16);
       padding: 40px 32px;
-      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -54,22 +49,9 @@
       text-align: center;
       gap: 22px;
     }
-    .mc-ico {
-      font-size: 96px;
-      line-height: 1;
-    }
-    .mc-title {
-      font-size: 56px;
-      font-weight: 900;
-      color: #0F2D37;
-      letter-spacing: 1px;
-    }
-    .mc-sub {
-      font-size: 26px;
-      font-weight: 700;
-      color: #0F2D37;
-      opacity: 0.78;
-    }
+    .mc-ico { font-size: 96px; line-height: 1; }
+    .mc-title { font-size: 56px; font-weight: 900; color: #0F2D37; letter-spacing: 1px; }
+    .mc-sub { font-size: 26px; font-weight: 700; color: #0F2D37; opacity: 0.82; }
     .mc-pill {
       padding: 10px 24px;
       border-radius: 999px;
@@ -78,18 +60,140 @@
       font-size: 22px;
       font-weight: 900;
     }
-    .mc-pill.terra {
-      background: #E05A47;
-      color: #F4F6F5;
-    }
-    .rad-mask {
+    .mc-pill.terra { background: #E05A47; color: #F4F6F5; }
+
+    /* 00:09 - 00:13: Active ENRUTA Radar Zoom Layer */
+    #s3-radar-stage {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, #E05A47 0%, #0F2D37 68%);
+      background: #0F2D37;
+      z-index: 25;
+      overflow: hidden;
       clip-path: circle(0% at 50% 48%);
+    }
+    .s3-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(244, 246, 245, 0.05) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(244, 246, 245, 0.05) 2px, transparent 2px);
+      background-size: 84px 84px;
+    }
+    .s3-hdr {
+      position: absolute;
+      top: 58px;
+      left: 56px;
+      right: 56px;
+      text-align: center;
       z-index: 30;
     }
+    .s3-kicker {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #FBBF24;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .s3-headline {
+      font-size: 58px;
+      font-weight: 900;
+      color: #F4F6F5;
+      letter-spacing: -1.5px;
+    }
+    .s3-headline span { color: #E05A47; }
+
+    #s3-pan-cam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 195px;
+      height: 920px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 28;
+    }
+    .s3-phone {
+      width: 460px;
+      height: 910px;
+      border-radius: 46px;
+      border: 10px solid #08171D;
+      background: #08171D;
+      box-shadow: 0 34px 72px rgba(0, 0, 0, 0.58);
+      overflow: hidden;
+      position: relative;
+    }
+    .s3-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #0B1F2A;
+      position: relative;
+    }
+    .s3-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .s3-bid-overlay {
+      position: absolute;
+      right: 36px;
+      bottom: 84px;
+      width: 390px;
+      background: rgba(8, 23, 29, 0.96);
+      border: 3px solid #FBBF24;
+      border-radius: 26px;
+      padding: 18px 20px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58);
+      z-index: 35;
+    }
+    .s3-bid-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .s3-bid-title {
+      font-size: 21px;
+      font-weight: 900;
+      color: #FBBF24;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .s3-bid-km {
+      font-size: 18px;
+      font-weight: 800;
+      color: #F4F6F5;
+      background: #E05A47;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .s3-bid-chips {
+      display: flex;
+      gap: 10px;
+    }
+    .s3-chip {
+      flex: 1;
+      text-align: center;
+      padding: 12px 6px;
+      border-radius: 14px;
+      background: #0F2D37;
+      border: 2px solid rgba(244, 246, 245, 0.2);
+      color: #F4F6F5;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .s3-chip.active {
+      background: #FBBF24;
+      color: #08171D;
+      border-color: #F4F6F5;
+    }
   </style>
+
   <div id="root" data-composition-id="s3_modes" data-width="1080" data-height="1920">
     <div id="s3-band-l" class="curve-band band-left"></div>
     <div id="s3-band-r" class="curve-band band-right"></div>
@@ -112,29 +216,74 @@
       </div>
     </div>
 
-    <div id="s3-rad" class="rad-mask"></div>
+    <!-- 00:09 - 00:13: DELIVERY zoom into active ENRUTA Radar + lateral Contraofertar pan -->
+    <div id="s3-radar-stage">
+      <div class="s3-grid"></div>
+      <div class="s3-hdr" id="s3-hdr">
+        <div class="s3-kicker">RADAR EN VIVO · ENRUTA</div>
+        <div class="s3-headline">Elige ruta y <span>contraoferta</span></div>
+      </div>
+
+      <div id="s3-pan-cam">
+        <div class="s3-phone" id="s3-phone">
+          <div class="s3-screen">
+            <img src="assets/shots/radar_active.png" alt="Radar activo ENRUTA con ruta, pines y badges" />
+          </div>
+        </div>
+
+        <div class="s3-bid-overlay" id="s3-bid-overlay">
+          <div class="s3-bid-head">
+            <span class="s3-bid-title">Contraofertar</span>
+            <span class="s3-bid-km">2.8 km · $4.20</span>
+          </div>
+          <div class="s3-bid-chips">
+            <div class="s3-chip">+$0.50</div>
+            <div class="s3-chip active" id="s3-chip-hit">+$1.00</div>
+            <div class="s3-chip">+$2.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s3-moto", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.02);
-    tl.fromTo("#s3-deliv", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.06);
 
-    // 00:07.000 - 00:08.500: Curved #E05A47 band left; MOTOTAXI focus + zoom
-    tl.to("#s3-band-l", { x: 240, duration: 0.65, ease: "power3.out" }, 1.00);
-    tl.to("#s3-moto", { scale: 1.12, boxShadow: "0 28px 60px rgba(251, 191, 36, 0.45)", borderColor: "#FBBF24", duration: 0.65, ease: "power3.out" }, 1.00);
-    tl.to("#s3-deliv", { opacity: 0.35, scale: 0.90, duration: 0.55, ease: "power2.out" }, 1.00);
-    tl.to("#s3-world", { x: 210, scale: 1.08, duration: 0.80, ease: "power3.inOut" }, 1.40);
+    gsap.set("#s3-moto, #s3-deliv", { opacity: 0, y: 36 });
+    gsap.set("#s3-radar-stage", { clipPath: "circle(0% at 62% 48%)" });
+    gsap.set("#s3-hdr", { y: -26, opacity: 0 });
+    gsap.set("#s3-phone", { scale: 0.78, y: 60, opacity: 0 });
+    gsap.set("#s3-bid-overlay", { x: 120, opacity: 0, scale: 0.9 });
 
-    // 00:09.000 - 00:11.000: Horizontal pan right -> DELIVERY focus + right curve climbs
-    tl.to("#s3-band-l", { x: -120, duration: 0.55, ease: "power2.in" }, 2.95);
-    tl.to("#s3-world", { x: -230, scale: 1.08, duration: 0.75, ease: "power3.inOut" }, 3.00);
-    tl.to("#s3-moto", { opacity: 0.32, scale: 0.90, filter: "blur(3px)", duration: 0.45 }, 3.00);
-    tl.to("#s3-deliv", { opacity: 1, scale: 1.12, boxShadow: "0 28px 60px rgba(224, 90, 71, 0.40)", duration: 0.55, ease: "power3.out" }, 3.15);
-    tl.to("#s3-band-r", { x: -220, y: -320, duration: 0.85, ease: "power3.out" }, 3.50);
+    // 06:00 - 06:50: Dual mode entry
+    tl.to("#s3-moto", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.02)
+      .to("#s3-deliv", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.06)
 
-    // 00:11.500 - 00:12.000: DELIVERY blur + radial expansion
-    tl.to("#s3-deliv-ico", { scale: 1.25, filter: "blur(6px)", duration: 0.35, ease: "power2.in" }, 5.45);
-    tl.to("#s3-rad", { clipPath: "circle(140% at 50% 48%)", duration: 0.50, ease: "power3.inOut" }, 5.50);
+      // 06:50 - 08:20: Curved left band -> MOTOTAXI focus
+      .to("#s3-band-l", { x: 240, duration: 0.55, ease: "power3.out" }, 0.65)
+      .to("#s3-moto", { scale: 1.10, boxShadow: "0 28px 60px rgba(251, 191, 36, 0.45)", borderColor: "#FBBF24", duration: 0.55, ease: "power3.out" }, 0.65)
+      .to("#s3-deliv", { opacity: 0.35, scale: 0.90, duration: 0.45, ease: "power2.out" }, 0.65)
+      .to("#s3-world", { x: 210, scale: 1.07, duration: 0.65, ease: "power3.inOut" }, 0.90)
+
+      // 08:20 - 09:10: Pan right -> DELIVERY surge into active zoom
+      .to("#s3-band-l", { x: -120, duration: 0.40, ease: "power2.in" }, 1.90)
+      .to("#s3-world", { x: -230, scale: 1.09, duration: 0.60, ease: "power3.inOut" }, 1.95)
+      .to("#s3-moto", { opacity: 0.28, scale: 0.88, duration: 0.38 }, 1.95)
+      .to("#s3-deliv", { opacity: 1, scale: 1.14, boxShadow: "0 28px 60px rgba(224, 90, 71, 0.42)", duration: 0.45, ease: "power3.out" }, 2.10)
+      .to("#s3-band-r", { x: -220, y: -320, duration: 0.55, ease: "power3.out" }, 2.35)
+
+      // 09:00 - 10:60 (3.00s - 4.60s): DELIVERY zoom activates real ENRUTA Radar (radar_active.png)
+      .to("#s3-deliv-ico", { scale: 1.28, duration: 0.32, ease: "power2.in" }, 2.85)
+      .to("#s3-radar-stage", { clipPath: "circle(145% at 62% 48%)", duration: 0.55, ease: "power3.inOut" }, 3.00)
+      .to("#s3-hdr", { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 3.30)
+      .to("#s3-phone", { scale: 1.02, y: 0, opacity: 1, duration: 0.52, ease: "back.out(1.2)" }, 3.25)
+
+      // 10:70 - 13:00 (4.70s - 7.00s): Lateral pan + zoom pulse on Contraofertar (+$0.50 / +$1.00 / +$2.00)
+      .to("#s3-pan-cam", { x: -86, scale: 1.12, duration: 0.72, ease: "power3.inOut" }, 4.65)
+      .to("#s3-bid-overlay", { x: 0, opacity: 1, scale: 1.0, duration: 0.44, ease: "back.out(1.4)" }, 4.85)
+      .to("#s3-chip-hit", { scale: 1.16, duration: 0.24, ease: "power2.out" }, 5.35)
+      .to("#s3-chip-hit", { scale: 1.0, duration: 0.26, ease: "power2.inOut" }, 5.60)
+      .to("#s3-pan-cam", { x: -42, scale: 1.06, duration: 0.85, ease: "sine.inOut" }, 6.05);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s3_modes"] = tl;

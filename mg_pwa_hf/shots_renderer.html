@@ -374,6 +374,117 @@
         font-size: 14px;
         font-weight: 900;
       }
+      .radar-filters {
+        display: flex;
+        gap: 6px;
+        margin-top: 2px;
+      }
+      .badge-v {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.18);
+        border: 1px solid #10b981;
+        color: #6ee7b7;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .badge-nv {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(251, 191, 36, 0.16);
+        border: 1px solid #fbbf24;
+        color: #fbbf24;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .radar-map-box {
+        position: relative;
+        height: 215px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #0b1f2a;
+        border: 1.5px solid #235464;
+      }
+      .radar-dist-pill {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        background: rgba(8, 23, 29, 0.92);
+        border: 1.5px solid #e05a47;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: 800;
+        color: #f4f6f5;
+      }
+      .radar-order-card {
+        background: #153b48;
+        border: 1.5px solid #235464;
+        border-radius: 16px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .radar-order-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .radar-addr {
+        font-size: 11.5px;
+        line-height: 1.35;
+        color: #f4f6f5;
+      }
+      .radar-addr strong {
+        color: #fbbf24;
+      }
+      .radar-bid-strip {
+        display: flex;
+        gap: 6px;
+      }
+      .radar-bid-chip {
+        flex: 1;
+        text-align: center;
+        padding: 7px 4px;
+        border-radius: 10px;
+        background: #0b1f2a;
+        border: 1px solid #235464;
+        font-size: 12px;
+        font-weight: 900;
+        color: #f4f6f5;
+      }
+      .radar-bid-chip.is-picked {
+        background: #fbbf24;
+        color: #08171d;
+        border-color: #f4f6f5;
+      }
+      .radar-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 2px;
+      }
+      .radar-btn-accept {
+        flex: 1;
+        background: #e05a47;
+        color: #f4f6f5;
+        text-align: center;
+        padding: 10px 8px;
+        border-radius: 11px;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .radar-btn-offer {
+        background: #0b1f2a;
+        border: 1.5px solid #fbbf24;
+        color: #fbbf24;
+        text-align: center;
+        padding: 10px 12px;
+        border-radius: 11px;
+        font-size: 12px;
+        font-weight: 900;
+      }
     </style>
   </head>
   <body>
@@ -603,6 +714,103 @@
 
           <div id="btn-enviar" class="submit-btn">Enviar Solicitud</div>
         </div>
+      </div>
+    </div>
+
+    <!-- 4. radar_active.png (CourierPage Radar activo) -->
+    <div id="shot-radar-active" class="shot-frame">
+      <div class="pwa-header">
+        <div class="hdr-top">
+          <div class="brand-row">
+            <img src="assets/enruta_icon.png" alt="ENRUTA" />
+            <strong>Radar (3)</strong>
+          </div>
+          <span class="pwa-pill">● Activo · Delivery</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-chip bcv">
+            <span class="meta-label">Tasa BCV</span>
+            <span class="bcv-val">949,22 Bs/USD</span>
+          </span>
+          <span class="badge-v">✓ Verificado</span>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="radar-filters">
+          <span class="badge-v">✓ Verificado</span>
+          <span class="badge-nv">No verificado</span>
+          <span class="meta-chip" style="padding: 4px 9px; font-size: 11px">2.8 km</span>
+        </div>
+
+        <div class="radar-map-box">
+          <svg viewBox="0 0 362 215" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="362" height="215" fill="#0B1F2A" />
+            <g stroke="#153B48" stroke-width="2">
+              <line x1="0" y1="44" x2="362" y2="44" />
+              <line x1="0" y1="98" x2="362" y2="98" />
+              <line x1="0" y1="154" x2="362" y2="154" />
+              <line x1="64" y1="0" x2="64" y2="215" />
+              <line x1="168" y1="0" x2="168" y2="215" />
+              <line x1="278" y1="0" x2="278" y2="215" />
+            </g>
+            <path
+              d="M 68 158 C 122 146, 146 68, 206 78 C 246 84, 268 48, 304 54"
+              fill="none"
+              stroke="rgba(224,90,71,0.32)"
+              stroke-width="14"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 68 158 C 122 146, 146 68, 206 78 C 246 84, 268 48, 304 54"
+              fill="none"
+              stroke="#E05A47"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <!-- Pin A Recogida (#FBBF24) -->
+            <circle cx="68" cy="158" r="20" fill="rgba(251,191,36,0.22)" />
+            <circle cx="68" cy="158" r="11" fill="#FBBF24" stroke="#08171D" stroke-width="2.5" />
+            <text x="68" y="162" text-anchor="middle" font-size="11" font-weight="900" fill="#08171D">A</text>
+            <rect x="34" y="120" width="78" height="22" rx="11" fill="#08171D" stroke="#FBBF24" stroke-width="1.5" />
+            <text x="73" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="#FBBF24">Recogida</text>
+
+            <!-- Pin B Entrega (#E05A47) -->
+            <circle cx="304" cy="54" r="20" fill="rgba(224,90,71,0.24)" />
+            <circle cx="304" cy="54" r="11" fill="#E05A47" stroke="#F4F6F5" stroke-width="2.5" />
+            <text x="304" y="58" text-anchor="middle" font-size="11" font-weight="900" fill="#F4F6F5">B</text>
+            <rect x="262" y="18" width="74" height="22" rx="11" fill="#08171D" stroke="#E05A47" stroke-width="1.5" />
+            <text x="299" y="33" text-anchor="middle" font-size="10" font-weight="800" fill="#F4F6F5">Entrega</text>
+          </svg>
+          <div class="radar-dist-pill">📍 2.8 km · Ganancia $4.20</div>
+        </div>
+
+        <div class="radar-order-card">
+          <div class="radar-order-top">
+            <strong style="font-size: 13px; color: #f4f6f5">Pedido #ENR-1142</strong>
+            <span class="badge-v">✓ Verificado</span>
+          </div>
+          <div class="radar-addr">
+            <strong>Recoger en:</strong> Av. Bolívar · Burguer Express<br />
+            <strong>Entregar en:</strong> Urb. Los Samanes, Calle 4
+          </div>
+          <div class="radar-bid-strip">
+            <div class="radar-bid-chip">+$0.50</div>
+            <div class="radar-bid-chip is-picked">+$1.00</div>
+            <div class="radar-bid-chip">+$2.00</div>
+          </div>
+          <div class="radar-actions">
+            <div class="radar-btn-accept">Aceptar pedido</div>
+            <div id="btn-contraofertar" class="radar-btn-offer">Contraofertar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <span class="is-on">Radar</span>
+        <span>Activos</span>
+        <span>Billetera</span>
+        <span>Mi Cuenta</span>
       </div>
     </div>
   </body>

@@ -12,57 +12,84 @@
     .s8-halo {
       position: absolute;
       left: 50%;
-      top: 560px;
-      width: 980px;
-      height: 980px;
-      margin-left: -490px;
-      margin-top: -490px;
+      top: 430px;
+      width: 1020px;
+      height: 1020px;
+      margin-left: -510px;
+      margin-top: -510px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(224, 90, 71, 0.34) 0%, rgba(15, 45, 55, 0) 68%);
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.25) 0%, rgba(224, 90, 71, 0.22) 38%, rgba(15, 45, 55, 0) 70%);
       z-index: 2;
     }
     #s8-frame {
       position: absolute;
       left: 56px;
       right: 56px;
-      top: 190px;
+      top: 170px;
       bottom: 520px;
       border-radius: 54px;
-      border: 4px solid rgba(244, 246, 245, 0.14);
-      background: rgba(8, 23, 29, 0.55);
+      border: 4px solid rgba(251, 191, 36, 0.24);
+      background: rgba(8, 23, 29, 0.42);
       z-index: 6;
     }
     .s8-stage {
       position: absolute;
       left: 96px;
       right: 96px;
-      top: 340px;
+      top: 255px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       z-index: 20;
     }
+    /* High-contrast ENRUTA logo always visible and anchored directly above the search bar */
+    .s8-logo-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    #s8-logo-tile {
+      width: 150px;
+      height: 150px;
+      border-radius: 38px;
+      background: #E05A47;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 48px rgba(251, 191, 36, 0.52), 0 18px 40px rgba(0, 0, 0, 0.50);
+      border: 3px solid rgba(251, 191, 36, 0.72);
+    }
+    #s8-logo-tile img {
+      width: 98px;
+      height: 98px;
+      object-fit: contain;
+      display: block;
+    }
+    #s8-logo-text {
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: -2.5px;
+      color: #F4F6F5;
+      line-height: 1;
+      text-shadow: 0 0 28px rgba(251, 191, 36, 0.28);
+    }
     .s8-top-badge {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       background: #08171D;
       border: 2.5px solid #FBBF24;
       color: #F4F6F5;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: 2px;
-      padding: 12px 30px;
+      padding: 10px 28px;
       border-radius: 999px;
-      margin-bottom: 36px;
+      margin-bottom: 26px;
       text-transform: uppercase;
-    }
-    .s8-top-badge img {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-      display: block;
     }
     .s8-search-box {
       width: 100%;
@@ -74,18 +101,14 @@
       align-items: center;
       justify-content: space-between;
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.52);
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
     .s8-left {
       display: flex;
       align-items: center;
       gap: 20px;
     }
-    .s8-icon {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-    }
+    .s8-icon { width: 44px; height: 44px; flex-shrink: 0; }
     .s8-typed {
       display: flex;
       align-items: center;
@@ -95,9 +118,7 @@
       letter-spacing: -1px;
       min-height: 68px;
     }
-    .s8-ch {
-      display: inline-block;
-    }
+    .s8-ch { display: inline-block; }
     #s8-cursor {
       display: inline-block;
       width: 6px;
@@ -109,10 +130,10 @@
     #s8-btn {
       background: #E05A47;
       color: #F4F6F5;
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 900;
       letter-spacing: 1.5px;
-      padding: 20px 36px;
+      padding: 20px 34px;
       border-radius: 999px;
       text-transform: uppercase;
       flex-shrink: 0;
@@ -124,21 +145,19 @@
       gap: 14px;
     }
     #s8-subpill {
-      background: rgba(15, 45, 55, 0.92);
-      border: 2px solid rgba(244, 246, 245, 0.25);
+      background: rgba(15, 45, 55, 0.94);
+      border: 2px solid #FBBF24;
       color: #F4F6F5;
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 800;
-      padding: 14px 32px;
+      padding: 12px 32px;
       border-radius: 999px;
     }
-    #s8-subpill span {
-      color: #FBBF24;
-    }
+    #s8-subpill span { color: #FBBF24; }
     #s8-domain {
       font-size: 26px;
       font-weight: 700;
-      color: rgba(244, 246, 245, 0.78);
+      color: rgba(244, 246, 245, 0.85);
       letter-spacing: 1px;
     }
   </style>
@@ -148,9 +167,15 @@
     <div id="s8-frame"></div>
 
     <div class="s8-stage" id="s8-stage">
+      <div class="s8-logo-lockup" id="s8-logo">
+        <div id="s8-logo-tile">
+          <img src="assets/enruta_icon.png" alt="ENRUTA" />
+        </div>
+        <div id="s8-logo-text">ENRUTA</div>
+      </div>
+
       <div class="s8-top-badge" id="s8-badge">
-        <img src="assets/enruta_icon.png" alt="ENRUTA" />
-        <span>TIKTOK · LINK EN LA BIO</span>
+        <span>ENTRA AL LINK · EMPIEZA HOY</span>
       </div>
 
       <div class="s8-search-box" id="s8-box">
@@ -172,11 +197,11 @@
             <span id="s8-cursor"></span>
           </div>
         </div>
-        <div id="s8-btn">BUSCAR</div>
+        <div id="s8-btn">ENTRA AL LINK</div>
       </div>
 
       <div class="s8-foot">
-        <div id="s8-subpill">WEB ENRUTA · <span>ENLACE EN LA BIO</span></div>
+        <div id="s8-subpill">TIKTOK · <span>LINK EN LA BIO</span></div>
         <div id="s8-domain">enruta-pb2w.onrender.com</div>
       </div>
     </div>
@@ -185,46 +210,50 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    gsap.set("#s8-frame", { scale: 0.88, opacity: 0 });
-    gsap.set("#s8-badge", { y: -24, opacity: 0 });
-    gsap.set("#s8-box", { scaleX: 0.45, opacity: 0 });
-    gsap.set("#s8-lupa", { scale: 0.6, opacity: 0 });
-    gsap.set("#s8-btn", { scale: 0.85, opacity: 0 });
-    gsap.set(".s8-ch", { opacity: 0, y: 12 });
+    // Logo lockup starts 100% visible (opacity: 1) so there is zero black/disappearing cut from s7
+    gsap.set("#s8-logo", { opacity: 1, scale: 1.0, y: 0 });
+    gsap.set("#s8-frame", { scale: 0.94, opacity: 0.3 });
+    gsap.set("#s8-badge", { y: -18, opacity: 0 });
+    gsap.set("#s8-box", { scaleX: 0.55, opacity: 0 });
+    gsap.set("#s8-lupa", { scale: 0.65, opacity: 0 });
+    gsap.set("#s8-btn", { scale: 0.88, opacity: 0 });
+    gsap.set(".s8-ch", { opacity: 0, y: 10 });
     gsap.set("#s8-cursor", { opacity: 1 });
-    gsap.set("#s8-subpill, #s8-domain", { y: 24, opacity: 0 });
-    gsap.set("#s8-halo", { scale: 0.75, opacity: 0.55 });
+    gsap.set("#s8-subpill, #s8-domain", { y: 20, opacity: 0 });
+    gsap.set("#s8-halo", { scale: 0.90, opacity: 0.75 });
 
-    // Frame + search bar reveal (25.40s - 26.45s global -> 0.00s - 1.05s local)
-    tl.to("#s8-frame", { scale: 1.0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.04)
-      .to("#s8-badge", { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 0.22)
-      .to("#s8-box", { scaleX: 1.0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.35)
-      .to("#s8-lupa", { scale: 1.0, opacity: 1, duration: 0.28, ease: "back.out(1.6)" }, 0.55)
-      .to("#s8-btn", { scale: 1.0, opacity: 1, duration: 0.28, ease: "back.out(1.4)" }, 0.65)
-      .to("#s8-subpill", { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 0.75)
-      .to("#s8-domain", { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 0.88);
+    // 25.00s - 25.60s global (0.00s - 0.60s local): Search box opens below visible ENRUTA logo
+    tl.to("#s8-frame", { scale: 1.0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.02)
+      .to("#s8-badge", { y: 0, opacity: 1, duration: 0.30, ease: "power2.out" }, 0.08)
+      .to("#s8-box", { scaleX: 1.0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.14)
+      .to("#s8-lupa", { scale: 1.0, opacity: 1, duration: 0.24, ease: "back.out(1.6)" }, 0.32)
+      .to("#s8-btn", { scale: 1.0, opacity: 1, duration: 0.24, ease: "back.out(1.4)" }, 0.38)
+      .to("#s8-subpill", { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 0.44)
+      .to("#s8-domain", { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 0.52);
 
-    // Exact keyboard SFX sync: 26.45s + i*0.07s global = 1.05s + i*0.07s local
+    // Keyboard SFX sync: 25.60s + i*0.07s global = 0.60s + i*0.07s local
     for (let i = 0; i < 9; i++) {
-      tl.to("#c" + i, { opacity: 1, y: 0, duration: 0.06, ease: "power2.out" }, 1.05 + i * 0.07);
+      tl.to("#c" + i, { opacity: 1, y: 0, duration: 0.06, ease: "power2.out" }, 0.60 + i * 0.07);
     }
 
-    // Cursor blink + continuous CTA/glow breath across 27.05s - 29.50s global (1.65s - 4.10s local)
-    tl.to("#s8-cursor", { opacity: 0.15, duration: 0.24, ease: "none" }, 1.75)
-      .to("#s8-cursor", { opacity: 1.0, duration: 0.24, ease: "none" }, 2.02)
-      .to("#s8-cursor", { opacity: 0.15, duration: 0.24, ease: "none" }, 2.30)
-      .to("#s8-cursor", { opacity: 1.0, duration: 0.24, ease: "none" }, 2.57)
-      .to("#s8-cursor", { opacity: 0.15, duration: 0.24, ease: "none" }, 2.85)
-      .to("#s8-cursor", { opacity: 1.0, duration: 0.24, ease: "none" }, 3.12)
-      .to("#s8-btn", { scale: 1.07, duration: 0.30, ease: "power2.out" }, 1.80)
-      .to("#s8-btn", { scale: 1.00, duration: 0.32, ease: "power2.inOut" }, 2.12)
-      .to("#s8-btn", { scale: 1.07, duration: 0.30, ease: "power2.out" }, 2.65)
-      .to("#s8-btn", { scale: 1.00, duration: 0.32, ease: "power2.inOut" }, 2.97)
+    // Continuous cursor blink, ENRUTA glow breath, and CTA pulse through 29.50s
+    tl.to("#s8-cursor", { opacity: 0.15, duration: 0.24, ease: "none" }, 1.35)
+      .to("#s8-cursor", { opacity: 1.0, duration: 0.24, ease: "none" }, 1.62)
+      .to("#s8-cursor", { opacity: 0.15, duration: 0.24, ease: "none" }, 1.92)
+      .to("#s8-cursor", { opacity: 1.0, duration: 0.24, ease: "none" }, 2.20)
+      .to("#s8-cursor", { opacity: 0.15, duration: 0.24, ease: "none" }, 2.52)
+      .to("#s8-cursor", { opacity: 1.0, duration: 0.24, ease: "none" }, 2.80)
+      .to("#s8-btn", { scale: 1.07, duration: 0.30, ease: "power2.out" }, 1.50)
+      .to("#s8-btn", { scale: 1.00, duration: 0.32, ease: "power2.inOut" }, 1.82)
+      .to("#s8-btn", { scale: 1.07, duration: 0.30, ease: "power2.out" }, 2.45)
+      .to("#s8-btn", { scale: 1.00, duration: 0.32, ease: "power2.inOut" }, 2.77)
       .to("#s8-btn", { scale: 1.06, duration: 0.28, ease: "power2.out" }, 3.45)
       .to("#s8-btn", { scale: 1.00, duration: 0.30, ease: "power2.inOut" }, 3.75)
-      .to("#s8-halo", { scale: 1.15, opacity: 0.92, duration: 1.15, ease: "sine.inOut" }, 1.75)
-      .to("#s8-halo", { scale: 0.92, opacity: 0.65, duration: 1.15, ease: "sine.inOut" }, 2.90)
-      .to("#s8-stage", { scale: 1.028, duration: 2.30, ease: "sine.inOut" }, 1.75);
+      .to("#s8-halo", { scale: 1.15, opacity: 0.96, duration: 1.45, ease: "sine.inOut" }, 1.35)
+      .to("#s8-halo", { scale: 0.95, opacity: 0.72, duration: 1.45, ease: "sine.inOut" }, 2.80)
+      .to("#s8-logo", { scale: 1.035, duration: 1.50, ease: "sine.inOut" }, 1.40)
+      .to("#s8-logo", { scale: 1.00, duration: 1.45, ease: "sine.inOut" }, 2.95)
+      .to("#s8-stage", { scale: 1.024, duration: 2.90, ease: "sine.inOut" }, 1.50);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s8_tiktok_outro"] = tl;
