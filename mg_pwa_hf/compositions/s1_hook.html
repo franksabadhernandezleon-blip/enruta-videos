@@ -32,43 +32,42 @@
       position: absolute;
       left: 48px;
       right: 48px;
-      top: 520px;
+      top: 470px;
       text-align: center;
-      font-size: 132px;
+      font-size: 138px;
       font-weight: 900;
       line-height: 1.0;
       letter-spacing: -3px;
     }
     .w-com {
       color: #F4F6F5;
-      filter: blur(2px);
+      text-shadow: 0 24px 36px rgba(15, 45, 55, 0.25);
     }
     .w-tar {
       color: #0F2D37;
-      text-shadow: -14px 16px 28px rgba(15, 45, 55, 0.28);
+      text-shadow: -16px 18px 30px rgba(15, 45, 55, 0.30);
       opacity: 0;
     }
     .w-q1 {
-      top: 460px;
-      font-size: 92px;
-      line-height: 1.08;
+      top: 410px;
+      font-size: 102px;
+      line-height: 1.04;
       color: #F4F6F5;
       opacity: 0;
     }
     .w-q2 {
-      top: 520px;
-      font-size: 120px;
+      top: 470px;
+      font-size: 126px;
       color: #0F2D37;
-      filter: blur(3px);
       opacity: 0;
     }
     .peek-edge {
       position: absolute;
       left: 50%;
-      top: 1120px;
-      width: 494px;
-      height: 160px;
-      margin-left: -247px;
+      top: 1020px;
+      width: 470px;
+      height: 170px;
+      margin-left: -235px;
       border-radius: 44px 44px 0 0;
       border: 10px solid #0F2D37;
       border-bottom: none;
@@ -78,45 +77,45 @@
     }
   </style>
   <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
-    <!-- 00:00.000: Fondo #E05A47 + comisiones en #F4F6F5 + @enruta58 tenue -->
+    <!-- Non-duplicate visual contrast keywords synced to 00:00-00:03 -->
     <div id="s1-b1" class="bg-layer bg-terra"></div>
     <div class="tag-top">@enruta58</div>
     <div id="s1-com" class="center-word w-com">comisiones</div>
 
-    <!-- 00:00.500: Barrido a #F4F6F5 + tarifas en #0F2D37 desde la derecha -->
     <div id="s1-b2" class="bg-layer bg-bone"></div>
     <div id="s1-tar" class="center-word w-tar">tarifas</div>
 
-    <!-- 00:01.000: Corte a #E05A47 + ¿Te quitan margen / por cada carrera? -->
     <div id="s1-b3" class="bg-layer bg-terra" style="opacity:0;"></div>
-    <div id="s1-q1" class="center-word w-q1">¿Te quitan margen<br />por cada carrera?</div>
+    <div id="s1-q1" class="center-word w-q1">¿SIN<br />MARGEN?</div>
 
-    <!-- 00:01.500 - 00:03.000: Corte a #F4F6F5 + o entregas? + anticipo del borde inferior -->
     <div id="s1-b4" class="bg-layer bg-bone"></div>
-    <div id="s1-q2" class="center-word w-q2">o entregas?</div>
+    <div id="s1-q2" class="center-word w-q2">¿O ENTREGAS?</div>
     <div id="s1-peek" class="peek-edge"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // 00:00.000: comisiones con motion blur vertical
-    tl.fromTo("#s1-com", { scaleY: 1.24, y: -60 }, { scaleY: 1.0, y: 0, duration: 0.42, ease: "power3.out" }, 0.00);
+    // 00:00.000: Strong vertical motion blur snap on "comisiones"
+    tl.fromTo(
+      "#s1-com",
+      { scaleY: 1.42, y: -120, filter: "blur(10px)" },
+      { scaleY: 1.0, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power4.out" },
+      0.00
+    );
 
-    // 00:00.500: Barrido a #F4F6F5 + tarifas desde la derecha
-    tl.fromTo("#s1-b2", { xPercent: 100, opacity: 1 }, { xPercent: 0, opacity: 1, duration: 0.24, ease: "power4.out" }, 0.50);
-    tl.set("#s1-com", { opacity: 0 }, 0.54);
-    tl.fromTo("#s1-tar", { x: 240, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, 0.52);
+    // 00:00.500: Clear wipe to #F4F6F5 + directional blur sweep of "tarifas"
+    tl.fromTo("#s1-b2", { xPercent: 100, opacity: 1 }, { xPercent: 0, opacity: 1, duration: 0.22, ease: "power4.out" }, 0.50);
+    tl.set("#s1-com", { opacity: 0 }, 0.52);
+    tl.fromTo("#s1-tar", { x: 380, opacity: 0, filter: "blur(8px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 0.50);
 
-    // 00:01.000: Corte a #E05A47 + ¿Te quitan margen / por cada carrera?
+    // 00:01.000: Visual contrast hit "¿SIN MARGEN?" (not duplicating full subtitle sentence)
     tl.set("#s1-b3", { opacity: 1 }, 1.00);
     tl.set("#s1-tar", { opacity: 0 }, 1.00);
-    tl.fromTo("#s1-q1", { opacity: 0, scale: 1.10 }, { opacity: 1, scale: 1.0, duration: 0.20, ease: "power4.out" }, 1.00);
+    tl.fromTo("#s1-q1", { opacity: 0, scale: 1.14 }, { opacity: 1, scale: 1.0, duration: 0.20, ease: "power4.out" }, 1.00);
 
-    // 00:01.500 -> 00:02.500: Corte a #F4F6F5 + o entregas? (desenfoque -> nítido)
+    // 00:01.500 -> 00:02.500: "¿O ENTREGAS?" + bottom smartphone edge anticipation
     tl.set("#s1-b4", { opacity: 1 }, 1.50);
     tl.set("#s1-q1", { opacity: 0 }, 1.50);
-    tl.fromTo("#s1-q2", { opacity: 0, scale: 1.08, filter: "blur(5px)" }, { opacity: 1, scale: 1.0, filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 1.50);
-
-    // 00:02.500 -> 00:03.000: Leve anticipo del borde inferior del smartphone
+    tl.fromTo("#s1-q2", { opacity: 0, scale: 1.08, filter: "blur(5px)" }, { opacity: 1, scale: 1.0, filter: "blur(0px)", duration: 0.40, ease: "power3.out" }, 1.50);
     tl.fromTo("#s1-peek", { opacity: 0, y: 120 }, { opacity: 1, y: 20, duration: 0.45, ease: "power3.out" }, 2.50);
 
     window.__timelines = window.__timelines || {};

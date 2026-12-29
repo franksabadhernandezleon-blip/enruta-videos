@@ -1,36 +1,37 @@
 1
-00:00:00,200 --> 00:00:02,800
+00:00:00,150 --> 00:00:03,100
 ¿Te quitan margen por cada carrera
 o entregas?
 
 2
-00:00:03,000 --> 00:00:05,800
+00:00:03,200 --> 00:00:06,100
 ENRUTA lo resuelve en el radar.
 
 3
-00:00:06,200 --> 00:00:11,600
+00:00:06,150 --> 00:00:11,800
 Mototaxi o delivery, con badges
 y tu ruta activa.
 
 4
-00:00:12,400 --> 00:00:16,000
-Negocia tu tarifa directo,
+00:00:12,300 --> 00:00:15,000
+Puja tu tarifa directo,
 sin intermediarios.
 
 5
-00:00:16,500 --> 00:00:18,400
-Cobra sin peajes:
-cliente a repartidor.
+00:00:15,050 --> 00:00:18,250
+Cobra directo del cliente a ti,
+sin retiros.
 
 6
-00:00:18,500 --> 00:00:20,400
+00:00:18,300 --> 00:00:20,750
 Valida por WhatsApp. Puja. Cobra.
 
 7
-00:00:20,800 --> 00:00:25,600
-Tu ruta. Tu ganancia.
-Entra como PWA.
+00:00:20,900 --> 00:00:25,300
+Entra como PWA desde el enlace
+en la bio.
 
 8
-00:00:26,200 --> 00:00:29,600
-Busca @enruta58 y súmate al cuadrante.
+00:00:25,350 --> 00:00:29,250
+Busca @enruta58 y súmate
+al cuadrante.
