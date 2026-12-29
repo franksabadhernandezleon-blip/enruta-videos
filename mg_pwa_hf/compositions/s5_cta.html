@@ -3,7 +3,7 @@
     #root {
       position: absolute;
       inset: 0;
-      font-family: 'Montserrat', 'Liberation Sans', sans-serif;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
       color: #F4F6F5;
       overflow: hidden;
       background: #0F2D37;
@@ -16,17 +16,17 @@
     .halo-terra {
       position: absolute;
       left: 50%;
-      top: 560px;
-      width: 780px;
-      height: 780px;
-      margin-left: -390px;
-      margin-top: -390px;
+      top: 500px;
+      width: 820px;
+      height: 820px;
+      margin-left: -410px;
+      margin-top: -410px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(224, 90, 71, 0.34) 0%, rgba(224, 90, 71, 0) 68%);
+      background: radial-gradient(circle, rgba(224, 90, 71, 0.36) 0%, rgba(224, 90, 71, 0) 68%);
     }
     .lockup {
       position: absolute;
-      top: 190px;
+      top: 170px;
       left: 64px;
       right: 64px;
       display: flex;
@@ -34,55 +34,87 @@
       align-items: center;
       text-align: center;
     }
-    .tt-badge {
-      padding: 14px 32px;
-      border-radius: 999px;
-      background: #0B1F2A;
-      border: 3px solid #FBBF24;
-      color: #F4F6F5;
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      margin-bottom: 36px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
     .logo-img {
-      width: 240px;
+      width: 228px;
       height: auto;
       display: block;
-      margin-bottom: 20px;
-      filter: drop-shadow(0 22px 44px rgba(0, 0, 0, 0.45));
+      margin-bottom: 18px;
+      filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.48));
     }
     .brand {
       font-size: 108px;
       font-weight: 900;
       letter-spacing: 6px;
       color: #F4F6F5;
-      margin-bottom: 36px;
-    }
-    .cta-btn {
-      padding: 28px 68px;
-      border-radius: 28px;
-      background: #E05A47;
-      color: #F4F6F5;
-      font-size: 48px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      box-shadow: 0 24px 54px rgba(224, 90, 71, 0.45);
-      margin-bottom: 18px;
-    }
-    .arrow-down {
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
     .url-pill {
-      padding: 16px 36px;
+      padding: 18px 40px;
+      border-radius: 999px;
+      background: #F4F6F5;
+      color: #0F2D37;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+      margin-bottom: 16px;
+    }
+    .pwa-sub {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(224, 90, 71, 0.20);
+      border: 2px solid #E05A47;
+      color: #F4F6F5;
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 52px;
+    }
+    .search-bar {
+      width: 780px;
+      padding: 20px 30px;
       border-radius: 999px;
       background: #0B1F2A;
-      border: 2px solid rgba(244, 246, 245, 0.25);
+      border: 3px solid #FBBF24;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-sizing: border-box;
+    }
+    .search-ico {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+    .type-row {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      font-size: 40px;
+      font-weight: 900;
+      color: #F4F6F5;
+      letter-spacing: 1px;
+    }
+    .ch {
+      display: inline-block;
       color: #FBBF24;
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      opacity: 0;
+    }
+    .cursor {
+      display: inline-block;
+      width: 5px;
+      height: 44px;
+      margin-left: 6px;
+      background: #F4F6F5;
+      border-radius: 3px;
+    }
+    .tt-tag {
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: #E05A47;
+      color: #F4F6F5;
+      font-size: 22px;
+      font-weight: 900;
     }
   </style>
   <div id="root" data-composition-id="s5_cta" data-width="1080" data-height="1920">
@@ -90,26 +122,40 @@
     <div id="s5-halo" class="halo-terra"></div>
 
     <div class="lockup">
-      <div id="s5-tt" class="tt-badge">TIKTOK @enruta58</div>
       <img id="s5-logo" class="logo-img" src="assets/enruta_icon.png" alt="ENRUTA" />
       <div id="s5-brand" class="brand">ENRUTA</div>
-      <div id="s5-cta" class="cta-btn">LINK EN LA BIO</div>
-      <svg id="s5-arrow" class="arrow-down" width="44" height="36" viewBox="0 0 44 36">
-        <path d="M8 8 L22 24 L36 8" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
       <div id="s5-url" class="url-pill">enruta-pb2w.onrender.com</div>
+      <div id="s5-sub" class="pwa-sub">Link en la bio · 100% web, cero tiendas</div>
+
+      <!-- Simulated TikTok Search Bar safely above y=1220..1380px captions -->
+      <div id="s5-search" class="search-bar">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <div class="type-row">
+          <span id="c1" class="ch">@</span><span id="c2" class="ch">e</span><span id="c3" class="ch">n</span><span id="c4" class="ch">r</span><span id="c5" class="ch">u</span><span id="c6" class="ch">t</span><span id="c7" class="ch">a</span><span id="c8" class="ch">5</span><span id="c9" class="ch">8</span>
+          <span id="s5-cur" class="cursor"></span>
+        </div>
+        <div class="tt-tag">TIKTOK</div>
+      </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s5-halo", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power2.out" }, 0.02);
-    tl.fromTo("#s5-tt", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.06);
-    tl.fromTo("#s5-logo", { opacity: 0, scale: 0.76, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.44, ease: "power4.out" }, 0.14);
-    tl.fromTo("#s5-brand", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.30);
-    tl.fromTo("#s5-cta", { opacity: 0, scale: 0.86, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.6)" }, 0.60);
-    tl.fromTo("#s5-arrow", { opacity: 0, y: -10 }, { opacity: 1, y: 8, duration: 0.45, repeat: 6, yoyo: true, ease: "sine.inOut" }, 0.95);
-    tl.fromTo("#s5-url", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.95);
-    tl.to("#s5-cta", { scale: 1.05, duration: 0.48, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.60);
+    tl.fromTo("#s5-halo", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "power2.out" }, 0.02);
+    tl.fromTo("#s5-logo", { opacity: 0, scale: 0.75, y: 28 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "power4.out" }, 0.06);
+    tl.fromTo("#s5-brand", { opacity: 0, scale: 1.12, y: 14 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.24);
+    tl.fromTo("#s5-url", { opacity: 0, y: 22, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)" }, 0.44);
+    tl.fromTo("#s5-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.65);
+    tl.fromTo("#s5-search", { opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "power3.out" }, 0.90);
+
+    // Letter-by-letter typing animation of @enruta58 + blinking cursor
+    ["#c1", "#c2", "#c3", "#c4", "#c5", "#c6", "#c7", "#c8", "#c9"].forEach((sel, i) => {
+      tl.to(sel, { opacity: 1, duration: 0.06 }, 1.25 + i * 0.11);
+    });
+    tl.to("#s5-cur", { opacity: 0, duration: 0.28, repeat: 6, yoyo: true, ease: "steps(1)" }, 1.20);
+    tl.to("#s5-url", { scale: 1.04, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.65);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s5_cta"] = tl;

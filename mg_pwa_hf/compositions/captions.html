@@ -10,8 +10,8 @@
       position: absolute;
       left: 64px;
       right: 64px;
-      top: 1290px;
-      height: 190px;
+      top: 1220px;
+      height: 160px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -20,22 +20,21 @@
     }
     .cap-box {
       display: inline-block;
-      max-width: 930px;
-      padding: 16px 30px;
-      border-radius: 20px;
-      background: rgba(15, 45, 55, 0.84);
-      border: 2px solid rgba(251, 191, 36, 0.55);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
-      font-size: 38px;
-      font-weight: 800;
+      max-width: 920px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      background: rgba(15, 45, 55, 0.82);
+      border: 1.5px solid rgba(251, 191, 36, 0.48);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+      font-size: 35px;
+      font-weight: 600;
       line-height: 1.24;
       color: #F4F6F5;
       white-space: pre-line;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
     .cap-kw {
       color: #FBBF24;
-      font-weight: 900;
+      font-weight: 800;
     }
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
@@ -43,57 +42,52 @@
   </div>
   <script>
     const FALLBACK_SRT = `1
-00:00:00,000 --> 00:00:01,800
-¿Qué sentido tiene rodar todo el día
+00:00:00,000 --> 00:00:02,200
+¿Tienes moto y quieres
+empezar a generar?
 
 2
-00:00:01,800 --> 00:00:05,000
-si la app retiene tu plata
-y esperas días para retirar?
+00:00:02,200 --> 00:00:04,450
+Regístrate hoy en ENRUTA.
 
 3
-00:00:05,000 --> 00:00:08,650
-En ENRUTA ves origen, destino
-y ganancia en el radar antes de aceptar,
+00:00:04,450 --> 00:00:08,850
+Desde la misma app mueves mototaxi
+y entregas de comercios en tu zona,
 
 4
-00:00:08,650 --> 00:00:10,050
-tanto en mototaxi como en delivery.
+00:00:08,850 --> 00:00:11,200
+con la tasa BCV siempre visible.
 
 5
-00:00:10,050 --> 00:00:13,000
-¿La oferta está baja?
-Contraofertas tú mismo.
+00:00:11,200 --> 00:00:14,200
+Entras a tu perfil, tocas
+Trabajar con nosotros,
 
 6
-00:00:13,000 --> 00:00:15,100
-Y lo mejor: el cliente
-te paga directo a ti.
+00:00:14,200 --> 00:00:17,650
+llenas tus datos, subes foto
+de cédula y moto,
 
 7
-00:00:15,100 --> 00:00:17,050
-Sin esperar liberaciones ni retiros.
+00:00:17,650 --> 00:00:19,200
+y envías tu solicitud en minutos.
 
 8
-00:00:17,050 --> 00:00:18,850
-Cero tiendas de apps.
+00:00:19,200 --> 00:00:22,750
+Y lo mejor: el dinero va directo
+de la cuenta del cliente a la tuya,
 
 9
-00:00:18,850 --> 00:00:23,050
-Entra al link en la bio de @enruta58,
-ábrela en tu teléfono y activa tu cuenta.
+00:00:22,750 --> 00:00:25,250
+sin intermediarios ni esperar retiros.
 
 10
-00:00:23,050 --> 00:00:26,000
-Tu moto, tu tarifa
-y tu plata al momento.
+00:00:25,250 --> 00:00:29,540
+Entra al link en la bio de @enruta58
+y empieza a rodar hoy.`;
 
-11
-00:00:26,000 --> 00:00:29,510
-Síguenos en @enruta58
-y activa tu primera ruta.`;
-
-    const KW_REGEX = /(ENRUTA|@enruta58|tu plata al momento|tu plata|radar|mototaxi|delivery|Contraofertas|directo a ti|link en la bio|primera ruta|BCV|\+\$0\.50|\+\$1\.00|\+\$2\.00)/gi;
+    const KW_REGEX = /(ENRUTA|BCV|@enruta58|Trabajar con nosotros|mototaxi|entregas|solicitud|directo|sin intermediarios|link en la bio)/gi;
 
     function appendHighlighted(container, text) {
       let last = 0;
@@ -169,7 +163,7 @@ y activa tu primera ruta.`;
         const durOut = Math.min(0.08, (tEnd - tStart) * 0.18);
 
         tl.set(group, { visibility: "visible", opacity: 0 }, tStart);
-        tl.fromTo(group, { opacity: 0, y: 12, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: durIn, ease: "power3.out" }, tStart);
+        tl.fromTo(group, { opacity: 0, y: 10, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: durIn, ease: "power3.out" }, tStart);
         tl.to(group, { opacity: 0, duration: durOut, ease: "power2.in" }, Math.max(tStart + durIn, tEnd - durOut));
         tl.set(group, { opacity: 0, visibility: "hidden" }, tEnd);
       });

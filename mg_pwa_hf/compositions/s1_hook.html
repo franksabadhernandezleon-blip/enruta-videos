@@ -3,188 +3,139 @@
     #root {
       position: absolute;
       inset: 0;
-      font-family: 'Montserrat', 'Liberation Sans', sans-serif;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
       overflow: hidden;
       background: #F4F6F5;
     }
-    .day-bg {
+    .day-layer {
       position: absolute;
       inset: 0;
       background: #F4F6F5;
-    }
-    .day-stage {
-      position: absolute;
-      top: 320px;
-      left: 72px;
-      right: 72px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+      padding-bottom: 320px;
       text-align: center;
     }
-    .day-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
-      margin-bottom: 10px;
-    }
-    .w-day {
-      font-size: 94px;
+    .day-word {
+      font-size: 138px;
       font-weight: 900;
-      line-height: 1.04;
-      letter-spacing: -2px;
+      line-height: 0.96;
+      letter-spacing: -3px;
       color: #0F2D37;
-      display: inline-block;
+      display: block;
     }
-    .w-accent {
+    .day-word.accent {
       color: #E05A47;
+      margin-top: 10px;
     }
-    .night-bg {
+    .night-layer {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 42%, #174453 0%, #0F2D37 64%, #08171D 100%);
+      background: #0F2D37;
       opacity: 0;
     }
     .night-stage {
       position: absolute;
-      top: 410px;
-      left: 72px;
-      right: 72px;
+      top: 380px;
+      left: 64px;
+      right: 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       opacity: 0;
     }
-    .eso-row {
-      font-size: 132px;
+    .reg-line1 {
+      font-size: 86px;
       font-weight: 900;
-      line-height: 1.0;
-      letter-spacing: -3px;
-      color: #F4F6F5;
-    }
-    .no-va-box {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 16px 46px;
-      border-radius: 26px;
-      background: #E05A47;
-      color: #F4F6F5;
-      font-size: 132px;
-      font-weight: 900;
-      line-height: 1.0;
+      line-height: 1.02;
       letter-spacing: -2px;
-      box-shadow: 0 24px 52px rgba(224, 90, 71, 0.38);
+      color: #F4F6F5;
     }
-    .eso-underline {
-      margin-top: 34px;
-      width: 520px;
-      height: 12px;
+    .reg-brand {
+      font-size: 146px;
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: 2px;
+      color: #E05A47;
+      margin-top: 10px;
+    }
+    .reg-ul {
+      margin-top: 22px;
+      width: 560px;
+      height: 14px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #FBBF24 0%, #E05A47 100%);
-      transform-origin: center center;
+      background: linear-gradient(90deg, #E05A47 0%, #FBBF24 100%);
+      transform-origin: left center;
     }
     .phone-peek {
       position: absolute;
       left: 50%;
-      top: 1180px;
-      width: 620px;
+      top: 1120px;
+      width: 560px;
       height: 360px;
-      margin-left: -310px;
+      margin-left: -280px;
       border-radius: 44px 44px 0 0;
-      padding: 18px;
-      background: #08171D;
-      border: 4px solid rgba(251, 191, 36, 0.55);
+      border: 10px solid #08171D;
       border-bottom: none;
+      background: #0B1F2A;
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
       box-sizing: border-box;
       opacity: 0;
-    }
-    .peek-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 30px 30px 0 0;
-      background: #0B1F2A;
-      padding: 20px 28px;
-      box-sizing: border-box;
+      overflow: hidden;
     }
     .peek-notch {
-      width: 130px;
-      height: 20px;
+      width: 132px;
+      height: 22px;
       border-radius: 999px;
       background: #08171D;
-      margin: 0 auto 22px auto;
+      margin: 12px auto 16px auto;
     }
-    .peek-pill {
-      display: inline-block;
-      padding: 10px 22px;
-      border-radius: 999px;
-      background: #FBBF24;
-      color: #0F2D37;
-      font-size: 22px;
-      font-weight: 900;
+    .peek-shot {
+      width: 100%;
+      height: auto;
+      display: block;
     }
   </style>
   <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
-    <!-- 00:00–00:02.2: Blanco Hueso + palabra por palabra -->
-    <div id="s1-day" class="day-bg">
-      <div class="day-stage">
-        <div class="day-row">
-          <span id="w1" class="w-day">¿HACER</span>
-          <span id="w2" class="w-day">CARRERAS</span>
-        </div>
-        <div class="day-row">
-          <span id="w3" class="w-day">Y</span>
-          <span id="w4" class="w-day w-accent">ESPERAR</span>
-        </div>
-        <div class="day-row">
-          <span id="w5" class="w-day">TU</span>
-          <span id="w6" class="w-day w-accent">PLATA?</span>
-        </div>
-      </div>
+    <!-- 00:00.0 - 00:02.2: Blanco Hueso + word by word -->
+    <div id="s1-day" class="day-layer">
+      <span id="s1-w1" class="day-word">¿MOTO</span>
+      <span id="s1-w2" class="day-word accent">PARADA?</span>
     </div>
 
-    <!-- 00:02.2–00:05.0: Corte seco a Azul Petróleo + "ESO NO VA." -->
-    <div id="s1-night" class="night-bg"></div>
-    <div id="s1-eso" class="night-stage">
-      <div class="eso-row">ESO</div>
-      <div id="s1-nova" class="no-va-box">NO VA.</div>
-      <div id="s1-ul" class="eso-underline"></div>
+    <!-- 00:02.2 - 00:04.45: Hard cut to Azul Petróleo -->
+    <div id="s1-night" class="night-layer"></div>
+    <div id="s1-reg" class="night-stage">
+      <div id="s1-r1" class="reg-line1">REGÍSTRATE EN</div>
+      <div id="s1-r2" class="reg-brand">ENRUTA</div>
+      <div id="s1-ul" class="reg-ul"></div>
     </div>
 
-    <!-- Silhouette edge of floating smartphone rising in last 0.5s -->
+    <!-- Smartphone top peeking in final 0.4s -->
     <div id="s1-peek" class="phone-peek">
-      <div class="peek-inner">
-        <div class="peek-notch"></div>
-        <div class="peek-pill">ENRUTA · RADAR EN VIVO</div>
-      </div>
+      <div class="peek-notch"></div>
+      <img class="peek-shot" src="assets/shots/home.png" alt="ENRUTA Home" />
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // Word-by-word fast snap (0..2.2s)
-    const words = ["#w1", "#w2", "#w3", "#w4", "#w5", "#w6"];
-    words.forEach((sel, idx) => {
-      tl.fromTo(
-        sel,
-        { opacity: 0, y: 36, scale: 0.84 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "power4.out" },
-        0.04 + idx * 0.22
-      );
-    });
+    // 180ms kinetic typographic hits (cubic-bezier(0.2, 0.9, 0.3, 1), scale 1.12 -> 1.0)
+    tl.fromTo("#s1-w1", { opacity: 0, scale: 1.12, y: 24 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.04);
+    tl.fromTo("#s1-w2", { opacity: 0, scale: 1.12, y: 24 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.52);
 
-    // Hard cut at 2.20s to #0F2D37 with "ESO NO VA."
+    // Hard cut at 2.20s -> REGÍSTRATE EN ENRUTA
     tl.set("#s1-day", { display: "none" }, 2.20);
     tl.set("#s1-night", { opacity: 1 }, 2.20);
-    tl.set("#s1-eso", { opacity: 1 }, 2.20);
-    tl.fromTo("#s1-eso", { scale: 0.88, y: 24 }, { scale: 1, y: 0, duration: 0.24, ease: "power4.out" }, 2.20);
-    tl.fromTo("#s1-nova", { scale: 0.82 }, { scale: 1.04, duration: 0.22, ease: "power4.out" }, 2.26);
-    tl.to("#s1-nova", { scale: 1, duration: 0.16, ease: "power2.out" }, 2.48);
-    tl.fromTo("#s1-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power3.out" }, 2.38);
+    tl.set("#s1-reg", { opacity: 1 }, 2.20);
+    tl.fromTo("#s1-r1", { opacity: 0, scale: 1.12, y: 20 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 2.20);
+    tl.fromTo("#s1-r2", { opacity: 0, scale: 1.12, y: 20 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 2.34);
+    tl.fromTo("#s1-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power3.out" }, 2.48);
 
-    // Subtle smartphone top edge rising from bottom in final 0.55s (4.45..5.00s)
-    tl.fromTo("#s1-peek", { opacity: 0, y: 260 }, { opacity: 1, y: -120, duration: 0.55, ease: "power3.out" }, 4.45);
+    // Smartphone peeking from bottom in last 0.4s (4.05..4.45s)
+    tl.fromTo("#s1-peek", { opacity: 0, y: 220 }, { opacity: 1, y: -90, duration: 0.40, ease: "power3.out" }, 4.05);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s1_hook"] = tl;

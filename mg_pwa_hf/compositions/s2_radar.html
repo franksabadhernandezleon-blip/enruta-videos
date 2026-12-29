@@ -3,315 +3,205 @@
     #root {
       position: absolute;
       inset: 0;
-      font-family: 'Montserrat', 'Liberation Sans', sans-serif;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
       color: #F4F6F5;
       overflow: hidden;
       background: #0F2D37;
     }
-    .bg-vignette {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 50% 45%, #16404F 0%, #0F2D37 60%, #08171D 100%);
-    }
     .urban-grid {
       position: absolute;
       inset: 0;
-      opacity: 0.22;
+      opacity: 0.12;
     }
-    .scene-head {
+    .top-hdr {
       position: absolute;
-      top: 96px;
+      top: 86px;
       left: 64px;
       right: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .head-brand {
+    .brand-row {
       display: flex;
       align-items: center;
       gap: 14px;
     }
-    .head-logo {
-      width: 60px;
+    .brand-row img {
+      width: 58px;
       height: auto;
     }
-    .head-txt {
+    .brand-row span {
       font-size: 30px;
       font-weight: 900;
       letter-spacing: 2px;
       color: #F4F6F5;
     }
-    .head-pill {
+    .bcv-chip {
       padding: 10px 22px;
       border-radius: 999px;
-      background: #0B1F2A;
+      background: #08171D;
       border: 2px solid #FBBF24;
       color: #FBBF24;
       font-size: 22px;
-      font-weight: 900;
+      font-weight: 800;
     }
     .stage {
       position: absolute;
-      top: 196px;
+      top: 175px;
       left: 0;
       right: 0;
-      height: 1030px;
+      height: 1000px;
       display: flex;
       align-items: center;
       justify-content: center;
       perspective: 1200px;
     }
     .phone-frame {
-      width: 540px;
+      width: 500px;
       height: 980px;
       border-radius: 44px;
-      padding: 16px;
+      border: 10px solid #08171D;
       background: #08171D;
-      border: 3px solid rgba(244, 246, 245, 0.14);
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-      box-sizing: border-box;
+      overflow: hidden;
       position: relative;
+      box-sizing: border-box;
     }
     .phone-screen {
       width: 100%;
       height: 100%;
-      border-radius: 32px;
-      background: #0B1F2A;
+      border-radius: 34px;
       overflow: hidden;
+      background: #0F2D37;
       position: relative;
-      display: flex;
-      flex-direction: column;
     }
     .notch {
       position: absolute;
-      top: 12px;
+      top: 10px;
       left: 50%;
-      width: 132px;
-      height: 22px;
-      margin-left: -66px;
+      width: 126px;
+      height: 20px;
+      margin-left: -63px;
       border-radius: 999px;
       background: #08171D;
       z-index: 10;
     }
-    .app-top {
-      padding: 48px 24px 16px 24px;
-      background: #0F2D37;
-      border-bottom: 1px solid rgba(244, 246, 245, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .app-title {
-      font-size: 24px;
-      font-weight: 900;
-      color: #F4F6F5;
-    }
-    .app-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid #10B981;
-      color: #6EE7B7;
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .radar-map {
-      position: relative;
-      flex: 1;
-      background: #0B1F2A;
-      overflow: hidden;
-    }
-    .halo-pulse {
-      position: absolute;
-      left: 96px;
-      top: 298px;
-      width: 72px;
-      height: 72px;
-      margin-left: -36px;
-      margin-top: -36px;
-      border-radius: 50%;
-      border: 4px solid #FBBF24;
-      background: rgba(251, 191, 36, 0.25);
-    }
-    .inner-card {
-      margin: 18px;
-      padding: 22px;
-      border-radius: 24px;
-      background: #0F2D37;
-      border: 2px solid rgba(244, 246, 245, 0.14);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
-    .ic-route {
-      font-size: 24px;
-      font-weight: 900;
-      color: #F4F6F5;
-      margin-bottom: 10px;
-    }
-    .ic-route span {
-      color: #E05A47;
-    }
-    .ic-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .ic-dist {
-      font-size: 20px;
-      font-weight: 700;
-      color: #B6CDD4;
-    }
-    .ic-gain {
-      font-size: 32px;
-      font-weight: 900;
-      color: #FBBF24;
-    }
-    .ic-btn {
+    .shot-img {
       width: 100%;
-      padding: 16px;
-      border-radius: 16px;
-      background: #E05A47;
-      color: #F4F6F5;
-      text-align: center;
-      font-size: 24px;
-      font-weight: 900;
-      box-sizing: border-box;
+      height: auto;
+      display: block;
     }
-    .ext-card {
+    .radial-reveal {
       position: absolute;
-      padding: 18px 26px;
+      inset: 0;
+      pointer-events: none;
+      clip-path: circle(0% at 50% 50%);
+    }
+    .side-card {
+      position: absolute;
+      width: 390px;
+      padding: 20px 24px;
       border-radius: 22px;
-      background: rgba(15, 45, 55, 0.90);
-      backdrop-filter: blur(8px);
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
-    .ext-left {
-      left: 38px;
-      top: 300px;
-      border: 3px solid #FBBF24;
-    }
-    .ext-right {
-      right: 38px;
-      top: 520px;
-      border: 3px solid #E05A47;
-    }
-    .ext-badge {
-      display: inline-block;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 24px;
-      font-weight: 900;
-      align-self: flex-start;
-    }
-    .badge-amber {
-      background: #FBBF24;
+    .card-moto {
+      left: 40px;
+      top: 260px;
+      background: #F4F6F5;
+      border: 4px solid #FBBF24;
       color: #0F2D37;
     }
-    .badge-terra {
-      background: #E05A47;
+    .card-deliv {
+      right: 40px;
+      bottom: 130px;
+      background: #0B1F2A;
+      border: 4px solid #E05A47;
       color: #F4F6F5;
     }
-    .ext-sub {
-      font-size: 20px;
-      font-weight: 700;
+    .badge-moto {
+      align-self: flex-start;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: #FBBF24;
+      color: #0F2D37;
+      font-size: 26px;
+      font-weight: 900;
+    }
+    .badge-deliv {
+      align-self: flex-start;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: #E05A47;
       color: #F4F6F5;
+      font-size: 26px;
+      font-weight: 900;
+    }
+    .card-copy {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
     }
   </style>
   <div id="root" data-composition-id="s2_radar" data-width="1080" data-height="1920">
-    <div class="bg-vignette"></div>
-
-    <!-- Subtle vector city street grid -->
+    <!-- Faint urban SVG grid (opacity 0.12) -->
     <svg class="urban-grid" viewBox="0 0 1080 1920">
-      <path d="M0 320 L1080 240 M0 680 L1080 760 M0 1080 L1080 990 M180 0 L240 1920 M540 0 L500 1920 M880 0 L940 1920" stroke="#F4F6F5" stroke-width="2" fill="none" />
-      <path d="M120 460 Q480 390 920 560" stroke="#FBBF24" stroke-width="2" stroke-dasharray="10 14" fill="none" />
+      <path d="M0 240 L1080 190 M0 520 L1080 580 M0 880 L1080 820 M0 1160 L1080 1240 M180 0 L220 1920 M540 0 L520 1920 M880 0 L920 1920" stroke="#F4F6F5" stroke-width="3" fill="none" />
+      <path d="M90 360 Q480 280 960 440" stroke="#FBBF24" stroke-width="3" stroke-dasharray="12 14" fill="none" />
     </svg>
 
-    <div id="s2-head" class="scene-head">
-      <div class="head-brand">
-        <img class="head-logo" src="assets/enruta_icon.png" alt="ENRUTA" />
-        <span class="head-txt">ENRUTA</span>
+    <div id="s2-hdr" class="top-hdr">
+      <div class="brand-row">
+        <img src="assets/enruta_icon.png" alt="ENRUTA" />
+        <span>ENRUTA</span>
       </div>
-      <div class="head-pill">RADAR DE PEDIDOS</div>
+      <div class="bcv-chip">TASA BCV SIEMPRE VISIBLE</div>
     </div>
 
     <div class="stage">
       <div id="s2-phone" class="phone-frame">
         <div class="phone-screen">
           <div class="notch"></div>
-          <div class="app-top">
-            <span class="app-title">Radar · Enruta</span>
-            <span class="app-status">● Activo</span>
-          </div>
-
-          <div class="radar-map">
-            <svg viewBox="0 0 508 520" style="position:absolute;inset:0;width:100%;height:100%;">
-              <!-- Dark map streets -->
-              <path d="M0 110 L508 70 M0 230 L508 265 M0 380 L508 340 M140 0 L110 520 M310 0 L355 520 M430 0 L410 520" stroke="rgba(244,246,245,0.10)" stroke-width="3" fill="none" />
-              <!-- Animated Terracotta route -->
-              <path d="M 96 320 Q 220 120 320 220 T 412 130" fill="none" stroke="rgba(224,90,71,0.28)" stroke-width="14" stroke-linecap="round" />
-              <path id="s2-route" d="M 96 320 Q 220 120 320 220 T 412 130" fill="none" stroke="#E05A47" stroke-width="8" stroke-linecap="round" stroke-dasharray="560" stroke-dashoffset="560" />
-              <!-- Origin pin (Amber) -->
-              <circle cx="96" cy="320" r="14" fill="#FBBF24" stroke="#F4F6F5" stroke-width="4" />
-              <!-- Destination pin (Terracotta) -->
-              <circle cx="412" cy="130" r="14" fill="#E05A47" stroke="#F4F6F5" stroke-width="4" />
-            </svg>
-            <div id="s2-halo" class="halo-pulse"></div>
-          </div>
-
-          <div class="inner-card">
-            <div class="ic-route">Av. Bolívar <span>→</span> Urb. Los Pinos</div>
-            <div class="ic-meta">
-              <span class="ic-dist">Distancia: 2.3 km</span>
-              <span class="ic-gain">+$4.50</span>
-            </div>
-            <div id="s2-accept" class="ic-btn">Aceptar</div>
-          </div>
+          <img id="s2-shot" class="shot-img" src="assets/shots/home.png" alt="CatalogPage ENRUTA" />
         </div>
       </div>
 
-      <div id="s2-left" class="ext-card ext-left">
-        <span class="ext-badge badge-amber">Mototaxi</span>
-        <span class="ext-sub">Viaje directo en tu zona</span>
-      </div>
-
-      <div id="s2-right" class="ext-card ext-right">
-        <span class="ext-badge badge-terra">Delivery</span>
-        <span class="ext-sub">Ganancia clara al instante</span>
+      <!-- Circular clip-path reveal for Mototaxi & Delivery cards -->
+      <div id="s2-reveal" class="radial-reveal">
+        <div id="s2-moto" class="side-card card-moto">
+          <span class="badge-moto">Mototaxi</span>
+          <span class="card-copy">Traslados rápidos en tu zona</span>
+        </div>
+        <div id="s2-deliv" class="side-card card-deliv">
+          <span class="badge-deliv">Delivery</span>
+          <span class="card-copy">Entregas directas de comercios</span>
+        </div>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s2-head", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.02);
+    tl.fromTo("#s2-hdr", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.02);
 
-    // Floating smartphone entrance (scale 0.85 -> 1.0, slight tilt) + continuous motion
+    // Floating smartphone perspective rotateY(-8deg -> 2deg) + vertical parallax
     tl.fromTo(
       "#s2-phone",
-      { opacity: 0, scale: 0.85, y: 70, rotateY: -12, rotateZ: -2 },
-      { opacity: 1, scale: 1.0, y: 0, rotateY: -4, rotateZ: -1, duration: 0.52, ease: "power3.out" },
+      { opacity: 0, y: 65, scale: 0.90, rotateY: -8 },
+      { opacity: 1, y: 0, scale: 1.0, rotateY: -5, duration: 0.48, ease: "power3.out" },
       0.04
     );
-    tl.to("#s2-phone", { rotateY: 4, rotateZ: 1, y: -16, duration: 4.4, ease: "sine.inOut" }, 0.58);
+    tl.to("#s2-phone", { rotateY: 2, y: -18, duration: 6.1, ease: "sine.inOut" }, 0.55);
+    tl.fromTo("#s2-shot", { y: 0 }, { y: -70, duration: 5.8, ease: "sine.inOut" }, 0.45);
 
-    // Animated route line + pulsing active Amber pin halo
-    tl.to("#s2-route", { strokeDashoffset: 0, duration: 1.5, ease: "power2.out" }, 0.45);
-    tl.fromTo("#s2-halo", { scale: 0.4, opacity: 0.9 }, { scale: 1.7, opacity: 0, duration: 1.1, repeat: 3, ease: "power2.out" }, 0.35);
-
-    // External floating Mototaxi & Delivery badges
-    tl.fromTo("#s2-left", { opacity: 0, x: -90 }, { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }, 0.85);
-    tl.to("#s2-left", { y: -14, duration: 3.4, ease: "sine.inOut" }, 1.30);
-    tl.fromTo("#s2-right", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }, 2.15);
-    tl.to("#s2-right", { y: 14, duration: 2.3, ease: "sine.inOut" }, 2.60);
-
-    // Micro highlight on Accept button before sliding to Scene 3
-    tl.to("#s2-accept", { scale: 0.96, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.inOut" }, 4.25);
+    // Circular mask reveal clip-path: circle(0% -> 140%) revealing Mototaxi & Delivery cards
+    tl.to("#s2-reveal", { clipPath: "circle(140% at 50% 50%)", duration: 0.95, ease: "power3.out" }, 0.85);
+    tl.fromTo("#s2-moto", { x: -45 }, { x: 0, duration: 0.55, ease: "power3.out" }, 0.95);
+    tl.to("#s2-moto", { y: -14, duration: 4.5, ease: "sine.inOut" }, 1.6);
+    tl.fromTo("#s2-deliv", { x: 45 }, { x: 0, duration: 0.55, ease: "power3.out" }, 2.10);
+    tl.to("#s2-deliv", { y: 14, duration: 3.4, ease: "sine.inOut" }, 2.7);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s2_radar"] = tl;

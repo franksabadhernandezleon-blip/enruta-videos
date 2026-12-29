@@ -3,7 +3,7 @@
     #root {
       position: absolute;
       inset: 0;
-      font-family: 'Montserrat', 'Liberation Sans', sans-serif;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
       color: #0F2D37;
       overflow: hidden;
       background: #F4F6F5;
@@ -15,7 +15,7 @@
     }
     .top-hit {
       position: absolute;
-      top: 94px;
+      top: 84px;
       left: 64px;
       right: 64px;
       display: flex;
@@ -23,7 +23,7 @@
       justify-content: space-between;
     }
     .hit-title {
-      font-size: 50px;
+      font-size: 48px;
       font-weight: 900;
       line-height: 1.04;
       color: #0F2D37;
@@ -31,7 +31,7 @@
     .hit-title span {
       color: #E05A47;
     }
-    .hit-pill {
+    .step-badge {
       padding: 10px 20px;
       border-radius: 999px;
       background: #0F2D37;
@@ -41,324 +41,231 @@
     }
     .stage {
       position: absolute;
-      top: 196px;
+      top: 176px;
       left: 0;
       right: 0;
-      height: 1040px;
+      height: 1000px;
+      perspective: 1200px;
+      overflow: hidden;
+    }
+    .fan-group {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1200px;
     }
-    .phone-frame {
-      width: 570px;
-      height: 980px;
-      border-radius: 44px;
-      padding: 16px;
+    .fan-card {
+      position: absolute;
+      width: 390px;
+      height: 780px;
+      border-radius: 38px;
+      border: 8px solid #08171D;
       background: #08171D;
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
       box-sizing: border-box;
-      position: relative;
+    }
+    .fan-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .phone-focus {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      width: 500px;
+      height: 980px;
+      margin-left: -250px;
+      border-radius: 44px;
+      border: 10px solid #08171D;
+      background: #08171D;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      box-sizing: border-box;
+      opacity: 0;
     }
     .phone-screen {
       width: 100%;
       height: 100%;
-      border-radius: 32px;
-      background: #0F2D37;
+      border-radius: 34px;
       overflow: hidden;
+      background: #0F2D37;
       position: relative;
     }
     .notch {
       position: absolute;
-      top: 12px;
+      top: 10px;
       left: 50%;
-      width: 132px;
-      height: 22px;
-      margin-left: -66px;
+      width: 126px;
+      height: 20px;
+      margin-left: -63px;
       border-radius: 999px;
       background: #08171D;
       z-index: 20;
     }
-    .screen-slide {
+    .screen-layer {
       position: absolute;
       inset: 0;
-      padding: 48px 24px 24px 24px;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
     }
-    .trip-hdr {
-      font-size: 26px;
-      font-weight: 900;
-      color: #F4F6F5;
-      margin-bottom: 16px;
+    .screen-img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
-    .addr-card {
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: #153B48;
-      border: 1.5px solid #235464;
-      margin-bottom: 18px;
-      display: grid;
-      gap: 12px;
-    }
-    .addr-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 20px;
-      font-weight: 700;
-      color: #F4F6F5;
-    }
-    .dot-orig {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 4px solid #FBBF24;
-      flex-shrink: 0;
-    }
-    .dot-dest {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #E05A47;
-      flex-shrink: 0;
-    }
-    .offer-card {
-      padding: 22px 20px;
-      border-radius: 24px;
-      background: #153B48;
-      border: 2.5px solid #FBBF24;
-      position: relative;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .oc-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-    .oc-lbl {
-      font-size: 19px;
-      font-weight: 800;
-      color: #B6CDD4;
-    }
-    .oc-amount {
-      font-size: 58px;
-      font-weight: 900;
-      color: #F4F6F5;
-      margin-top: 6px;
-    }
-    .oc-amount span {
-      color: #FBBF24;
-    }
-    .bid-row {
-      display: flex;
-      gap: 12px;
-      margin: 18px 0;
-    }
-    .bid-btn {
-      flex: 1;
-      padding: 20px 0;
-      border-radius: 16px;
-      background: #FBBF24;
-      color: #0F2D37;
-      text-align: center;
-      font-size: 28px;
-      font-weight: 900;
-      border: 3px solid #FBBF24;
-    }
-    .bid-main-cta {
-      padding: 18px;
-      border-radius: 16px;
-      background: #E05A47;
-      color: #F4F6F5;
-      text-align: center;
-      font-size: 24px;
-      font-weight: 900;
-    }
-    .touch-cursor {
+    .ring-account {
       position: absolute;
-      left: 50%;
-      top: 230px;
-      width: 68px;
-      height: 68px;
-      margin-left: -34px;
-      border-radius: 50%;
-      background: rgba(244, 246, 245, 0.35);
-      border: 4px solid #F4F6F5;
-      box-shadow: 0 0 24px rgba(251, 191, 36, 0.7);
+      right: 26px;
+      top: 562px;
+      width: 214px;
+      height: 98px;
+      border-radius: 18px;
+      border: 5px solid #FBBF24;
+      background: rgba(251, 191, 36, 0.16);
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.55);
       opacity: 0;
-      pointer-events: none;
     }
-    .pay-diagram {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 24px;
+    .tap-dot {
+      position: absolute;
+      right: 112px;
+      top: 590px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 4px solid #F4F6F5;
+      background: rgba(251, 191, 36, 0.4);
+      opacity: 0;
     }
-    .flow-box {
-      padding: 28px 24px;
-      border-radius: 26px;
-      background: #153B48;
-      border: 2px solid #235464;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .hl-box {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      border-radius: 16px;
+      border: 5px solid #FBBF24;
+      background: rgba(251, 191, 36, 0.12);
+      opacity: 0;
     }
-    .actor {
-      flex: 1;
-      padding: 20px 12px;
+    .hl-1 {
+      top: 140px;
+      height: 220px;
+    }
+    .hl-2 {
+      top: 390px;
+      height: 360px;
+    }
+    .hl-send {
+      top: 840px;
+      height: 82px;
+      border-color: #E05A47;
+      background: rgba(224, 90, 71, 0.2);
+    }
+    .step-pill {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 36px;
+      padding: 18px 26px;
       border-radius: 20px;
-      background: #0B1F2A;
-      border: 2px solid rgba(244, 246, 245, 0.16);
-      text-align: center;
-    }
-    .actor.is-you {
-      border-color: #FBBF24;
-    }
-    .actor-ico {
-      font-size: 38px;
-      margin-bottom: 8px;
-    }
-    .actor-lbl {
-      font-size: 21px;
-      font-weight: 900;
-      color: #F4F6F5;
-      line-height: 1.2;
-    }
-    .arrow-track {
-      width: 84px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .bcv-pill {
-      padding: 22px 24px;
-      border-radius: 22px;
       background: #0F2D37;
       border: 3px solid #FBBF24;
+      color: #F4F6F5;
+      font-size: 25px;
+      font-weight: 800;
       text-align: center;
-      color: #FBBF24;
-      font-size: 27px;
-      font-weight: 900;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      opacity: 0;
     }
-    .direct-sub {
-      text-align: center;
-      font-size: 22px;
-      font-weight: 700;
-      color: #B6CDD4;
+    .step-pill span {
+      color: #FBBF24;
     }
   </style>
   <div id="root" data-composition-id="s3_mode_bid" data-width="1080" data-height="1920">
     <div class="day-bg"></div>
 
     <div id="s3-top" class="top-hit">
-      <div class="hit-title">CONTRAOFERTA <span>Y COBRO DIRECTO</span></div>
-      <div class="hit-pill">ENRUTA</div>
+      <div class="hit-title">REGISTRO EN <span>1 TOQUE</span></div>
+      <div class="step-badge">3 PASOS</div>
     </div>
 
     <div class="stage">
-      <div id="s3-phone" class="phone-frame">
+      <!-- 00:12.0 - 00:14.2: Fan carousel of 3 real PWA captures -->
+      <div id="s3-fan" class="fan-group">
+        <div id="s3-f1" class="fan-card" style="z-index: 1;">
+          <img src="assets/shots/home.png" alt="Inicio ENRUTA" />
+        </div>
+        <div id="s3-f2" class="fan-card" style="z-index: 3;">
+          <img src="assets/shots/account.png" alt="Mi Cuenta ENRUTA" />
+        </div>
+        <div id="s3-f3" class="fan-card" style="z-index: 2;">
+          <img src="assets/shots/rider_modal.png" alt="Modal Trabaja con Nosotros" />
+        </div>
+      </div>
+
+      <!-- 00:14.2 - 00:20.0: Focused smartphone with account.png -> rider_modal.png -->
+      <div id="s3-phone" class="phone-focus">
         <div class="phone-screen">
           <div class="notch"></div>
 
-          <!-- Internal screen A: TripAddressesScreen + Contraofertar #FBBF24 -->
-          <div id="s3-scr-a" class="screen-slide">
-            <div class="trip-hdr">← Direcciones de ruta</div>
-            <div class="addr-card">
-              <div class="addr-row"><span class="dot-orig"></span><span>Origen: Av. Bolívar · Centro</span></div>
-              <div class="addr-row"><span class="dot-dest"></span><span>Destino: C.C. Las Palmas</span></div>
-            </div>
-
-            <div id="s3-offer-zone" class="offer-card">
-              <div class="oc-top">
-                <span class="oc-lbl">OFERTA DEL CLIENTE</span>
-                <span style="font-size:18px;font-weight:800;color:#E05A47;">▼ Baja</span>
-              </div>
-              <div class="oc-amount">
-                <span id="s3-val-old" style="color:#F4F6F5;">$3.20</span>
-                <span id="s3-val-new" style="display:none;color:#FBBF24;">$4.20 ✓</span>
-              </div>
-
-              <div class="bid-row">
-                <div class="bid-btn">+$0.50</div>
-                <div id="s3-plus1" class="bid-btn">+$1.00</div>
-                <div class="bid-btn">+$2.00</div>
-              </div>
-
-              <div id="s3-bid-cta" class="bid-main-cta">Contraofertar</div>
-              <div id="s3-cursor" class="touch-cursor"></div>
-            </div>
+          <div id="s3-acc" class="screen-layer">
+            <img class="screen-img" src="assets/shots/account.png" alt="Mi Cuenta" />
+            <div id="s3-acc-ring" class="ring-account"></div>
+            <div id="s3-acc-tap" class="tap-dot"></div>
           </div>
 
-          <!-- Internal screen B: Pago directo sin intermediarios -->
-          <div id="s3-scr-b" class="screen-slide" style="opacity:0;">
-            <div class="trip-hdr">Pago directo del cliente</div>
-            <div class="pay-diagram">
-              <div class="flow-box">
-                <div class="actor">
-                  <div class="actor-ico">👤</div>
-                  <div class="actor-lbl">Cliente</div>
-                </div>
-                <div class="arrow-track">
-                  <svg viewBox="0 0 84 40" width="84" height="40">
-                    <line id="s3-arrow-line" x1="4" y1="20" x2="66" y2="20" stroke="#E05A47" stroke-width="8" stroke-linecap="round" stroke-dasharray="70" stroke-dashoffset="70" />
-                    <polyline points="54,8 70,20 54,32" fill="none" stroke="#E05A47" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </div>
-                <div class="actor is-you">
-                  <div class="actor-ico">🏍️</div>
-                  <div class="actor-lbl">Tu cuenta / Efectivo</div>
-                </div>
-              </div>
-
-              <div id="s3-bcv-pill" class="bcv-pill">Sin intermediarios · Tasa BCV</div>
-              <div class="direct-sub">Pago Móvil, Binance Pay o efectivo directo</div>
-            </div>
+          <div id="s3-mod" class="screen-layer" style="opacity: 0;">
+            <img id="s3-mod-img" class="screen-img" src="assets/shots/rider_modal.png" alt="Trabaja con Nosotros" />
+            <div id="s3-hl1" class="hl-box hl-1"></div>
+            <div id="s3-hl2" class="hl-box hl-2"></div>
+            <div id="s3-hl3" class="hl-box hl-send"></div>
           </div>
         </div>
       </div>
+
+      <div id="s3-pill1" class="step-pill">Toca <span>Trabajar con nosotros / Motorizado</span></div>
+      <div id="s3-pill2" class="step-pill"><span>Cédula, Moto, Pago</span> y fotos en minutos</div>
+      <div id="s3-pill3" class="step-pill">Pulsa <span>Enviar Solicitud</span> y listo</div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // Fast slide entrance onto Blanco Hueso
-    tl.fromTo("#s3-top", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.34, ease: "power4.out" }, 0.02);
-    tl.fromTo(
-      "#s3-phone",
-      { opacity: 0, x: 140, scale: 0.92, rotateY: 12 },
-      { opacity: 1, x: 0, scale: 1, rotateY: 4, duration: 0.44, ease: "power4.out" },
-      0.04
-    );
+    tl.fromTo("#s3-top", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.34, ease: "power4.out" }, 0.02);
 
-    // 00:12-00:16 style beat: gentle zoom toward lower offer card + tap +$1.00
-    tl.to("#s3-phone", { y: -32, scale: 1.07, rotateY: 0, duration: 1.1, ease: "power2.out" }, 0.55);
-    tl.fromTo("#s3-cursor", { opacity: 0, scale: 1.4, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "power3.out" }, 1.05);
-    tl.to("#s3-cursor", { scale: 0.72, duration: 0.14, ease: "power2.in" }, 1.45);
-    tl.to("#s3-plus1", { scale: 0.93, backgroundColor: "#E05A47", borderColor: "#F4F6F5", color: "#F4F6F5", duration: 0.15 }, 1.48);
-    tl.to("#s3-plus1", { scale: 1.06, duration: 0.22, ease: "back.out(2)" }, 1.65);
-    tl.to("#s3-cursor", { opacity: 0, scale: 1.5, duration: 0.25 }, 1.72);
+    // 0.00-2.20s: Tilted fan carousel (home.png, account.png, rider_modal.png)
+    tl.fromTo("#s3-f1", { x: -340, rotateY: 22, scale: 0.84, opacity: 0 }, { x: -245, rotateY: 16, scale: 0.88, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.06);
+    tl.fromTo("#s3-f2", { y: 40, rotateY: 0, scale: 0.90, opacity: 0 }, { y: 0, rotateY: -4, scale: 1.0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.08);
+    tl.fromTo("#s3-f3", { x: 340, rotateY: -22, scale: 0.84, opacity: 0 }, { x: 245, rotateY: -16, scale: 0.88, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.10);
+    tl.to("#s3-f1", { x: -275, rotateY: 18, duration: 1.5, ease: "sine.inOut" }, 0.55);
+    tl.to("#s3-f3", { x: 275, rotateY: -18, duration: 1.5, ease: "sine.inOut" }, 0.55);
+    tl.to("#s3-f2", { scale: 1.04, rotateY: 4, duration: 1.5, ease: "sine.inOut" }, 0.55);
 
-    // Numeric bounce update ($3.20 -> $4.20)
-    tl.set("#s3-val-old", { display: "none" }, 1.70);
-    tl.set("#s3-val-new", { display: "inline" }, 1.70);
-    tl.fromTo("#s3-val-new", { scale: 0.72 }, { scale: 1.12, duration: 0.22, ease: "back.out(2.2)" }, 1.70);
-    tl.to("#s3-val-new", { scale: 1, duration: 0.18 }, 1.92);
-    tl.to("#s3-bid-cta", { backgroundColor: "#10B981", scale: 1.02, duration: 0.25 }, 2.05);
+    // 2.20-4.00s: Zoom fast to account.png + pulse #FBBF24 on "Trabajar con nosotros / Motorizado"
+    tl.to("#s3-fan", { opacity: 0, scale: 1.06, duration: 0.24, ease: "power2.in" }, 2.08);
+    tl.fromTo("#s3-phone", { opacity: 0, scale: 0.92, rotateY: -4 }, { opacity: 1, scale: 1.0, rotateY: 0, duration: 0.30, ease: "power3.out" }, 2.18);
+    tl.fromTo("#s3-acc-ring", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1.03, duration: 0.30, ease: "power3.out" }, 2.45);
+    tl.fromTo("#s3-pill1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 2.45);
+    tl.fromTo("#s3-acc-tap", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 0.85, duration: 0.28, ease: "power3.out" }, 3.15);
+    tl.to("#s3-acc-tap", { scale: 1.4, opacity: 0, duration: 0.28, ease: "power2.out" }, 3.45);
 
-    // 3.10..7.00s: Clean internal screen slide to Direct Payment card
-    tl.to("#s3-phone", { y: 0, scale: 1, rotateY: -4, duration: 0.45, ease: "power2.inOut" }, 3.05);
-    tl.to("#s3-scr-a", { xPercent: -100, opacity: 0, duration: 0.42, ease: "power3.inOut" }, 3.10);
-    tl.fromTo("#s3-scr-b", { xPercent: 100, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 3.12);
-    tl.to("#s3-arrow-line", { strokeDashoffset: 0, duration: 0.85, ease: "power2.out" }, 3.65);
-    tl.fromTo("#s3-bcv-pill", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.7)" }, 4.10);
-    tl.to("#s3-bcv-pill", { scale: 1.04, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.05);
+    // 4.00-8.00s: Transition to rider_modal.png + vertical pan + #FBBF24 highlights
+    tl.to("#s3-pill1", { opacity: 0, duration: 0.2 }, 3.85);
+    tl.to("#s3-acc", { xPercent: -100, opacity: 0, duration: 0.36, ease: "power3.inOut" }, 3.92);
+    tl.fromTo("#s3-mod", { xPercent: 100, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 3.95);
+    tl.to("#s3-phone", { rotateY: 3, y: -12, duration: 3.8, ease: "sine.inOut" }, 4.2);
+
+    // Highlight 1: Cédula + Moto + Modelo y Placa
+    tl.fromTo("#s3-hl1", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out" }, 4.40);
+    tl.fromTo("#s3-pill2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 4.40);
+
+    // Pan slightly + Highlight 2: Datos de Pago + Fotos
+    tl.to("#s3-hl1", { opacity: 0, duration: 0.2 }, 5.65);
+    tl.fromTo("#s3-hl2", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out" }, 5.75);
+
+    // Highlight 3: Enviar Solicitud pulse
+    tl.to("#s3-hl2", { opacity: 0, duration: 0.2 }, 6.80);
+    tl.to("#s3-pill2", { opacity: 0, duration: 0.2 }, 6.80);
+    tl.fromTo("#s3-hl3", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1.03, duration: 0.28, ease: "back.out(1.7)" }, 6.90);
+    tl.fromTo("#s3-pill3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 6.90);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s3_mode_bid"] = tl;

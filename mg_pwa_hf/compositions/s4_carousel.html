@@ -3,310 +3,166 @@
     #root {
       position: absolute;
       inset: 0;
-      font-family: 'Montserrat', 'Liberation Sans', sans-serif;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
       color: #F4F6F5;
       overflow: hidden;
       background: #0F2D37;
     }
-    .bg-vignette {
+    .bg-base {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 42%, #174453 0%, #0F2D37 60%, #08171D 100%);
+      background: radial-gradient(circle at 50% 45%, #174453 0%, #0F2D37 60%, #08171D 100%);
+    }
+    .bg-phone-blur {
+      position: absolute;
+      left: 50%;
+      top: 190px;
+      width: 500px;
+      height: 980px;
+      margin-left: -250px;
+      border-radius: 44px;
+      border: 10px solid #08171D;
+      background: #08171D;
+      overflow: hidden;
+      filter: blur(8px);
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .bg-phone-blur img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
     .top-hit {
       position: absolute;
-      top: 96px;
+      top: 104px;
       left: 64px;
       right: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      text-align: center;
     }
     .hit-title {
-      font-size: 50px;
+      font-size: 62px;
       font-weight: 900;
+      line-height: 1.04;
       color: #F4F6F5;
     }
     .hit-title span {
       color: #FBBF24;
     }
-    .pwa-chip {
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: #E05A47;
-      color: #F4F6F5;
-      font-size: 22px;
-      font-weight: 900;
-    }
-    .stage {
+    .center-card {
       position: absolute;
-      top: 196px;
-      left: 0;
-      right: 0;
-      height: 1040px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 1200px;
-    }
-    .phone-frame {
-      width: 560px;
-      height: 980px;
-      border-radius: 44px;
-      padding: 16px;
-      background: #08171D;
-      border: 3px solid rgba(251, 191, 36, 0.45);
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-      box-sizing: border-box;
-      position: relative;
-    }
-    .phone-screen {
-      width: 100%;
-      height: 100%;
+      top: 320px;
+      left: 64px;
+      right: 64px;
+      padding: 46px 38px;
       border-radius: 32px;
-      background: #0B1F2A;
-      overflow: hidden;
-      position: relative;
-    }
-    .notch {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      width: 132px;
-      height: 22px;
-      margin-left: -66px;
-      border-radius: 999px;
-      background: #08171D;
-      z-index: 20;
-    }
-    .scr-layer {
-      position: absolute;
-      inset: 0;
-      padding: 54px 26px 26px 26px;
-      box-sizing: border-box;
+      background: rgba(11, 31, 42, 0.94);
+      border: 3px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 32px;
     }
-    .tt-top {
-      font-size: 26px;
-      font-weight: 900;
-      color: #F4F6F5;
-      margin-bottom: 24px;
-    }
-    .tt-avatar {
-      width: 146px;
-      height: 146px;
-      border-radius: 50%;
-      background: #0F2D37;
-      border: 4px solid #FBBF24;
+    .diagram {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .tt-avatar img {
-      width: 96px;
-      height: auto;
-      display: block;
-    }
-    .tt-handle {
-      font-size: 30px;
-      font-weight: 900;
-      color: #F4F6F5;
-      margin-bottom: 14px;
-    }
-    .tt-stats {
-      display: flex;
-      gap: 28px;
-      font-size: 19px;
-      font-weight: 800;
-      color: #B6CDD4;
-      margin-bottom: 20px;
-    }
-    .tt-follow {
-      padding: 14px 44px;
-      border-radius: 14px;
-      background: #E05A47;
-      color: #F4F6F5;
-      font-size: 22px;
-      font-weight: 900;
-      margin-bottom: 22px;
-    }
-    .tt-bio {
-      text-align: center;
-      font-size: 20px;
-      font-weight: 700;
-      color: #F4F6F5;
-      line-height: 1.4;
-      margin-bottom: 24px;
-    }
-    .bio-link-card {
-      width: 100%;
-      padding: 20px 18px;
-      border-radius: 20px;
+    .actor-box {
+      flex: 1;
+      padding: 28px 18px;
+      border-radius: 24px;
       background: #0F2D37;
-      border: 3px solid #FBBF24;
+      border: 2px solid rgba(244, 246, 245, 0.16);
       text-align: center;
-      box-sizing: border-box;
-      position: relative;
     }
-    .bio-link-title {
-      font-size: 22px;
-      font-weight: 900;
-      color: #FBBF24;
-    }
-    .bio-link-url {
-      font-size: 18px;
-      font-weight: 700;
-      color: #F4F6F5;
-      margin-top: 6px;
-    }
-    .tt-tap {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 74px;
-      height: 74px;
-      margin-left: -37px;
-      margin-top: -37px;
-      border-radius: 50%;
-      background: rgba(251, 191, 36, 0.35);
-      border: 4px solid #FBBF24;
-      opacity: 0;
-    }
-    .url-bar {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 999px;
-      background: #0F2D37;
-      border: 2px solid #FBBF24;
-      color: #FBBF24;
-      font-size: 18px;
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 26px;
-      box-sizing: border-box;
-    }
-    .auth-card {
-      width: 100%;
-      padding: 28px 24px;
-      border-radius: 26px;
+    .actor-box.is-you {
+      border-color: #FBBF24;
       background: #153B48;
-      border: 2px solid #235464;
-      text-align: center;
-      box-sizing: border-box;
     }
-    .auth-logo {
-      width: 88px;
-      height: auto;
-      display: block;
-      margin: 0 auto 14px auto;
+    .actor-ico {
+      font-size: 52px;
+      margin-bottom: 10px;
     }
-    .auth-h {
+    .actor-name {
       font-size: 28px;
       font-weight: 900;
       color: #F4F6F5;
-      margin-bottom: 10px;
+      line-height: 1.18;
     }
-    .auth-sub {
-      font-size: 19px;
-      font-weight: 600;
-      color: #B6CDD4;
-      line-height: 1.35;
-      margin-bottom: 24px;
+    .arrow-wrap {
+      width: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .auth-btn {
-      padding: 16px 20px;
-      border-radius: 16px;
-      background: #F4F6F5;
+    .bcv-badge {
+      padding: 20px 38px;
+      border-radius: 999px;
+      background: #FBBF24;
       color: #0F2D37;
-      font-size: 21px;
+      font-size: 34px;
       font-weight: 900;
-      margin-bottom: 14px;
+      box-shadow: 0 18px 40px rgba(251, 191, 36, 0.25);
     }
-    .rider-cta {
-      padding: 16px 20px;
-      border-radius: 16px;
-      background: #E05A47;
-      color: #F4F6F5;
-      font-size: 21px;
-      font-weight: 900;
+    .sub-note {
+      font-size: 27px;
+      font-weight: 700;
+      color: #B6CDD4;
+      text-align: center;
     }
   </style>
   <div id="root" data-composition-id="s4_carousel" data-width="1080" data-height="1920">
-    <div class="bg-vignette"></div>
+    <div class="bg-base"></div>
 
-    <div id="s4-top" class="top-hit">
-      <div class="hit-title">CERO TIENDAS · <span>100% PWA</span></div>
-      <div class="pwa-chip">WEB-APP</div>
+    <!-- Softly blurred floating smartphone in background -->
+    <div id="s4-bg-phone" class="bg-phone-blur">
+      <img src="assets/shots/rider_modal.png" alt="ENRUTA PWA" />
     </div>
 
-    <div class="stage">
-      <div id="s4-phone" class="phone-frame">
-        <div class="phone-screen">
-          <div class="notch"></div>
+    <div id="s4-hit" class="top-hit">
+      <div class="hit-title">COBRO <span>DIRECTO A TI</span></div>
+    </div>
 
-          <!-- Step 1: Perfil limpio de TikTok @enruta58 -->
-          <div id="s4-tt" class="scr-layer">
-            <div class="tt-top">ENRUTA</div>
-            <div class="tt-avatar">
-              <img src="assets/enruta_icon.png" alt="ENRUTA" />
-            </div>
-            <div class="tt-handle">@enruta58</div>
-            <div class="tt-stats">
-              <span>Mototaxi</span>
-              <span>·</span>
-              <span>Delivery</span>
-              <span>·</span>
-              <span style="color:#FBBF24;">PWA</span>
-            </div>
-            <div class="tt-follow">Seguir</div>
-            <div class="tt-bio">
-              Activa tus rutas sin esperar retiros.<br />
-              Directo desde la web en segundos.
-            </div>
-            <div id="s4-biolink" class="bio-link-card">
-              <div class="bio-link-title">🔗 LINK EN LA BIO</div>
-              <div class="bio-link-url">enruta-pb2w.onrender.com</div>
-              <div id="s4-tap" class="tt-tap"></div>
-            </div>
-          </div>
+    <div id="s4-card" class="center-card">
+      <div class="diagram">
+        <div id="s4-a1" class="actor-box">
+          <div class="actor-ico">👤</div>
+          <div class="actor-name">Cliente</div>
+        </div>
 
-          <!-- Step 2: Apertura instantánea de PWA ENRUTA -->
-          <div id="s4-pwa" class="scr-layer" style="opacity:0;">
-            <div class="url-bar">🔒 enruta-pb2w.onrender.com</div>
-            <div class="auth-card">
-              <img class="auth-logo" src="assets/enruta_icon.png" alt="ENRUTA" />
-              <div class="auth-h">Bienvenido a ENRUTA</div>
-              <div class="auth-sub">Entra o crea tu cuenta con Google. Sin tiendas de apps.</div>
-              <div class="auth-btn">Continuar con Google</div>
-              <div class="rider-cta">Activar cuenta Motorizado 🏍️</div>
-            </div>
-          </div>
+        <div class="arrow-wrap">
+          <svg viewBox="0 0 120 48" width="120" height="48">
+            <line id="s4-line" x1="6" y1="24" x2="96" y2="24" stroke="#E05A47" stroke-width="10" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" />
+            <polyline points="82,10 104,24 82,38" fill="none" stroke="#E05A47" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div id="s4-a2" class="actor-box is-you">
+          <div class="actor-ico">🏍️</div>
+          <div class="actor-name">Tu cuenta / Efectivo</div>
         </div>
       </div>
+
+      <div id="s4-badge" class="bcv-badge">Sin intermediarios · Tasa BCV</div>
+      <div id="s4-sub" class="sub-note">Sin esperar liberaciones ni retiros</div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s4-top", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.02);
-    tl.fromTo(
-      "#s4-phone",
-      { opacity: 0, scale: 0.88, y: 60, rotateY: -10 },
-      { opacity: 1, scale: 1, y: 0, rotateY: 0, duration: 0.44, ease: "power3.out" },
-      0.04
-    );
-
-    // Animated tap on bio link around 2.0s (global ~19.0s)
-    tl.fromTo("#s4-tap", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 0.85, duration: 0.35, ease: "power3.out" }, 1.80);
-    tl.to("#s4-biolink", { scale: 0.95, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.inOut" }, 2.15);
-    tl.to("#s4-tap", { scale: 1.7, opacity: 0, duration: 0.35, ease: "power2.out" }, 2.25);
-
-    // Instant web app open transition inside phone frame (2.50s -> 6.00s)
-    tl.to("#s4-tt", { scale: 0.92, opacity: 0, duration: 0.3, ease: "power2.in" }, 2.48);
-    tl.fromTo("#s4-pwa", { scale: 1.06, opacity: 0, y: 24 }, { scale: 1, opacity: 1, y: 0, duration: 0.38, ease: "power4.out" }, 2.68);
-    tl.to("#s4-phone", { rotateY: 5, y: -14, duration: 2.8, ease: "sine.inOut" }, 3.05);
+    tl.fromTo("#s4-bg-phone", { y: 40, scale: 0.94 }, { y: -24, scale: 1.02, duration: 5.8, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s4-hit", { opacity: 0, scale: 1.12, y: 18 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.04);
+    tl.fromTo("#s4-card", { opacity: 0, y: 42, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 0.12);
+    tl.fromTo("#s4-a1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.25);
+    tl.to("#s4-line", { strokeDashoffset: 0, duration: 0.85, ease: "power2.out" }, 0.45);
+    tl.fromTo("#s4-a2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.70);
+    tl.fromTo("#s4-badge", { opacity: 0, scale: 0.84, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "back.out(1.7)" }, 1.25);
+    tl.fromTo("#s4-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 1.75);
+    tl.to("#s4-badge", { scale: 1.05, duration: 0.48, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.35);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s4_carousel"] = tl;

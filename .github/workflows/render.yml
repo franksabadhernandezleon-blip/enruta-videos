@@ -57,6 +57,7 @@ jobs:
           PROJECT_DIR: ${{ inputs.project_dir }}
         run: |
           npx hyperframes browser ensure
+          node mg_pwa_hf/capture_shots.mjs
           if node -e "require.resolve('playwright')" 2>/dev/null; then
             npx playwright install chromium
           fi
