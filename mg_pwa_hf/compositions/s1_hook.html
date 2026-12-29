@@ -19,9 +19,9 @@
       text-align: center;
     }
     .day-word {
-      font-size: 138px;
+      font-size: 152px;
       font-weight: 900;
-      line-height: 0.96;
+      line-height: 0.95;
       letter-spacing: -3px;
       color: #0F2D37;
       display: block;
@@ -31,21 +31,21 @@
       margin-top: 10px;
     }
     .day-flash {
-      margin-top: 34px;
+      margin-top: 38px;
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 12px 26px;
+      gap: 16px;
+      padding: 14px 30px;
       border-radius: 999px;
       background: #0F2D37;
       border: 3px solid #FBBF24;
       color: #F4F6F5;
-      font-size: 26px;
-      font-weight: 800;
+      font-size: 28px;
+      font-weight: 900;
       opacity: 0;
     }
     .day-flash img {
-      width: 36px;
+      width: 40px;
       height: auto;
       display: block;
     }
@@ -57,9 +57,9 @@
     }
     .night-stage {
       position: absolute;
-      top: 380px;
-      left: 64px;
-      right: 64px;
+      top: 330px;
+      left: 56px;
+      right: 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -67,14 +67,14 @@
       opacity: 0;
     }
     .reg-line1 {
-      font-size: 86px;
+      font-size: 92px;
       font-weight: 900;
       line-height: 1.02;
       letter-spacing: -2px;
       color: #F4F6F5;
     }
     .reg-brand {
-      font-size: 146px;
+      font-size: 158px;
       font-weight: 900;
       line-height: 1.0;
       letter-spacing: 2px;
@@ -82,8 +82,8 @@
       margin-top: 10px;
     }
     .reg-ul {
-      margin-top: 22px;
-      width: 560px;
+      margin-top: 24px;
+      width: 600px;
       height: 14px;
       border-radius: 999px;
       background: linear-gradient(90deg, #E05A47 0%, #FBBF24 100%);
@@ -92,10 +92,10 @@
     .phone-peek {
       position: absolute;
       left: 50%;
-      top: 1100px;
-      width: 450px;
-      height: 360px;
-      margin-left: -225px;
+      top: 1060px;
+      width: 494px;
+      height: 400px;
+      margin-left: -247px;
       border-radius: 44px 44px 0 0;
       border: 10px solid #08171D;
       border-bottom: none;
@@ -106,8 +106,8 @@
       overflow: hidden;
     }
     .peek-notch {
-      width: 120px;
-      height: 20px;
+      width: 124px;
+      height: 18px;
       border-radius: 999px;
       background: #08171D;
       margin: 10px auto 12px auto;
@@ -119,7 +119,6 @@
     }
   </style>
   <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
-    <!-- 00:00.0 - 00:02.2: Blanco Hueso + word by word + subtle retention flash at 1.60s -->
     <div id="s1-day" class="day-layer">
       <span id="s1-w1" class="day-word">¿MOTO</span>
       <span id="s1-w2" class="day-word accent">PARADA?</span>
@@ -129,7 +128,6 @@
       </div>
     </div>
 
-    <!-- 00:02.2 - 00:04.45: Hard cut to Azul Petróleo -->
     <div id="s1-night" class="night-layer"></div>
     <div id="s1-reg" class="night-stage">
       <div id="s1-r1" class="reg-line1">REGÍSTRATE EN</div>
@@ -146,10 +144,8 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s1-w1", { opacity: 0, scale: 1.12, y: 24 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.04);
     tl.fromTo("#s1-w2", { opacity: 0, scale: 1.12, y: 24 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 0.50);
-    // Subtle micro-subtitle + logo flash in final 0.55s of "¿MOTO PARADA?"
     tl.fromTo("#s1-flash", { opacity: 0, scale: 0.9, y: 18 }, { opacity: 1, scale: 1.02, y: 0, duration: 0.22, ease: "power4.out" }, 1.58);
 
-    // Hard cut at 2.20s -> REGÍSTRATE EN ENRUTA
     tl.set("#s1-day", { display: "none" }, 2.20);
     tl.set("#s1-night", { opacity: 1 }, 2.20);
     tl.set("#s1-reg", { opacity: 1 }, 2.20);
@@ -157,7 +153,6 @@
     tl.fromTo("#s1-r2", { opacity: 0, scale: 1.12, y: 20 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.18, ease: "power4.out" }, 2.34);
     tl.fromTo("#s1-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power3.out" }, 2.48);
 
-    // Smartphone peeking from bottom in final 0.45s (4.00..4.45s)
     tl.fromTo("#s1-peek", { opacity: 0, y: 220 }, { opacity: 1, y: -90, duration: 0.45, ease: "power3.out" }, 4.00);
 
     window.__timelines = window.__timelines || {};

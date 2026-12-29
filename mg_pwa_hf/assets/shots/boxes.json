@@ -1,0 +1,32 @@
+{
+  "btnTrabajar": {
+    "leftPct": 50.6,
+    "topPct": 47.0,
+    "widthPct": 43.2,
+    "heightPct": 7.6
+  },
+  "fieldCedulaMoto": {
+    "leftPct": 7.2,
+    "topPct": 10.4,
+    "widthPct": 85.6,
+    "heightPct": 16.5
+  },
+  "uploadCedula": {
+    "leftPct": 7.2,
+    "topPct": 40.5,
+    "widthPct": 85.6,
+    "heightPct": 7.2
+  },
+  "uploadMoto": {
+    "leftPct": 7.2,
+    "topPct": 48.9,
+    "widthPct": 85.6,
+    "heightPct": 7.2
+  },
+  "btnEnviar": {
+    "leftPct": 7.2,
+    "topPct": 89.2,
+    "widthPct": 85.6,
+    "heightPct": 5.4
+  }
+}

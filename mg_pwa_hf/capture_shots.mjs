@@ -43,6 +43,7 @@ const MIME = {
   ".svg": "image/svg+xml",
   ".css": "text/css",
   ".js": "application/javascript",
+  ".json": "application/json",
 };
 
 const server = http.createServer((req, res) => {
@@ -88,6 +89,30 @@ try {
     await el.screenshot({ path: path.join(outDir, filename) });
     console.log(`Captured ${filename} (@2x 390x844 -> 780x1688)`);
   }
+
+  // Extract exact normalized boundingBoxes relative to each 390x844 shot frame
+  const boxes = await page.evaluate(() => {
+    const relBox = (frameId, elemId) => {
+      const fr = document.getElementById(frameId).getBoundingClientRect();
+      const el = document.getElementById(elemId).getBoundingClientRect();
+      return {
+        leftPct: +(((el.left - fr.left) / fr.width) * 100).toFixed(2),
+        topPct: +(((el.top - fr.top) / fr.height) * 100).toFixed(2),
+        widthPct: +((el.width / fr.width) * 100).toFixed(2),
+        heightPct: +((el.height / fr.height) * 100).toFixed(2),
+      };
+    };
+    return {
+      btnTrabajar: relBox("shot-account", "btn-trabajar"),
+      fieldCedulaMoto: relBox("shot-rider-modal", "field-cedula-moto"),
+      uploadCedula: relBox("shot-rider-modal", "upload-cedula"),
+      uploadMoto: relBox("shot-rider-modal", "upload-moto"),
+      btnEnviar: relBox("shot-rider-modal", "btn-enviar"),
+    };
+  });
+
+  fs.writeFileSync(path.join(outDir, "boxes.json"), JSON.stringify(boxes, null, 2));
+  console.log("Saved exact bounding boxes to assets/shots/boxes.json:", JSON.stringify(boxes));
 } finally {
   await browser.close();
   server.close();
