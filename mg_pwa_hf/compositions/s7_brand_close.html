@@ -9,34 +9,30 @@
       background: #0F2D37;
       font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
     }
-    .s7-glow {
+    .s7-grid {
       position: absolute;
-      left: 50%;
-      top: 440px;
-      width: 960px;
-      height: 960px;
-      margin-left: -480px;
-      margin-top: -480px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, rgba(224, 90, 71, 0.16) 40%, rgba(15, 45, 55, 0) 70%);
-      pointer-events: none;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(244, 246, 245, 0.04) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(244, 246, 245, 0.04) 2px, transparent 2px);
+      background-size: 90px 90px;
     }
     .s7-arc {
       position: absolute;
-      width: 660px;
-      height: 660px;
+      width: 620px;
+      height: 620px;
       border-radius: 50%;
-      border: 18px solid rgba(251, 191, 36, 0.35);
+      border: 14px solid rgba(251, 191, 36, 0.28);
       pointer-events: none;
     }
-    #s7-arc-tl { top: -320px; left: -320px; }
-    #s7-arc-br { bottom: -320px; right: -320px; border-color: rgba(224, 90, 71, 0.35); }
+    #s7-arc-tl { top: -310px; left: -310px; }
+    #s7-arc-br { bottom: -310px; right: -310px; border-color: rgba(224, 90, 71, 0.30); }
 
     .s7-stage {
       position: absolute;
       left: 72px;
       right: 72px;
-      top: 290px;
+      top: 320px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -48,40 +44,34 @@
       align-items: center;
       justify-content: center;
       gap: 28px;
-      margin-bottom: 42px;
-      position: relative;
+      margin-bottom: 44px;
     }
+    /* Sharp solid #E05A47 square with crisp #F4F6F5 SVG icon — no blurry yellow wash */
     #s7-tile {
-      width: 210px;
-      height: 210px;
-      border-radius: 50px;
+      width: 168px;
+      height: 168px;
+      border-radius: 42px;
       background: #E05A47;
+      border: 4px solid rgba(244, 246, 245, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 56px rgba(251, 191, 36, 0.44), 0 26px 54px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 20px 44px rgba(8, 23, 29, 0.62);
       flex-shrink: 0;
     }
-    #s7-tile img {
-      width: 136px;
-      height: 136px;
-      object-fit: contain;
-      display: block;
-    }
     #s7-brand {
-      font-size: 112px;
+      font-size: 104px;
       font-weight: 900;
       letter-spacing: -3px;
       color: #F4F6F5;
       line-height: 1;
-      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.42);
     }
     .s7-headline {
-      font-size: 90px;
+      font-size: 92px;
       font-weight: 900;
-      line-height: 1.04;
+      line-height: 1.03;
       letter-spacing: -3px;
-      margin-bottom: 34px;
+      margin-bottom: 38px;
     }
     .s7-hl-light { color: #F4F6F5; display: block; }
     .s7-hl-terra { color: #E05A47; display: block; }
@@ -91,11 +81,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     #s7-cta-ring {
       position: absolute;
-      inset: -12px;
+      inset: -10px;
       border-radius: 999px;
       border: 4px solid #FBBF24;
     }
@@ -105,50 +95,45 @@
       font-size: 42px;
       font-weight: 900;
       letter-spacing: 2px;
-      padding: 24px 58px;
+      padding: 24px 60px;
       border-radius: 999px;
-      box-shadow: 0 20px 44px rgba(224, 90, 71, 0.42);
+      box-shadow: 0 18px 40px rgba(8, 23, 29, 0.55);
       text-transform: uppercase;
     }
-    #s7-meta {
-      background: #08171D;
-      border: 2px solid #FBBF24;
-      color: #FBBF24;
-      font-size: 28px;
+    /* Single unified domain + bio line, no redundant duplicate box */
+    #s7-link-line {
+      font-size: 29px;
       font-weight: 800;
-      letter-spacing: 1px;
-      padding: 14px 32px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
-    #s7-url {
-      background: rgba(244, 246, 245, 0.12);
       color: #F4F6F5;
-      border: 2px solid rgba(244, 246, 245, 0.28);
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      padding: 14px 34px;
-      border-radius: 20px;
+      letter-spacing: 0.8px;
+    }
+    #s7-link-line span {
+      color: #FBBF24;
     }
   </style>
 
   <div id="root" data-composition-id="s7_brand_close" data-width="1080" data-height="1920">
-    <div class="s7-glow" id="s7-glow"></div>
+    <div class="s7-grid"></div>
     <div class="s7-arc" id="s7-arc-tl"></div>
     <div class="s7-arc" id="s7-arc-br"></div>
 
     <div class="s7-stage" id="s7-stage">
       <div class="s7-lockup">
         <div id="s7-tile">
-          <img src="assets/enruta_icon.png" alt="ENRUTA" />
+          <svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo ENRUTA">
+            <circle cx="28" cy="88" r="13" fill="#F4F6F5" />
+            <path d="M 38 82 C 56 76, 48 44, 78 38 L 94 34" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="75,20 97,33 84,54" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 28 52 L 50 52" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
+            <path d="M 68 86 L 96 86" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
+          </svg>
         </div>
         <div id="s7-brand">ENRUTA</div>
       </div>
 
       <div class="s7-headline" id="s7-hl">
-        <span class="s7-hl-light" id="s7-h1">Tu ruta.</span>
-        <span class="s7-hl-terra" id="s7-h2">Tu ganancia.</span>
+        <span class="s7-hl-light" id="s7-h1">TU RUTA.</span>
+        <span class="s7-hl-terra" id="s7-h2">TU GANANCIA.</span>
       </div>
 
       <div class="s7-cta-wrap" id="s7-cta-wrap">
@@ -156,44 +141,41 @@
         <div id="s7-cta">ENTRA AL LINK</div>
       </div>
 
-      <div id="s7-meta">EMPIEZA HOY · COBRO DIRECTO</div>
-      <div id="s7-url">enruta-pb2w.onrender.com</div>
+      <div id="s7-link-line">enruta-pb2w.onrender.com · <span>LINK EN LA BIO</span></div>
     </div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    gsap.set("#s7-tile", { x: 200, scale: 1.0 });
-    gsap.set("#s7-brand", { x: 40, opacity: 0 });
-    gsap.set("#s7-h1, #s7-h2", { y: 42, opacity: 0 });
-    gsap.set("#s7-cta-wrap", { y: 32, scale: 0.9, opacity: 0 });
-    gsap.set("#s7-cta-ring", { scale: 0.94, opacity: 0 });
-    gsap.set("#s7-meta, #s7-url", { y: 24, opacity: 0 });
-    gsap.set("#s7-arc-tl, #s7-arc-br", { scale: 0.72, opacity: 0 });
+    gsap.set("#s7-tile", { x: 180, scale: 1.0 });
+    gsap.set("#s7-brand", { x: 36, opacity: 0 });
+    gsap.set("#s7-h1, #s7-h2", { y: 40, opacity: 0 });
+    gsap.set("#s7-cta-wrap", { y: 30, scale: 0.92, opacity: 0 });
+    gsap.set("#s7-cta-ring", { scale: 0.95, opacity: 0 });
+    gsap.set("#s7-link-line", { y: 20, opacity: 0 });
+    gsap.set("#s7-arc-tl, #s7-arc-br", { scale: 0.78, opacity: 0 });
 
-    // 20.80s - 25.00s global (0.00s - 4.20s local): ENRUTA lockup stays 100% solid throughout
-    tl.to("#s7-tile", { x: 0, duration: 0.45, ease: "power3.out" }, 0.04)
-      .to("#s7-brand", { x: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.18)
-      .to("#s7-h1", { y: 0, opacity: 1, duration: 0.30, ease: "power3.out" }, 0.36)
-      .to("#s7-h2", { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.50)
-      .to("#s7-cta-wrap", { y: 0, scale: 1.0, opacity: 1, duration: 0.36, ease: "back.out(1.4)" }, 0.68)
-      .to("#s7-meta", { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 0.84)
-      .to("#s7-url", { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 0.98)
-      .to("#s7-arc-tl, #s7-arc-br", { scale: 1.0, opacity: 1, duration: 0.55, ease: "power2.out" }, 0.82)
+    // 25.00s - 29.20s global (0.00s - 4.20s local): clean aligned closing lockup matching 00:00 loop start
+    tl.to("#s7-tile", { x: 0, duration: 0.44, ease: "power3.out" }, 0.04)
+      .to("#s7-brand", { x: 0, opacity: 1, duration: 0.40, ease: "power3.out" }, 0.16)
+      .to("#s7-h1", { y: 0, opacity: 1, duration: 0.30, ease: "power3.out" }, 0.34)
+      .to("#s7-h2", { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.48)
+      .to("#s7-cta-wrap", { y: 0, scale: 1.0, opacity: 1, duration: 0.36, ease: "back.out(1.4)" }, 0.66)
+      .to("#s7-link-line", { y: 0, opacity: 1, duration: 0.30, ease: "power2.out" }, 0.84)
+      .to("#s7-arc-tl, #s7-arc-br", { scale: 1.0, opacity: 1, duration: 0.55, ease: "power2.out" }, 0.80)
 
-      // Continuous pulses + glow through 4.20s (handing off cleanly to s8 with logo visible)
-      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.95, duration: 0.32, ease: "power2.out" }, 1.25)
-      .to("#s7-cta-ring", { scale: 1.26, opacity: 0, duration: 0.38, ease: "power2.in" }, 1.57)
-      .to("#s7-cta", { scale: 1.05, duration: 0.26, ease: "power2.out" }, 1.95)
-      .to("#s7-cta", { scale: 1.00, duration: 0.30, ease: "power2.inOut" }, 2.21)
-      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.95, duration: 0.30, ease: "power2.out" }, 2.65)
-      .to("#s7-cta-ring", { scale: 1.26, opacity: 0, duration: 0.38, ease: "power2.in" }, 2.95)
-      .to("#s7-cta", { scale: 1.05, duration: 0.26, ease: "power2.out" }, 3.40)
-      .to("#s7-cta", { scale: 1.00, duration: 0.30, ease: "power2.inOut" }, 3.66)
-      .to("#s7-arc-tl", { rotation: 22, scale: 1.08, duration: 2.80, ease: "sine.inOut" }, 1.35)
-      .to("#s7-arc-br", { rotation: -22, scale: 1.08, duration: 2.80, ease: "sine.inOut" }, 1.35)
-      .to("#s7-glow", { scale: 1.14, opacity: 0.95, duration: 1.40, ease: "sine.inOut" }, 2.60);
+      // Continuous clean CTA pulses right up to loop handoff at 29.20s
+      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.92, duration: 0.30, ease: "power2.out" }, 1.25)
+      .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.36, ease: "power2.in" }, 1.55)
+      .to("#s7-cta", { scale: 1.05, duration: 0.26, ease: "power2.out" }, 1.98)
+      .to("#s7-cta", { scale: 1.00, duration: 0.28, ease: "power2.inOut" }, 2.24)
+      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.92, duration: 0.30, ease: "power2.out" }, 2.68)
+      .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.36, ease: "power2.in" }, 2.98)
+      .to("#s7-cta", { scale: 1.05, duration: 0.26, ease: "power2.out" }, 3.45)
+      .to("#s7-cta", { scale: 1.00, duration: 0.28, ease: "power2.inOut" }, 3.72)
+      .to("#s7-arc-tl", { rotation: 20, scale: 1.06, duration: 2.80, ease: "sine.inOut" }, 1.30)
+      .to("#s7-arc-br", { rotation: -20, scale: 1.06, duration: 2.80, ease: "sine.inOut" }, 1.30);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s7_brand_close"] = tl;

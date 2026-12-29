@@ -255,35 +255,35 @@
     gsap.set("#s3-phone", { scale: 0.78, y: 60, opacity: 0 });
     gsap.set("#s3-bid-overlay", { x: 120, opacity: 0, scale: 0.9 });
 
-    // 06:00 - 06:50: Dual mode entry
-    tl.to("#s3-moto", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.02)
-      .to("#s3-deliv", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.06)
+    // 08:60 - 09:05: Dual mode entry
+    tl.to("#s3-moto", { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 0.02)
+      .to("#s3-deliv", { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 0.06)
 
-      // 06:50 - 08:20: Curved left band -> MOTOTAXI focus
-      .to("#s3-band-l", { x: 240, duration: 0.55, ease: "power3.out" }, 0.65)
-      .to("#s3-moto", { scale: 1.10, boxShadow: "0 28px 60px rgba(251, 191, 36, 0.45)", borderColor: "#FBBF24", duration: 0.55, ease: "power3.out" }, 0.65)
-      .to("#s3-deliv", { opacity: 0.35, scale: 0.90, duration: 0.45, ease: "power2.out" }, 0.65)
-      .to("#s3-world", { x: 210, scale: 1.07, duration: 0.65, ease: "power3.inOut" }, 0.90)
+      // 09:05 - 10:30: Curved left band -> MOTOTAXI focus
+      .to("#s3-band-l", { x: 240, duration: 0.45, ease: "power3.out" }, 0.45)
+      .to("#s3-moto", { scale: 1.10, boxShadow: "0 28px 60px rgba(251, 191, 36, 0.45)", borderColor: "#FBBF24", duration: 0.45, ease: "power3.out" }, 0.45)
+      .to("#s3-deliv", { opacity: 0.35, scale: 0.90, duration: 0.38, ease: "power2.out" }, 0.45)
+      .to("#s3-world", { x: 210, scale: 1.07, duration: 0.55, ease: "power3.inOut" }, 0.65)
 
-      // 08:20 - 09:10: Pan right -> DELIVERY surge into active zoom
-      .to("#s3-band-l", { x: -120, duration: 0.40, ease: "power2.in" }, 1.90)
-      .to("#s3-world", { x: -230, scale: 1.09, duration: 0.60, ease: "power3.inOut" }, 1.95)
-      .to("#s3-moto", { opacity: 0.28, scale: 0.88, duration: 0.38 }, 1.95)
-      .to("#s3-deliv", { opacity: 1, scale: 1.14, boxShadow: "0 28px 60px rgba(224, 90, 71, 0.42)", duration: 0.45, ease: "power3.out" }, 2.10)
-      .to("#s3-band-r", { x: -220, y: -320, duration: 0.55, ease: "power3.out" }, 2.35)
+      // 10:15 - 11:05: Pan right -> DELIVERY surge into active zoom
+      .to("#s3-band-l", { x: -120, duration: 0.35, ease: "power2.in" }, 1.55)
+      .to("#s3-world", { x: -230, scale: 1.09, duration: 0.50, ease: "power3.inOut" }, 1.60)
+      .to("#s3-moto", { opacity: 0.28, scale: 0.88, duration: 0.32 }, 1.60)
+      .to("#s3-deliv", { opacity: 1, scale: 1.14, boxShadow: "0 28px 60px rgba(224, 90, 71, 0.42)", duration: 0.38, ease: "power3.out" }, 1.72)
+      .to("#s3-band-r", { x: -220, y: -320, duration: 0.45, ease: "power3.out" }, 1.92)
 
-      // 09:00 - 10:60 (3.00s - 4.60s): DELIVERY zoom activates real ENRUTA Radar (radar_active.png)
-      .to("#s3-deliv-ico", { scale: 1.28, duration: 0.32, ease: "power2.in" }, 2.85)
-      .to("#s3-radar-stage", { clipPath: "circle(145% at 62% 48%)", duration: 0.55, ease: "power3.inOut" }, 3.00)
-      .to("#s3-hdr", { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 3.30)
-      .to("#s3-phone", { scale: 1.02, y: 0, opacity: 1, duration: 0.52, ease: "back.out(1.2)" }, 3.25)
+      // 11:00 - 12:60 (2.40s - 4.00s): DELIVERY zoom activates real ENRUTA Radar (radar_active.png)
+      .to("#s3-deliv-ico", { scale: 1.28, duration: 0.28, ease: "power2.in" }, 2.25)
+      .to("#s3-radar-stage", { clipPath: "circle(145% at 62% 48%)", duration: 0.50, ease: "power3.inOut" }, 2.40)
+      .to("#s3-hdr", { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 2.68)
+      .to("#s3-phone", { scale: 1.02, y: 0, opacity: 1, duration: 0.46, ease: "back.out(1.2)" }, 2.65)
 
-      // 10:70 - 13:00 (4.70s - 7.00s): Lateral pan + zoom pulse on Contraofertar (+$0.50 / +$1.00 / +$2.00)
-      .to("#s3-pan-cam", { x: -86, scale: 1.12, duration: 0.72, ease: "power3.inOut" }, 4.65)
-      .to("#s3-bid-overlay", { x: 0, opacity: 1, scale: 1.0, duration: 0.44, ease: "back.out(1.4)" }, 4.85)
-      .to("#s3-chip-hit", { scale: 1.16, duration: 0.24, ease: "power2.out" }, 5.35)
-      .to("#s3-chip-hit", { scale: 1.0, duration: 0.26, ease: "power2.inOut" }, 5.60)
-      .to("#s3-pan-cam", { x: -42, scale: 1.06, duration: 0.85, ease: "sine.inOut" }, 6.05);
+      // 12:50 - 14:80 (3.90s - 6.20s): Lateral pan + zoom pulse on Contraofertar (+$0.50 / +$1.00 / +$2.00)
+      .to("#s3-pan-cam", { x: -86, scale: 1.12, duration: 0.65, ease: "power3.inOut" }, 3.85)
+      .to("#s3-bid-overlay", { x: 0, opacity: 1, scale: 1.0, duration: 0.40, ease: "back.out(1.4)" }, 4.05)
+      .to("#s3-chip-hit", { scale: 1.16, duration: 0.22, ease: "power2.out" }, 4.55)
+      .to("#s3-chip-hit", { scale: 1.0, duration: 0.24, ease: "power2.inOut" }, 4.78)
+      .to("#s3-pan-cam", { x: -42, scale: 1.06, duration: 0.85, ease: "sine.inOut" }, 5.25);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s3_modes"] = tl;

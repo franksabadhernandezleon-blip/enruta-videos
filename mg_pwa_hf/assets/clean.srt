@@ -1,37 +1,39 @@
 1
-00:00:00,150 --> 00:00:02,900
+00:00:00,150 --> 00:00:02,550
+Entra al LINK de @enruta58.
+
+2
+00:00:02,650 --> 00:00:05,400
 ¿Te quitan margen por cada carrera
 o entregas?
 
-2
-00:00:03,100 --> 00:00:05,500
+3
+00:00:05,700 --> 00:00:08,100
 ENRUTA lo resuelve en el radar.
 
-3
-00:00:05,800 --> 00:00:10,800
-Entra al radar, elige
-MOTOTAXI o DELIVERY.
-
 4
-00:00:11,000 --> 00:00:13,100
-Puja tu tarifa en tiempo real.
+00:00:08,350 --> 00:00:12,300
+Elige MOTOTAXI o DELIVERY
+y mira la ruta.
 
 5
-00:00:13,300 --> 00:00:15,850
-Cobra directo del cliente a ti.
+00:00:12,500 --> 00:00:14,650
+Puja tu tarifa directo.
 
 6
-00:00:16,000 --> 00:00:18,200
-Sin intermediarios ni retiros.
+00:00:14,850 --> 00:00:17,650
+Regístrate rápido desde el LINK.
 
 7
-00:00:18,300 --> 00:00:20,700
-Sin comisiones. Puja. Cobra.
+00:00:17,850 --> 00:00:20,150
+Cobra directo del cliente a ti.
 
 8
-00:00:21,000 --> 00:00:24,600
-Entra por el LINK en la bio.
+00:00:20,350 --> 00:00:24,800
+Sin comisiones. Puja y cobra
+sin retiros.
 
 9
-00:00:24,800 --> 00:00:28,900
-De @enruta58. Empieza hoy.
+00:00:25,150 --> 00:00:29,050
+Tu ruta, tu ganancia.
+Entra ya al LINK en la bio.
