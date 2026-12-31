@@ -6,74 +6,56 @@
       height: 1920px;
       position: relative;
       overflow: hidden;
-      background: #0F2D37;
+      background: #F4F6F5;
       font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
     }
     .s7-grid {
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(244, 246, 245, 0.04) 2px, transparent 2px),
-        linear-gradient(90deg, rgba(244, 246, 245, 0.04) 2px, transparent 2px);
+        linear-gradient(rgba(15, 45, 55, 0.045) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(15, 45, 55, 0.045) 2px, transparent 2px);
       background-size: 90px 90px;
     }
     .s7-arc {
       position: absolute;
-      width: 620px;
-      height: 620px;
+      width: 640px;
+      height: 640px;
       border-radius: 50%;
-      border: 14px solid rgba(224, 90, 71, 0.30);
+      border: 22px solid rgba(224, 90, 71, 0.16);
       pointer-events: none;
     }
-    #s7-arc-tl { top: -310px; left: -310px; }
-    #s7-arc-br { bottom: -310px; right: -310px; border-color: rgba(251, 191, 36, 0.24); }
+    #s7-arc-tl { top: -300px; left: -300px; }
+    #s7-arc-br { bottom: -260px; right: -280px; border-color: rgba(251, 191, 36, 0.24); }
 
     .s7-stage {
       position: absolute;
       left: 72px;
       right: 72px;
-      top: 320px;
+      top: 250px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       z-index: 20;
     }
-    .s7-lockup {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 28px;
-      margin-bottom: 44px;
+    /* Clean transparent logo.png from enruta_refs directly on Blanco Hueso (#F4F6F5) — zero box, zero yellow halo */
+    #s7-logo-wrap {
+      margin-bottom: 34px;
     }
-    /* Clean #F4F6F5 SVG emblem on #E05A47 tile without blurry yellow glow */
-    #s7-tile {
-      width: 168px;
-      height: 168px;
-      border-radius: 42px;
-      background: #E05A47;
-      border: 4px solid rgba(244, 246, 245, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 20px 44px rgba(8, 23, 29, 0.62);
-      flex-shrink: 0;
-    }
-    #s7-brand {
-      font-size: 104px;
-      font-weight: 900;
-      letter-spacing: -3px;
-      color: #F4F6F5;
-      line-height: 1;
+    #s7-logo-img {
+      width: 340px;
+      height: auto;
+      display: block;
     }
     .s7-headline {
       font-size: 92px;
       font-weight: 900;
-      line-height: 1.03;
+      line-height: 1.02;
       letter-spacing: -3px;
-      margin-bottom: 38px;
+      margin-bottom: 34px;
     }
-    .s7-hl-light { color: #F4F6F5; display: block; }
+    .s7-hl-dark { color: #0F2D37; display: block; }
     .s7-hl-terra { color: #E05A47; display: block; }
 
     .s7-cta-wrap {
@@ -81,13 +63,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
     #s7-cta-ring {
       position: absolute;
       inset: -10px;
       border-radius: 999px;
-      border: 4px solid #FBBF24;
+      border: 4px solid #E05A47;
     }
     #s7-cta {
       background: #E05A47;
@@ -97,17 +79,18 @@
       letter-spacing: 2px;
       padding: 24px 60px;
       border-radius: 999px;
-      box-shadow: 0 18px 40px rgba(8, 23, 29, 0.55);
+      box-shadow: 0 18px 38px rgba(15, 45, 55, 0.24);
       text-transform: uppercase;
     }
     #s7-link-line {
       font-size: 29px;
       font-weight: 800;
-      color: #F4F6F5;
-      letter-spacing: 0.8px;
+      color: #0F2D37;
+      letter-spacing: 0.6px;
     }
     #s7-link-line span {
-      color: #FBBF24;
+      color: #E05A47;
+      font-weight: 900;
     }
   </style>
 
@@ -117,21 +100,12 @@
     <div class="s7-arc" id="s7-arc-br"></div>
 
     <div class="s7-stage" id="s7-stage">
-      <div class="s7-lockup">
-        <div id="s7-tile">
-          <svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo ENRUTA">
-            <circle cx="28" cy="88" r="13" fill="#F4F6F5" />
-            <path d="M 38 82 C 56 76, 48 44, 78 38 L 94 34" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-            <polyline points="75,20 97,33 84,54" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M 28 52 L 50 52" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
-            <path d="M 68 86 L 96 86" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div id="s7-brand">ENRUTA</div>
+      <div id="s7-logo-wrap">
+        <img id="s7-logo-img" src="assets/logo.png" alt="ENRUTA" />
       </div>
 
       <div class="s7-headline" id="s7-hl">
-        <span class="s7-hl-light" id="s7-h1">TU RUTA.</span>
+        <span class="s7-hl-dark" id="s7-h1">TU RUTA.</span>
         <span class="s7-hl-terra" id="s7-h2">TU GANANCIA.</span>
       </div>
 
@@ -147,29 +121,27 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    gsap.set("#s7-tile", { x: 180, scale: 1.0 });
-    gsap.set("#s7-brand", { x: 36, opacity: 0 });
+    // Seamless handoff from s6 centered logo.png -> slides slightly up & reveals brand close (solo estilo.mp4 #09)
+    gsap.set("#s7-logo-wrap", { y: 240, scale: 1.0 });
     gsap.set("#s7-h1, #s7-h2", { y: 40, opacity: 0 });
     gsap.set("#s7-cta-wrap", { y: 30, scale: 0.92, opacity: 0 });
     gsap.set("#s7-cta-ring", { scale: 0.95, opacity: 0 });
     gsap.set("#s7-link-line", { y: 20, opacity: 0 });
     gsap.set("#s7-arc-tl, #s7-arc-br", { scale: 0.78, opacity: 0 });
 
-    // 19.50 - 25.90s global (6.40s matching Jiwa+ #09)
-    tl.to("#s7-tile", { x: 0, duration: 0.48, ease: "power3.out" }, 0.04)
-      .to("#s7-brand", { x: 0, opacity: 1, duration: 0.44, ease: "power3.out" }, 0.18)
-      .to("#s7-h1", { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.42)
-      .to("#s7-h2", { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.58)
-      .to("#s7-cta-wrap", { y: 0, scale: 1.0, opacity: 1, duration: 0.40, ease: "back.out(1.4)" }, 0.78)
-      .to("#s7-link-line", { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 0.98)
-      .to("#s7-arc-tl, #s7-arc-br", { scale: 1.0, opacity: 1, duration: 0.60, ease: "power2.out" }, 0.90)
+    // 19.50 - 25.90s global (6.40s)
+    tl.to("#s7-logo-wrap", { y: 0, scale: 0.92, duration: 0.50, ease: "power3.inOut" }, 0.04)
+      .to("#s7-h1", { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.40)
+      .to("#s7-h2", { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.56)
+      .to("#s7-cta-wrap", { y: 0, scale: 1.0, opacity: 1, duration: 0.40, ease: "back.out(1.4)" }, 0.76)
+      .to("#s7-link-line", { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 0.96)
+      .to("#s7-arc-tl, #s7-arc-br", { scale: 1.0, opacity: 1, duration: 0.60, ease: "power2.out" }, 0.88)
 
-      // Continuous clean CTA pulses across 1.40s - 6.40s
-      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.92, duration: 0.34, ease: "power2.out" }, 1.45)
+      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.85, duration: 0.34, ease: "power2.out" }, 1.45)
       .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.40, ease: "power2.in" }, 1.79)
       .to("#s7-cta", { scale: 1.05, duration: 0.28, ease: "power2.out" }, 2.40)
       .to("#s7-cta", { scale: 1.00, duration: 0.32, ease: "power2.inOut" }, 2.68)
-      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.92, duration: 0.34, ease: "power2.out" }, 3.45)
+      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.85, duration: 0.34, ease: "power2.out" }, 3.45)
       .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.40, ease: "power2.in" }, 3.79)
       .to("#s7-cta", { scale: 1.05, duration: 0.28, ease: "power2.out" }, 4.55)
       .to("#s7-cta", { scale: 1.00, duration: 0.32, ease: "power2.inOut" }, 4.83)

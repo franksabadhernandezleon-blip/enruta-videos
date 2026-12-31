@@ -14,19 +14,68 @@
     }
     .bg-petrol { background: #0F2D37; }
     .bg-bone { background: #F4F6F5; opacity: 0; }
+    #s1-b3 {
+      background: #0F2D37;
+      clip-path: ellipse(0% 0% at 50% 48%);
+      z-index: 12;
+    }
     .tag-top {
       position: absolute;
-      top: 84px;
-      left: 56px;
-      font-size: 28px;
+      top: 76px;
+      left: 52px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 26px;
       font-weight: 800;
       color: #FBBF24;
-      letter-spacing: 1px;
-      z-index: 20;
+      letter-spacing: 0.8px;
+      z-index: 24;
+    }
+    .tag-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: #F4F6F5;
+      border: 2.5px solid #E05A47;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(8, 23, 29, 0.35);
+    }
+    .tag-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    /* Pendulum drop-line + dot from solo estilo 1.mp4 */
+    #s1-pendulum {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      margin-left: -2px;
+      width: 4px;
+      height: 295px;
+      background: #FBBF24;
+      z-index: 22;
+      transform-origin: top center;
+    }
+    #s1-pendulum-dot {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      margin-left: -14px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FBBF24;
+      border: 4px solid #08171D;
     }
     .loc-pill {
       position: absolute;
-      top: 340px;
+      top: 325px;
       left: 50%;
       margin-left: -290px;
       width: 580px;
@@ -42,6 +91,29 @@
       text-transform: uppercase;
       z-index: 15;
     }
+    /* 3-row stacked kinetic opening inspired by solo estilo 1.mp4 (HEY x3) */
+    #s1-stack {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      top: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 15;
+    }
+    .stack-row {
+      font-size: 126px;
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: -4px;
+      color: #F4F6F5;
+      text-transform: uppercase;
+    }
+    .stack-row.dim {
+      opacity: 0.28;
+    }
     .center-word {
       position: absolute;
       left: 48px;
@@ -52,9 +124,8 @@
       font-weight: 900;
       line-height: 0.98;
       letter-spacing: -4px;
-      z-index: 15;
+      z-index: 16;
     }
-    .w-1 { color: #F4F6F5; }
     .w-2 { color: #0F2D37; opacity: 0; }
     .w-2 span { color: #E05A47; }
     .w-3 {
@@ -62,6 +133,7 @@
       font-size: 118px;
       color: #F4F6F5;
       opacity: 0;
+      z-index: 18;
     }
     .w-3 span {
       display: inline-block;
@@ -86,39 +158,61 @@
       background: #0B1F2A;
       box-shadow: 0 -10px 40px rgba(8, 23, 29, 0.36);
       opacity: 0;
-      z-index: 18;
+      z-index: 19;
     }
   </style>
   <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
-    <!-- 0.0-1.7s matching Jiwa+ cuts (#01 0.00-0.37, #02 0.37-1.00, #03 1.00-1.70) -->
     <div id="s1-b1" class="bg-layer bg-petrol"></div>
-    <div class="tag-top">@enruta58 · Caripito</div>
+    <div class="tag-top" id="s1-top">
+      <div class="tag-badge">
+        <img src="assets/logo_mark.png" alt="ENRUTA" />
+      </div>
+      <span>@enruta58 · Caripito</span>
+    </div>
+
+    <div id="s1-pendulum">
+      <div id="s1-pendulum-dot"></div>
+    </div>
+
     <div id="s1-pill" class="loc-pill">CARIPITO · MOTORIZADOS Y CLIENTES</div>
-    <div id="s1-w1" class="center-word w-1">CARRERAS</div>
+
+    <div id="s1-stack">
+      <div class="stack-row dim" id="s1-r1">CARRERAS</div>
+      <div class="stack-row" id="s1-r2">CARRERAS</div>
+      <div class="stack-row dim" id="s1-r3">CARRERAS</div>
+    </div>
 
     <div id="s1-b2" class="bg-layer bg-bone"></div>
     <div id="s1-w2" class="center-word w-2">¿SIN <span>MARGEN?</span></div>
 
-    <div id="s1-b3" class="bg-layer bg-petrol" style="opacity:0;"></div>
+    <div id="s1-b3" class="bg-layer"></div>
     <div id="s1-w3" class="center-word w-3">¿O ENTREGAS?<br /><span>EN CARIPITO</span></div>
     <div id="s1-peek" class="peek-edge"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // #01 (0.00 - 0.37s): High-contrast #0F2D37 + #F4F6F5 snap
-    tl.fromTo("#s1-w1", { scaleY: 1.38, y: -90, filter: "blur(8px)" }, { scaleY: 1.0, y: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 0.00);
+    // 0.00 - 0.37s: Pendulum drop + 3-row kinetic stack with vertical motion-blur snap (solo estilo 1.mp4)
+    tl.fromTo("#s1-pendulum", { scaleY: 0.1 }, { scaleY: 1.0, duration: 0.22, ease: "power3.out" }, 0.00)
+      .fromTo("#s1-r2", { scaleY: 1.45, y: -80, filter: "blur(10px)" }, { scaleY: 1.0, y: 0, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 0.00)
+      .fromTo("#s1-r1", { y: 40, opacity: 0 }, { y: 0, opacity: 0.28, duration: 0.18, ease: "power3.out" }, 0.10)
+      .fromTo("#s1-r3", { y: -40, opacity: 0 }, { y: 0, opacity: 0.28, duration: 0.18, ease: "power3.out" }, 0.12)
 
-    // #02 (0.37 - 1.00s): Cut/wipe to #F4F6F5 bone + #0F2D37 / #E05A47
-    tl.fromTo("#s1-b2", { xPercent: 100, opacity: 1 }, { xPercent: 0, opacity: 1, duration: 0.16, ease: "power4.out" }, 0.37);
-    tl.set(["#s1-w1", "#s1-pill"], { opacity: 0 }, 0.38);
-    tl.fromTo("#s1-w2", { x: 320, opacity: 0, filter: "blur(6px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" }, 0.37);
+    // 0.37 - 1.00s: Swipe to Blanco Hueso (#F4F6F5) + vertical motion-blurred CARRERAS exit
+      .to("#s1-stack", { y: -60, filter: "blur(8px)", opacity: 0, duration: 0.14, ease: "power2.in" }, 0.32)
+      .fromTo("#s1-b2", { xPercent: 100, opacity: 1 }, { xPercent: 0, opacity: 1, duration: 0.16, ease: "power4.out" }, 0.37)
+      .set("#s1-pill", { opacity: 0 }, 0.38)
+      .to("#s1-top", { color: "#0F2D37", duration: 0.10 }, 0.38)
+      .to("#s1-pendulum", { height: 390, duration: 0.24, ease: "power3.out" }, 0.38)
+      .fromTo("#s1-w2", { x: 260, opacity: 0, filter: "blur(6px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 0.39)
 
-    // #03 (1.00 - 1.70s): Hard cut back to #0F2D37 + Caripito tag + phone anticipation
-    tl.set("#s1-b3", { opacity: 1 }, 1.00);
-    tl.set("#s1-w2", { opacity: 0 }, 1.00);
-    tl.fromTo("#s1-w3", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1.0, duration: 0.24, ease: "power4.out" }, 1.00);
-    tl.fromTo("#s1-peek", { opacity: 0, y: 120 }, { opacity: 1, y: 16, duration: 0.35, ease: "power3.out" }, 1.34);
+    // 1.00 - 1.70s: Vertical oval iris wipe (#0F2D37) from solo estilo 1.mp4 + phone anticipation
+      .to("#s1-pendulum", { scaleY: 0, opacity: 0, duration: 0.12, ease: "power2.in" }, 0.96)
+      .to("#s1-b3", { clipPath: "ellipse(120% 130% at 50% 48%)", duration: 0.24, ease: "power3.inOut" }, 0.98)
+      .set("#s1-w2", { opacity: 0 }, 1.05)
+      .to("#s1-top", { color: "#FBBF24", duration: 0.10 }, 1.02)
+      .fromTo("#s1-w3", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1.0, duration: 0.24, ease: "power4.out" }, 1.04)
+      .fromTo("#s1-peek", { opacity: 0, y: 120 }, { opacity: 1, y: 16, duration: 0.34, ease: "power3.out" }, 1.35);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s1_hook"] = tl;

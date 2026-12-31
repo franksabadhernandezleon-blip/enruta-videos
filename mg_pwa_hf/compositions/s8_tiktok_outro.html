@@ -21,32 +21,39 @@
       position: absolute;
       left: 84px;
       right: 84px;
-      top: 320px;
+      top: 310px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       z-index: 20;
     }
+    /* Clean lockup using logo_mark.png inside crisp Blanco Hueso squircle — zero yellow glow */
     .s8-logo-lockup {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 28px;
+      gap: 26px;
       margin-bottom: 44px;
     }
-    /* Clean #F4F6F5 SVG emblem on #E05A47 tile without blurry yellow glow */
     #s8-logo-tile {
-      width: 168px;
-      height: 168px;
-      border-radius: 42px;
-      background: #E05A47;
-      border: 4px solid rgba(244, 246, 245, 0.28);
+      width: 164px;
+      height: 164px;
+      border-radius: 40px;
+      background: #F4F6F5;
+      border: 4px solid #E05A47;
+      padding: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 20px 44px rgba(8, 23, 29, 0.62);
+      box-shadow: 0 20px 44px rgba(8, 23, 29, 0.56);
       flex-shrink: 0;
+    }
+    #s8-logo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
     #s8-logo-text {
       font-size: 104px;
@@ -55,7 +62,28 @@
       color: #F4F6F5;
       line-height: 1;
     }
+    .s8-search-wrap {
+      position: relative;
+      width: 100%;
+      margin-bottom: 28px;
+    }
+    /* Chromatic RGB horizontal glitch split inspired by solo estilo 1.mp4 & solo estilo.mp4 */
+    .s8-rgb-bar {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+    }
+    #s8-rgb-cyan {
+      background: rgba(0, 242, 234, 0.72);
+    }
+    #s8-rgb-terra {
+      background: rgba(224, 90, 71, 0.78);
+    }
     .s8-search-box {
+      position: relative;
+      z-index: 5;
       width: 100%;
       background: #F4F6F5;
       border: 5px solid #FBBF24;
@@ -65,7 +93,6 @@
       align-items: center;
       justify-content: space-between;
       box-shadow: 0 24px 56px rgba(8, 23, 29, 0.56);
-      margin-bottom: 28px;
     }
     .s8-left {
       display: flex;
@@ -123,37 +150,35 @@
     <div class="s8-stage" id="s8-stage">
       <div class="s8-logo-lockup" id="s8-logo">
         <div id="s8-logo-tile">
-          <svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo ENRUTA">
-            <circle cx="28" cy="88" r="13" fill="#F4F6F5" />
-            <path d="M 38 82 C 56 76, 48 44, 78 38 L 94 34" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-            <polyline points="75,20 97,33 84,54" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M 28 52 L 50 52" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
-            <path d="M 68 86 L 96 86" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
-          </svg>
+          <img src="assets/logo_mark.png" alt="ENRUTA" />
         </div>
         <div id="s8-logo-text">ENRUTA</div>
       </div>
 
-      <div class="s8-search-box" id="s8-box">
-        <div class="s8-left">
-          <svg class="s8-icon" id="s8-lupa" viewBox="0 0 24 24" fill="none" stroke="#0F2D37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7" />
-            <line x1="20" y1="20" x2="16.2" y2="16.2" />
-          </svg>
-          <div class="s8-typed" aria-label="@enruta58">
-            <span class="s8-ch" id="c0">@</span>
-            <span class="s8-ch" id="c1">e</span>
-            <span class="s8-ch" id="c2">n</span>
-            <span class="s8-ch" id="c3">r</span>
-            <span class="s8-ch" id="c4">u</span>
-            <span class="s8-ch" id="c5">t</span>
-            <span class="s8-ch" id="c6">a</span>
-            <span class="s8-ch" id="c7">5</span>
-            <span class="s8-ch" id="c8">8</span>
-            <span id="s8-cursor"></span>
+      <div class="s8-search-wrap">
+        <div class="s8-rgb-bar" id="s8-rgb-cyan"></div>
+        <div class="s8-rgb-bar" id="s8-rgb-terra"></div>
+        <div class="s8-search-box" id="s8-box">
+          <div class="s8-left">
+            <svg class="s8-icon" id="s8-lupa" viewBox="0 0 24 24" fill="none" stroke="#0F2D37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <div class="s8-typed" aria-label="@enruta58">
+              <span class="s8-ch" id="c0">@</span>
+              <span class="s8-ch" id="c1">e</span>
+              <span class="s8-ch" id="c2">n</span>
+              <span class="s8-ch" id="c3">r</span>
+              <span class="s8-ch" id="c4">u</span>
+              <span class="s8-ch" id="c5">t</span>
+              <span class="s8-ch" id="c6">a</span>
+              <span class="s8-ch" id="c7">5</span>
+              <span class="s8-ch" id="c8">8</span>
+              <span id="s8-cursor"></span>
+            </div>
           </div>
+          <div id="s8-btn">ENTRA AL LINK</div>
         </div>
-        <div id="s8-btn">ENTRA AL LINK</div>
       </div>
 
       <div id="s8-handles">@enruta58 · enrutadeli</div>
@@ -164,20 +189,25 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Seamless handoff from s7: ENRUTA SVG lockup stays visible at top
     gsap.set("#s8-logo", { opacity: 1, scale: 1.0 });
-    gsap.set("#s8-box", { scaleX: 0.58, opacity: 0.25 });
+    gsap.set("#s8-rgb-cyan", { x: -34, y: 10, scaleX: 1.14, opacity: 0 });
+    gsap.set("#s8-rgb-terra", { x: 34, y: -10, scaleX: 1.14, opacity: 0 });
+    gsap.set("#s8-box", { scaleX: 0.45, opacity: 0.25 });
     gsap.set("#s8-lupa", { scale: 0.85, opacity: 1 });
     gsap.set("#s8-btn", { scale: 0.90, opacity: 0.65 });
     gsap.set(".s8-ch", { opacity: 0, y: 10 });
     gsap.set("#s8-cursor", { opacity: 1 });
     gsap.set("#s8-handles, #s8-link-line", { y: 14, opacity: 0 });
 
-    tl.to("#s8-box", { scaleX: 1.0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.04)
-      .to("#s8-lupa", { scale: 1.0, duration: 0.24, ease: "back.out(1.6)" }, 0.14)
-      .to("#s8-btn", { scale: 1.0, opacity: 1, duration: 0.26, ease: "back.out(1.4)" }, 0.18)
-      .to("#s8-handles", { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 0.24)
-      .to("#s8-link-line", { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 0.32);
+    // Chromatic RGB bar split snap -> stable search bar (both solo estilo 1.mp4 & solo estilo.mp4)
+    tl.to("#s8-rgb-cyan", { opacity: 0.9, x: -24, scaleX: 1.06, duration: 0.14, ease: "power3.out" }, 0.02)
+      .to("#s8-rgb-terra", { opacity: 0.9, x: 24, scaleX: 1.06, duration: 0.14, ease: "power3.out" }, 0.02)
+      .to("#s8-rgb-cyan, #s8-rgb-terra", { x: 0, y: 0, scaleX: 1.0, opacity: 0, duration: 0.22, ease: "power3.in" }, 0.18)
+      .to("#s8-box", { scaleX: 1.0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.06)
+      .to("#s8-lupa", { scale: 1.0, duration: 0.24, ease: "back.out(1.6)" }, 0.16)
+      .to("#s8-btn", { scale: 1.0, opacity: 1, duration: 0.26, ease: "back.out(1.4)" }, 0.20)
+      .to("#s8-handles", { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 0.26)
+      .to("#s8-link-line", { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 0.34);
 
     // Synced to 9 keyboard clicks at 26.40s + i*0.06s global = 0.50s + i*0.06s local
     for (let i = 0; i < 9; i++) {

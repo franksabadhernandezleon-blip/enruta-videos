@@ -59,31 +59,45 @@
     #s6-p2 .s6-word { color: #0F2D37; }
     #s6-p2 .s6-sub { color: #08171D; background: #FBBF24; padding: 12px 28px; border-radius: 999px; }
 
+    /* Vertical repeating stack inspired by solo estilo 1.mp4 (TODAY column with center highlight) */
+    #s6-stack-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin: 6px 0;
+    }
+    .s6-stack-item {
+      font-size: 102px;
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: -4px;
+      color: rgba(244, 246, 245, 0.30);
+      text-transform: uppercase;
+    }
+    .s6-stack-item.hot {
+      color: #FBBF24;
+      font-size: 120px;
+    }
     #s6-p3 .s6-step { background: #E05A47; color: #F4F6F5; }
-    #s6-p3 .s6-word { color: #F4F6F5; }
     #s6-p3 .s6-sub { color: #FBBF24; border: 3px solid #FBBF24; padding: 12px 28px; border-radius: 999px; }
 
+    /* Vertical oval iris to Blanco Hueso (#F4F6F5) + clean transparent logo.png */
     #s6-contract {
       position: absolute;
       inset: 0;
-      background: #0F2D37;
+      background: #F4F6F5;
       z-index: 40;
+      clip-path: ellipse(0% 0% at 50% 42%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding-bottom: 520px;
     }
-    /* Clean #F4F6F5 SVG emblem on #E05A47 tile without yellow glow */
-    #s6-tile {
-      width: 204px;
-      height: 204px;
-      border-radius: 48px;
-      background: #E05A47;
-      border: 4px solid rgba(244, 246, 245, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 22px 46px rgba(8, 23, 29, 0.62);
+    #s6-logo {
+      width: 340px;
+      height: auto;
+      display: block;
     }
   </style>
 
@@ -102,20 +116,18 @@
 
     <div class="s6-panel" id="s6-p3">
       <div class="s6-step" id="s6-st3">100% DIRECTO</div>
-      <div class="s6-word" id="s6-w3">COBRA</div>
+      <div id="s6-stack-wrap">
+        <div class="s6-stack-item">COBRA</div>
+        <div class="s6-stack-item">COBRA</div>
+        <div class="s6-stack-item hot" id="s6-w3">COBRA</div>
+        <div class="s6-stack-item">COBRA</div>
+        <div class="s6-stack-item">COBRA</div>
+      </div>
       <div class="s6-sub" id="s6-sb3">Cliente → Motorizado · Sin retiros</div>
     </div>
 
     <div id="s6-contract">
-      <div id="s6-tile">
-        <svg width="130" height="130" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo ENRUTA">
-          <circle cx="28" cy="88" r="13" fill="#F4F6F5" />
-          <path d="M 38 82 C 56 76, 48 44, 78 38 L 94 34" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-          <polyline points="75,20 97,33 84,54" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M 28 52 L 50 52" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
-          <path d="M 68 86 L 96 86" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
-        </svg>
-      </div>
+      <img id="s6-logo" src="assets/logo.png" alt="ENRUTA" />
     </div>
   </div>
 
@@ -128,25 +140,27 @@
     gsap.set("#s6-w2", { y: 74, scale: 1.12, opacity: 0 });
     gsap.set("#s6-st2, #s6-sb2", { y: 28, opacity: 0 });
     gsap.set("#s6-p3", { opacity: 0 });
-    gsap.set("#s6-w3", { scale: 1.16, opacity: 0 });
-    gsap.set("#s6-st3, #s6-sb3", { y: 28, opacity: 0 });
-    gsap.set("#s6-contract", { opacity: 0 });
-    gsap.set("#s6-tile", { scale: 3.4, borderRadius: "0px" });
+    gsap.set(".s6-stack-item", { y: 40, opacity: 0 });
+    gsap.set("#s6-st3, #s6-sb3", { y: 24, opacity: 0 });
+    gsap.set("#s6-contract", { clipPath: "ellipse(0% 0% at 50% 42%)" });
+    gsap.set("#s6-logo", { scale: 1.24, opacity: 0 });
 
-    // 17.60 - 19.50s (1.90s): Dry action cuts matching Jiwa+ #06-#08
-    tl.to("#s6-w1", { y: 0, scale: 1.0, opacity: 1, duration: 0.18, ease: "power4.out" }, 0.02)
-      .to("#s6-st1, #s6-sb1", { y: 0, opacity: 1, duration: 0.18, ease: "power3.out" }, 0.10)
+    // 17.60 - 19.50s (1.90s): Action cuts + solo estilo 1.mp4 vertical stack + oval iris morph into clean logo.png
+    tl.to("#s6-w1", { y: 0, scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 0.02)
+      .to("#s6-st1, #s6-sb1", { y: 0, opacity: 1, duration: 0.16, ease: "power3.out" }, 0.08)
 
-      .to("#s6-p2", { y: 0, duration: 0.16, ease: "power4.out" }, 0.56)
-      .to("#s6-w2", { y: 0, scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 0.60)
-      .to("#s6-st2, #s6-sb2", { y: 0, opacity: 1, duration: 0.16, ease: "power3.out" }, 0.66)
+      .to("#s6-p2", { y: 0, duration: 0.16, ease: "power4.out" }, 0.50)
+      .to("#s6-w2", { y: 0, scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 0.54)
+      .to("#s6-st2, #s6-sb2", { y: 0, opacity: 1, duration: 0.16, ease: "power3.out" }, 0.60)
 
-      .to("#s6-p3", { opacity: 1, duration: 0.08, ease: "none" }, 1.10)
-      .to("#s6-w3", { scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 1.12)
-      .to("#s6-st3, #s6-sb3", { y: 0, opacity: 1, duration: 0.16, ease: "power3.out" }, 1.18)
+      .to("#s6-p3", { opacity: 1, duration: 0.06, ease: "none" }, 0.94)
+      .to(".s6-stack-item", { y: 0, opacity: 1, duration: 0.14, stagger: 0.03, ease: "power3.out" }, 0.96)
+      .to("#s6-st3, #s6-sb3", { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 1.02)
 
-      .to("#s6-contract", { opacity: 1, duration: 0.10, ease: "none" }, 1.54)
-      .to("#s6-tile", { scale: 1.0, borderRadius: "48px", duration: 0.34, ease: "power3.inOut" }, 1.56);
+      // Reverse vertical oval iris to Blanco Hueso (#F4F6F5) + vertical motion-blur exit on COBRA stack
+      .to("#s6-stack-wrap", { y: -70, filter: "blur(8px)", opacity: 0, duration: 0.18, ease: "power2.in" }, 1.44)
+      .to("#s6-contract", { clipPath: "ellipse(125% 130% at 50% 42%)", duration: 0.28, ease: "power3.inOut" }, 1.46)
+      .to("#s6-logo", { scale: 1.0, opacity: 1, duration: 0.24, ease: "back.out(1.2)" }, 1.58);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s6_rhythm_cuts"] = tl;

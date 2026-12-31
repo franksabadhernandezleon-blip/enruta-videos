@@ -19,14 +19,36 @@
     }
     .top-title {
       position: absolute;
-      top: 58px;
+      top: 54px;
       left: 48px;
       right: 48px;
-      text-align: center;
-      font-size: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 54px;
       font-weight: 900;
       line-height: 1.06;
       opacity: 0;
+    }
+    .top-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      background: #F4F6F5;
+      border: 3px solid #E05A47;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(15, 45, 55, 0.22);
+      flex-shrink: 0;
+    }
+    .top-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
     .t-enruta {
       color: #E05A47;
@@ -143,7 +165,7 @@
       height: 24px;
       border-radius: 50%;
       background: #FBBF24;
-      box-shadow: 0 0 26px #FBBF24;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.72);
       opacity: 0;
       z-index: 2;
     }
@@ -154,13 +176,14 @@
   <div id="root" data-composition-id="s2_radar" data-width="1080" data-height="1920">
     <div id="s2-prev" class="prev-text">¿O ENTREGAS?</div>
 
-    <!-- Non-duplicate compact header (caption carries "ENRUTA lo resuelve en el radar.") -->
     <div id="s2-title" class="top-title">
-      <span class="t-enruta">ENRUTA</span> <span class="t-res">· EN EL LINK</span>
+      <div class="top-mark">
+        <img src="assets/logo_mark.png" alt="ENRUTA" />
+      </div>
+      <div><span class="t-enruta">ENRUTA</span> <span class="t-res">· EN EL LINK</span></div>
     </div>
 
     <div id="s2-stage" class="stage">
-      <!-- Real app cropped cards in parallax -->
       <div id="s2-pmoto" class="par-shot p-left">
         <div style="font-size:18px;font-weight:900;color:#FBBF24;">TASA BCV VISIBLE</div>
         <div style="font-size:24px;font-weight:900;color:#F4F6F5;margin-top:4px;">949,22 Bs/USD</div>
@@ -175,7 +198,6 @@
       <div id="s2-sp2" class="spark sp2"></div>
       <div id="s2-sp3" class="spark sp3"></div>
 
-      <!-- Smartphone frame showing real cropped home.png with Tasa BCV + Verificado/No verificado badges -->
       <div id="s2-phone" class="phone-frame">
         <div class="phone-screen">
           <div class="notch"></div>
