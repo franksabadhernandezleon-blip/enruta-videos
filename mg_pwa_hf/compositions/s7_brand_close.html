@@ -95,9 +95,9 @@
   </style>
 
   <div id="root" data-composition-id="s7_brand_close" data-width="1080" data-height="1920">
-    <div class="s7-grid"></div>
-    <div class="s7-arc" id="s7-arc-tl"></div>
-    <div class="s7-arc" id="s7-arc-br"></div>
+    <canvas id="s7-3d" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;z-index:1;"></canvas>
+    <div class="s7-arc" id="s7-arc-tl" style="z-index:4;"></div>
+    <div class="s7-arc" id="s7-arc-br" style="z-index:4;"></div>
 
     <div class="s7-stage" id="s7-stage">
       <div id="s7-logo-wrap">
@@ -114,11 +114,23 @@
         <div id="s7-cta">ENTRA AL LINK</div>
       </div>
 
-      <div id="s7-link-line">TikTok: <span>@enruta58</span> · Respaldo: enrutadeli · <span>enruta-pb2w.onrender.com</span></div>
+      <div id="s7-link-line">TikTok: <span>@enruta58</span> · IG/FB: enrutadeli · <span>enruta-pb2w.onrender.com</span></div>
     </div>
   </div>
 
+  <script src="assets/route3d.js"></script>
   <script>
+    if (window.ENRUTA_ROUTE3D) {
+      window.ENRUTA_ROUTE3D("s7-3d", {
+        bg: "#F4F6F5",
+        lightMode: true,
+        horizonY: 0.54,
+        camSpeed: 7.0,
+        parallaxLogo: false,
+        parallaxCards: true,
+      });
+    }
+
     const tl = gsap.timeline({ paused: true });
 
     // Seamless handoff from s6 centered logo.png -> glides up & reveals brand close

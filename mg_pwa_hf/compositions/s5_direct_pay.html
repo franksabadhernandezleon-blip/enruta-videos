@@ -197,13 +197,13 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // 21.00 - 24.40s global (3.40s): Zero empty seam frame at t=0.00; smooth settle
-    tl.fromTo("#s5-curve", { x: 180, opacity: 1 }, { x: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 0.00);
-    tl.fromTo("#s5-phone", { x: 140, rotateZ: 8, opacity: 0.85 }, { x: 0, rotateZ: 4, opacity: 1, duration: 0.56, ease: "power3.out" }, 0.00);
-    tl.fromTo("#s5-cobra", { x: -48, opacity: 0.85 }, { x: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.00);
+    // 21.00 - 24.40s global (3.40s): Zero empty seam frame and zero right-edge clipping at t=0.00
+    tl.fromTo("#s5-curve", { x: 80, opacity: 1 }, { x: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 0.00);
+    tl.fromTo("#s5-phone", { x: 24, rotateZ: 7, opacity: 0.92 }, { x: 0, rotateZ: 4, opacity: 1, duration: 0.52, ease: "power3.out" }, 0.00);
+    tl.fromTo("#s5-cobra", { x: -36, opacity: 0.90 }, { x: 0, opacity: 1, duration: 0.40, ease: "power3.out" }, 0.00);
 
-    tl.fromTo("#s5-peajes", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out", immediateRender: false }, 0.24);
-    tl.fromTo("#s5-sub", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power2.out", immediateRender: false }, 0.44);
+    tl.fromTo("#s5-peajes", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.40, ease: "power3.out", immediateRender: false }, 0.22);
+    tl.fromTo("#s5-sub", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power2.out", immediateRender: false }, 0.40);
     tl.to("#s5-phone", { scale: 1.03, rotateZ: 2.5, duration: 2.00, ease: "sine.inOut" }, 1.15);
 
     window.__timelines = window.__timelines || {};

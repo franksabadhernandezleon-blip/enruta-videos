@@ -181,7 +181,7 @@
         </div>
       </div>
 
-      <div id="s8-handles">TikTok: @enruta58 · Respaldo: enrutadeli</div>
+      <div id="s8-handles">TikTok: @enruta58 · Facebook / Instagram: enrutadeli</div>
       <div id="s8-link-line">enruta-pb2w.onrender.com · LINK EN LA BIO</div>
     </div>
   </div>
@@ -204,7 +204,7 @@
     gsap.set("#s8-cursor", { opacity: 1 });
     gsap.set("#s8-handles, #s8-link-line", { y: 14, opacity: 0 });
 
-    // 31.40 - 38.00s global (6.60s): 3D route horizon matching Frame 0 for clean TikTok loop
+    // 31.40 - 39.10s global (7.70s): 3D buildings/radar/route horizon matching Frame 0 for clean loop
     tl.to("#s8-rgb-cyan", { opacity: 0.86, x: -24, scaleX: 1.06, duration: 0.20, ease: "power2.out" }, 0.02)
       .to("#s8-rgb-terra", { opacity: 0.86, x: 24, scaleX: 1.06, duration: 0.20, ease: "power2.out" }, 0.02)
       .to("#s8-rgb-cyan, #s8-rgb-terra", { x: 0, y: 0, scaleX: 1.0, opacity: 0, duration: 0.28, ease: "power2.inOut" }, 0.24)
@@ -221,15 +221,17 @@
 
     tl.to("#s8-cursor", { opacity: 0.15, duration: 0.28, ease: "none" }, 1.85)
       .to("#s8-cursor", { opacity: 1.0, duration: 0.28, ease: "none" }, 2.20)
-      .to("#s8-cursor", { opacity: 0.15, duration: 0.28, ease: "none" }, 3.00)
-      .to("#s8-cursor", { opacity: 1.0, duration: 0.28, ease: "none" }, 3.35)
-      .to("#s8-cursor", { opacity: 0.15, duration: 0.28, ease: "none" }, 4.25)
-      .to("#s8-cursor", { opacity: 1.0, duration: 0.28, ease: "none" }, 4.60)
+      .to("#s8-cursor", { opacity: 0.15, duration: 0.28, ease: "none" }, 3.10)
+      .to("#s8-cursor", { opacity: 1.0, duration: 0.28, ease: "none" }, 3.45)
+      .to("#s8-cursor", { opacity: 0.15, duration: 0.28, ease: "none" }, 4.65)
+      .to("#s8-cursor", { opacity: 1.0, duration: 0.28, ease: "none" }, 5.00)
       .to("#s8-btn", { scale: 1.07, duration: 0.34, ease: "power2.out" }, 2.15)
       .to("#s8-btn", { scale: 1.00, duration: 0.38, ease: "power2.inOut" }, 2.50)
-      .to("#s8-btn", { scale: 1.06, duration: 0.34, ease: "power2.out" }, 3.90)
-      .to("#s8-btn", { scale: 1.00, duration: 0.38, ease: "power2.inOut" }, 4.25)
-      .to("#s8-stage", { scale: 1.022, duration: 3.40, ease: "sine.inOut" }, 2.10);
+      .to("#s8-btn", { scale: 1.06, duration: 0.34, ease: "power2.out" }, 4.20)
+      .to("#s8-btn", { scale: 1.00, duration: 0.38, ease: "power2.inOut" }, 4.55)
+      .to("#s8-btn", { scale: 1.06, duration: 0.34, ease: "power2.out" }, 6.00)
+      .to("#s8-btn", { scale: 1.00, duration: 0.38, ease: "power2.inOut" }, 6.35)
+      .to("#s8-stage", { scale: 1.022, duration: 4.30, ease: "sine.inOut" }, 2.10);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s8_tiktok_outro"] = tl;

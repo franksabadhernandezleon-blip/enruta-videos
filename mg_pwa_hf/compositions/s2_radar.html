@@ -58,18 +58,19 @@
     }
     .stage {
       position: absolute;
-      top: 136px;
+      top: 118px;
       left: 0;
       right: 0;
-      height: 980px;
+      height: 920px;
       display: flex;
       align-items: center;
       justify-content: center;
       perspective: 1200px;
+      z-index: 8;
     }
     .phone-frame {
-      width: 470px;
-      height: 960px;
+      width: 450px;
+      height: 900px;
       border-radius: 44px;
       border: 10px solid #0F2D37;
       background: #0F2D37;
@@ -174,9 +175,10 @@
     .sp3 { left: 165px; bottom: 210px; }
   </style>
   <div id="root" data-composition-id="s2_radar" data-width="1080" data-height="1920">
-    <div id="s2-prev" class="prev-text">SAL EN MOTO</div>
+    <canvas id="s2-3d" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;z-index:1;"></canvas>
+    <div id="s2-prev" class="prev-text" style="z-index:6;">SAL EN MOTO</div>
 
-    <div id="s2-title" class="top-title">
+    <div id="s2-title" class="top-title" style="z-index:10;">
       <div class="top-mark">
         <img src="assets/logo_mark.png" alt="ENRUTA" />
       </div>
@@ -210,7 +212,19 @@
       </div>
     </div>
   </div>
+  <script src="assets/route3d.js"></script>
   <script>
+    if (window.ENRUTA_ROUTE3D) {
+      window.ENRUTA_ROUTE3D("s2-3d", {
+        bg: "#F4F6F5",
+        lightMode: true,
+        horizonY: 0.56,
+        camSpeed: 7.2,
+        parallaxLogo: false,
+        parallaxCards: true,
+      });
+    }
+
     const tl = gsap.timeline({ paused: true });
     // 2.90 - 5.80s global (2.90s): Smartphone opens ENRUTA cleanly over SAL EN MOTO
     tl.fromTo("#s2-phone", { y: 820, scale: 0.94 }, { y: 0, scale: 1.0, duration: 0.62, ease: "power3.out" }, 0.00);
