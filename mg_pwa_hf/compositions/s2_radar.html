@@ -174,13 +174,13 @@
     .sp3 { left: 165px; bottom: 210px; }
   </style>
   <div id="root" data-composition-id="s2_radar" data-width="1080" data-height="1920">
-    <div id="s2-prev" class="prev-text">¿O ENTREGAS?</div>
+    <div id="s2-prev" class="prev-text">SAL EN MOTO</div>
 
     <div id="s2-title" class="top-title">
       <div class="top-mark">
         <img src="assets/logo_mark.png" alt="ENRUTA" />
       </div>
-      <div><span class="t-enruta">ENRUTA</span> <span class="t-res">· EN EL LINK</span></div>
+      <div><span class="t-enruta">ENRUTA</span> <span class="t-res">· VIAJA EN MOTO</span></div>
     </div>
 
     <div id="s2-stage" class="stage">
@@ -212,19 +212,19 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // 3.10 - 6.70s global (3.60s): Comfortable phone reveal + parallax read
-    tl.fromTo("#s2-phone", { y: 920, scale: 0.94 }, { y: 0, scale: 1.0, duration: 0.72, ease: "power3.out" }, 0.00);
-    tl.to("#s2-prev", { opacity: 0, duration: 0.34, ease: "power2.out" }, 0.20);
+    // 2.90 - 5.80s global (2.90s): Smartphone opens ENRUTA cleanly over SAL EN MOTO
+    tl.fromTo("#s2-phone", { y: 820, scale: 0.94 }, { y: 0, scale: 1.0, duration: 0.62, ease: "power3.out" }, 0.00);
+    tl.to("#s2-prev", { opacity: 0, duration: 0.28, ease: "power2.out" }, 0.14);
 
-    tl.fromTo("#s2-title", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.44, ease: "power3.out" }, 0.56);
-    tl.fromTo("#s2-pmoto", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.56, ease: "power3.out" }, 0.74);
-    tl.fromTo("#s2-ppkg", { opacity: 0, x: -90 }, { opacity: 1, x: 0, duration: 0.56, ease: "power3.out" }, 0.88);
+    tl.fromTo("#s2-title", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out", immediateRender: false }, 0.42);
+    tl.fromTo("#s2-pmoto", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.48, ease: "power3.out", immediateRender: false }, 0.56);
+    tl.fromTo("#s2-ppkg", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.48, ease: "power3.out", immediateRender: false }, 0.68);
 
-    tl.fromTo(["#s2-sp1", "#s2-sp2", "#s2-sp3"], { opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1.12, duration: 0.62, stagger: 0.12, ease: "power2.out" }, 1.48);
-    tl.to("#s2-pmoto", { x: -12, y: -14, duration: 1.25, ease: "sine.inOut" }, 1.65);
-    tl.to("#s2-ppkg", { x: 12, y: -12, duration: 1.25, ease: "sine.inOut" }, 1.65);
+    tl.fromTo(["#s2-sp1", "#s2-sp2", "#s2-sp3"], { opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1.12, duration: 0.50, stagger: 0.10, ease: "power2.out", immediateRender: false }, 1.15);
+    tl.to("#s2-pmoto", { x: -12, y: -12, duration: 1.05, ease: "sine.inOut" }, 1.30);
+    tl.to("#s2-ppkg", { x: 12, y: -10, duration: 1.05, ease: "sine.inOut" }, 1.30);
 
-    tl.to("#s2-stage", { y: -16, scale: 0.985, duration: 0.60, ease: "power2.inOut" }, 2.95);
+    tl.to("#s2-stage", { y: -14, scale: 0.985, duration: 0.48, ease: "power2.inOut" }, 2.38);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s2_radar"] = tl;

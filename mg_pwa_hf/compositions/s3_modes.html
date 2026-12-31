@@ -217,7 +217,7 @@
     </div>
 
     <div id="s3-radar-stage">
-      <div class="s3-grid"></div>
+      <canvas id="s3-3d" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;z-index:1;"></canvas>
       <div class="s3-hdr" id="s3-hdr">
         <div class="s3-kicker">RADAR EN VIVO · ENRUTA</div>
         <div class="s3-headline">Elige ruta y <span>contraoferta</span></div>
@@ -245,44 +245,50 @@
     </div>
   </div>
 
+  <script src="assets/route3d.js"></script>
   <script>
+    if (window.ENRUTA_ROUTE3D) {
+      window.ENRUTA_ROUTE3D("s3-3d", { horizonY: 0.52, camSpeed: 8.0, logoAlpha: 0.10 });
+    }
+
     const tl = gsap.timeline({ paused: true });
 
-    gsap.set("#s3-moto, #s3-deliv", { opacity: 0, y: 36 });
+    // Frame 0 already shows both mode cards clearly (no empty seam frame!)
+    gsap.set("#s3-moto, #s3-deliv", { opacity: 1, y: 18, scale: 0.94 });
     gsap.set("#s3-radar-stage", { clipPath: "circle(0% at 62% 48%)" });
     gsap.set("#s3-hdr", { y: -26, opacity: 0 });
     gsap.set("#s3-phone", { scale: 0.78, y: 60, opacity: 0 });
     gsap.set("#s3-bid-overlay", { x: 120, opacity: 0, scale: 0.9 });
 
-    // 6.70 - 7.55s (0.00 - 0.85s local): Smooth modes entry
-    tl.to("#s3-moto", { opacity: 1, y: 0, duration: 0.44, ease: "power3.out" }, 0.04)
-      .to("#s3-deliv", { opacity: 1, y: 0, duration: 0.44, ease: "power3.out" }, 0.12)
+    // 5.80 - 6.70s (0.00 - 0.90s local): Settle into modes
+    tl.to("#s3-moto", { y: 0, scale: 1.0, duration: 0.42, ease: "power3.out" }, 0.00)
+      .to("#s3-deliv", { y: 0, scale: 1.0, duration: 0.42, ease: "power3.out" }, 0.06)
 
-      // 7.55 - 9.20s (0.85 - 2.50s local): Left coral band + PEDIDO DIRECTO focus
-      .to("#s3-band-l", { x: 240, duration: 0.75, ease: "power2.out" }, 0.82)
-      .to("#s3-moto", { scale: 1.09, boxShadow: "0 28px 60px rgba(251, 191, 36, 0.45)", borderColor: "#FBBF24", duration: 0.72, ease: "power2.out" }, 0.82)
-      .to("#s3-deliv", { opacity: 0.35, scale: 0.90, duration: 0.60, ease: "power2.out" }, 0.82)
-      .to("#s3-world", { x: 205, scale: 1.06, duration: 0.92, ease: "power2.inOut" }, 1.05)
+      // 6.70 - 8.60s (0.90 - 2.80s local): Left coral band + MOTOTAXI focus
+      .to("#s3-band-l", { x: 240, duration: 0.72, ease: "power2.out" }, 0.85)
+      .to("#s3-moto", { scale: 1.09, boxShadow: "0 28px 60px rgba(251, 191, 36, 0.45)", borderColor: "#FBBF24", duration: 0.68, ease: "power2.out" }, 0.85)
+      .to("#s3-deliv", { opacity: 0.35, scale: 0.90, duration: 0.56, ease: "power2.out" }, 0.85)
+      .to("#s3-world", { x: 205, scale: 1.06, duration: 0.88, ease: "power2.inOut" }, 1.10)
 
-      // 9.20 - 11.25s (2.50 - 4.55s local): Smooth pan right -> DELIVERY + right coral band
-      .to("#s3-band-l", { x: -120, duration: 0.56, ease: "power2.inOut" }, 2.48)
-      .to("#s3-world", { x: -220, scale: 1.08, duration: 0.86, ease: "power2.inOut" }, 2.54)
-      .to("#s3-moto", { opacity: 0.28, scale: 0.88, duration: 0.52, ease: "power2.out" }, 2.54)
-      .to("#s3-deliv", { opacity: 1, scale: 1.12, boxShadow: "0 28px 60px rgba(224, 90, 71, 0.42)", duration: 0.68, ease: "power2.out" }, 2.74)
-      .to("#s3-band-r", { x: -220, y: -320, duration: 0.78, ease: "power2.out" }, 2.98)
+      // 8.60 - 10.60s (2.80 - 4.80s local): Smooth pan right -> DELIVERY + right coral band
+      .to("#s3-band-l", { x: -120, duration: 0.54, ease: "power2.inOut" }, 2.76)
+      .to("#s3-world", { x: -220, scale: 1.08, duration: 0.82, ease: "power2.inOut" }, 2.82)
+      .to("#s3-moto", { opacity: 0.28, scale: 0.88, duration: 0.50, ease: "power2.out" }, 2.82)
+      .to("#s3-deliv", { opacity: 1, scale: 1.12, boxShadow: "0 28px 60px rgba(224, 90, 71, 0.42)", duration: 0.64, ease: "power2.out" }, 3.00)
+      .to("#s3-band-r", { x: -220, y: -320, duration: 0.74, ease: "power2.out" }, 3.24)
 
-      // 11.25 - 12.75s (4.55 - 6.05s local): Smooth circular expansion into Radar
-      .to("#s3-deliv-ico", { scale: 1.24, duration: 0.48, ease: "power2.inOut" }, 4.28)
-      .to("#s3-radar-stage", { clipPath: "circle(145% at 62% 48%)", duration: 0.86, ease: "power2.inOut" }, 4.54)
-      .to("#s3-hdr", { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 4.98)
-      .to("#s3-phone", { scale: 1.02, y: 0, opacity: 1, duration: 0.68, ease: "power3.out" }, 4.92)
+      // 10.60 - 12.20s (4.80 - 6.40s local): Smooth circular expansion into 3D Radar
+      .to("#s3-deliv-ico", { scale: 1.24, duration: 0.44, ease: "power2.inOut" }, 4.54)
+      .to("#s3-radar-stage", { clipPath: "circle(145% at 62% 48%)", duration: 0.82, ease: "power2.inOut" }, 4.80)
+      .to("#s3-hdr", { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 5.20)
+      .to("#s3-phone", { scale: 1.02, y: 0, opacity: 1, duration: 0.64, ease: "power3.out" }, 5.14)
 
-      // 12.75 - 16.20s (6.05 - 9.50s local): Comfortable lateral pan + Contraofertar pulse
-      .to("#s3-pan-cam", { x: -84, scale: 1.10, duration: 0.96, ease: "power2.inOut" }, 6.18)
-      .to("#s3-bid-overlay", { x: 0, opacity: 1, scale: 1.0, duration: 0.60, ease: "power3.out" }, 6.46)
-      .to("#s3-chip-hit", { scale: 1.14, duration: 0.36, ease: "power2.out" }, 7.28)
-      .to("#s3-chip-hit", { scale: 1.0, duration: 0.40, ease: "power2.inOut" }, 7.66)
-      .to("#s3-pan-cam", { x: -40, scale: 1.05, duration: 1.35, ease: "sine.inOut" }, 8.05);
+      // 12.20 - 16.20s (6.40 - 10.40s local): Lateral pan + Contraofertar pulse
+      .to("#s3-pan-cam", { x: -84, scale: 1.10, duration: 0.92, ease: "power2.inOut" }, 6.50)
+      .to("#s3-bid-overlay", { x: 0, opacity: 1, scale: 1.0, duration: 0.58, ease: "power3.out" }, 6.76)
+      .to("#s3-chip-hit", { scale: 1.14, duration: 0.34, ease: "power2.out" }, 7.62)
+      .to("#s3-chip-hit", { scale: 1.0, duration: 0.38, ease: "power2.inOut" }, 7.98)
+      .to("#s3-pan-cam", { x: -40, scale: 1.05, duration: 1.70, ease: "sine.inOut" }, 8.45);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s3_modes"] = tl;

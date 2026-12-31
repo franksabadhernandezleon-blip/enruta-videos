@@ -106,7 +106,7 @@
 
       <div class="s7-headline" id="s7-hl">
         <span class="s7-hl-dark" id="s7-h1">TU RUTA.</span>
-        <span class="s7-hl-terra" id="s7-h2">TU GANANCIA.</span>
+        <span class="s7-hl-terra" id="s7-h2">VIAJE RÁPIDO.</span>
       </div>
 
       <div class="s7-cta-wrap" id="s7-cta-wrap">
@@ -129,20 +129,20 @@
     gsap.set("#s7-link-line", { y: 20, opacity: 0 });
     gsap.set("#s7-arc-tl, #s7-arc-br", { scale: 0.78, opacity: 0 });
 
-    // 30.00 - 33.20s global (3.20s)
-    tl.to("#s7-logo-wrap", { y: 0, scale: 0.94, duration: 0.65, ease: "power2.inOut" }, 0.04)
-      .to("#s7-h1", { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" }, 0.48)
-      .to("#s7-h2", { y: 0, opacity: 1, duration: 0.46, ease: "power3.out" }, 0.68)
-      .to("#s7-cta-wrap", { y: 0, scale: 1.0, opacity: 1, duration: 0.50, ease: "power3.out" }, 0.92)
-      .to("#s7-link-line", { y: 0, opacity: 1, duration: 0.44, ease: "power2.out" }, 1.15)
-      .to("#s7-arc-tl, #s7-arc-br", { scale: 1.0, opacity: 1, duration: 0.72, ease: "power2.out" }, 1.02)
+    // 28.20 - 31.40s global (3.20s)
+    tl.to("#s7-logo-wrap", { y: 0, scale: 0.94, duration: 0.62, ease: "power2.inOut" }, 0.02)
+      .to("#s7-h1", { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.44)
+      .to("#s7-h2", { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" }, 0.62)
+      .to("#s7-cta-wrap", { y: 0, scale: 1.0, opacity: 1, duration: 0.48, ease: "power3.out" }, 0.86)
+      .to("#s7-link-line", { y: 0, opacity: 1, duration: 0.42, ease: "power2.out" }, 1.08)
+      .to("#s7-arc-tl, #s7-arc-br", { scale: 1.0, opacity: 1, duration: 0.70, ease: "power2.out" }, 0.96)
 
-      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.85, duration: 0.42, ease: "power2.out" }, 1.65)
-      .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.48, ease: "power2.in" }, 2.08)
-      .to("#s7-cta", { scale: 1.05, duration: 0.36, ease: "power2.out" }, 2.35)
-      .to("#s7-cta", { scale: 1.00, duration: 0.40, ease: "power2.inOut" }, 2.72)
-      .to("#s7-arc-tl", { rotation: 18, scale: 1.05, duration: 2.10, ease: "sine.inOut" }, 1.05)
-      .to("#s7-arc-br", { rotation: -18, scale: 1.05, duration: 2.10, ease: "sine.inOut" }, 1.05);
+      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.85, duration: 0.40, ease: "power2.out" }, 1.60)
+      .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.46, ease: "power2.in" }, 2.02)
+      .to("#s7-cta", { scale: 1.05, duration: 0.34, ease: "power2.out" }, 2.30)
+      .to("#s7-cta", { scale: 1.00, duration: 0.38, ease: "power2.inOut" }, 2.66)
+      .to("#s7-arc-tl", { rotation: 18, scale: 1.05, duration: 2.10, ease: "sine.inOut" }, 1.02)
+      .to("#s7-arc-br", { rotation: -18, scale: 1.05, duration: 2.10, ease: "sine.inOut" }, 1.02);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s7_brand_close"] = tl;

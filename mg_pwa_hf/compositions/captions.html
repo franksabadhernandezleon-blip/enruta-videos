@@ -42,50 +42,53 @@
   </div>
   <script>
     const FALLBACK_SRT = `1
-00:00:00,120 --> 00:00:02,850
-¿Carreras o entregas en Venezuela?
+00:00:00,120 --> 00:00:02,650
+¿Necesitas rodar ya en Venezuela?
 
 2
-00:00:03,250 --> 00:00:05,850
-ENRUTA lo resuelve en el radar.
+00:00:02,800 --> 00:00:05,550
+Abre ENRUTA y sal en moto en segundos.
 
 3
-00:00:07,050 --> 00:00:10,600
-Elige pedido directo
-o entrega en moto.
+00:00:05,800 --> 00:00:10,150
+Pides directo desde el LINK,
+con tasa BCV visible al momento.
 
 4
-00:00:12,500 --> 00:00:15,200
-Puja tu tarifa directo.
+00:00:10,400 --> 00:00:15,950
+Elige mototaxi o delivery en tu zona
+y puja tu tarifa en el radar.
 
 5
-00:00:16,500 --> 00:00:19,800
-Regístrate rápido desde el LINK.
+00:00:16,250 --> 00:00:20,850
+Si tienes moto, regístrate en minutos
+y activa tu cuenta.
 
 6
-00:00:21,050 --> 00:00:25,000
-Y cobra 100% directo
-del cliente al motorizado.
+00:00:21,100 --> 00:00:25,100
+Sin intermediarios: el cliente paga
+directo al motorizado.
 
 7
-00:00:25,400 --> 00:00:29,700
-Sin comisiones. Puja y cobra
-sin retiros.
+00:00:25,200 --> 00:00:28,000
+Abre, puja y rueda sin retiros.
 
 8
-00:00:30,250 --> 00:00:32,850
-Tu ruta, tu ganancia.
+00:00:28,250 --> 00:00:31,150
+Tu ruta, tu viaje rápido
+en Venezuela.
 
 9
-00:00:33,250 --> 00:00:36,300
-Síguenos en TikTok: @enruta58
+00:00:31,300 --> 00:00:34,700
+Busca @enruta58 o enrutadeli
+de respaldo en TikTok,
 
 10
-00:00:36,400 --> 00:00:40,450
-o enrutadeli de respaldo,
-y entra al LINK en la bio.`;
+00:00:34,800 --> 00:00:37,900
+entra al LINK en la bio
+y activa tu viaje ya.`;
 
-    const KW_REGEX = /(ENRUTA|Venezuela|TikTok|@enruta58|enrutadeli|radar|motorizado|Puja|Cobra|directo|LINK)/gi;
+    const KW_REGEX = /(ENRUTA|Venezuela|moto|BCV|mototaxi|delivery|radar|motorizado|TikTok|@enruta58|enrutadeli|LINK|viaje)/gi;
 
     function appendHighlighted(container, text) {
       let last = 0;

@@ -12,12 +12,29 @@
       position: absolute;
       inset: 0;
     }
-    .bg-petrol { background: #0F2D37; }
-    .bg-bone { background: #F4F6F5; opacity: 0; }
+    #s1-3d {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 1;
+    }
+    #s1-b2 {
+      background: #F4F6F5;
+      opacity: 0;
+      z-index: 10;
+    }
     #s1-b3 {
-      background: #0F2D37;
+      background: transparent;
       clip-path: ellipse(0% 0% at 50% 48%);
-      z-index: 12;
+      z-index: 14;
+      overflow: hidden;
+    }
+    #s1-3d-b3 {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
     }
     .tag-top {
       position: absolute;
@@ -56,7 +73,7 @@
       left: 50%;
       margin-left: -2px;
       width: 4px;
-      height: 295px;
+      height: 290px;
       background: #FBBF24;
       z-index: 22;
       transform-origin: top center;
@@ -74,51 +91,49 @@
     }
     .loc-pill {
       position: absolute;
-      top: 325px;
+      top: 320px;
       left: 50%;
-      margin-left: -305px;
-      width: 610px;
+      margin-left: -310px;
+      width: 620px;
       text-align: center;
       padding: 12px 24px;
       border-radius: 999px;
-      background: #08171D;
+      background: rgba(8, 23, 29, 0.92);
       border: 2.5px solid #FBBF24;
       color: #FBBF24;
       font-size: 24px;
       font-weight: 900;
       letter-spacing: 3px;
       text-transform: uppercase;
-      z-index: 15;
+      z-index: 8;
     }
     #s1-stack {
       position: absolute;
       left: 48px;
       right: 48px;
-      top: 420px;
+      top: 410px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      z-index: 15;
+      z-index: 8;
     }
     .stack-row {
-      font-size: 126px;
+      font-size: 118px;
       font-weight: 900;
       line-height: 0.94;
       letter-spacing: -4px;
       color: #F4F6F5;
       text-transform: uppercase;
     }
-    .stack-row.dim {
-      opacity: 0.28;
-    }
+    .stack-row.dim { opacity: 0.28; }
     .center-word {
       position: absolute;
       left: 48px;
       right: 48px;
-      top: 445px;
+      top: 435px;
       text-align: center;
-      font-size: 132px;
+      font-size: 126px;
       font-weight: 900;
       line-height: 0.98;
       letter-spacing: -4px;
@@ -127,8 +142,8 @@
     .w-2 { color: #0F2D37; opacity: 0; }
     .w-2 span { color: #E05A47; }
     .w-3 {
-      top: 430px;
-      font-size: 118px;
+      top: 415px;
+      font-size: 114px;
       color: #F4F6F5;
       opacity: 0;
       z-index: 18;
@@ -140,7 +155,7 @@
       border-radius: 24px;
       background: #E05A47;
       color: #F4F6F5;
-      font-size: 72px;
+      font-size: 68px;
       letter-spacing: -1px;
     }
     .peek-edge {
@@ -160,7 +175,7 @@
     }
   </style>
   <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
-    <div id="s1-b1" class="bg-layer bg-petrol"></div>
+    <canvas id="s1-3d" width="1080" height="1920"></canvas>
     <div class="tag-top" id="s1-top">
       <div class="tag-badge">
         <img src="assets/logo_mark.png" alt="ENRUTA" />
@@ -172,45 +187,53 @@
       <div id="s1-pendulum-dot"></div>
     </div>
 
-    <div id="s1-pill" class="loc-pill">VENEZUELA · MOTORIZADOS Y CLIENTES</div>
+    <div id="s1-pill" class="loc-pill">VENEZUELA · VIAJA EN MOTO YA</div>
 
     <div id="s1-stack">
-      <div class="stack-row dim" id="s1-r1">CARRERAS</div>
-      <div class="stack-row" id="s1-r2">CARRERAS</div>
-      <div class="stack-row dim" id="s1-r3">CARRERAS</div>
+      <div class="stack-row dim" id="s1-r1">¿RODAR YA?</div>
+      <div class="stack-row" id="s1-r2">¿RODAR YA?</div>
+      <div class="stack-row dim" id="s1-r3">¿RODAR YA?</div>
     </div>
 
-    <div id="s1-b2" class="bg-layer bg-bone"></div>
-    <div id="s1-w2" class="center-word w-2">¿SIN <span>MARGEN?</span></div>
+    <div id="s1-b2" class="bg-layer"></div>
+    <div id="s1-w2" class="center-word w-2">ABRE <span>ENRUTA</span></div>
 
-    <div id="s1-b3" class="bg-layer"></div>
-    <div id="s1-w3" class="center-word w-3">¿O ENTREGAS?<br /><span>EN VENEZUELA</span></div>
+    <div id="s1-b3" class="bg-layer">
+      <canvas id="s1-3d-b3" width="1080" height="1920"></canvas>
+    </div>
+    <div id="s1-w3" class="center-word w-3">SAL EN MOTO<br /><span>EN VENEZUELA</span></div>
     <div id="s1-peek" class="peek-edge"></div>
   </div>
+  <script src="assets/route3d.js"></script>
   <script>
+    if (window.ENRUTA_ROUTE3D) {
+      window.ENRUTA_ROUTE3D("s1-3d", { horizonY: 0.56, camSpeed: 9.0, logoAlpha: 0.12 });
+      window.ENRUTA_ROUTE3D("s1-3d-b3", { horizonY: 0.56, camSpeed: 10.5, logoAlpha: 0.14 });
+    }
+
     const tl = gsap.timeline({ paused: true });
 
-    // 0.00 - 0.95s: Smooth pendulum drop + 3-row kinetic CARRERAS
-    tl.fromTo("#s1-pendulum", { scaleY: 0.1 }, { scaleY: 1.0, duration: 0.38, ease: "power2.out" }, 0.00)
-      .fromTo("#s1-r2", { scaleY: 1.32, y: -60, filter: "blur(6px)" }, { scaleY: 1.0, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 0.00)
-      .fromTo("#s1-r1", { y: 36, opacity: 0 }, { y: 0, opacity: 0.28, duration: 0.32, ease: "power2.out" }, 0.16)
-      .fromTo("#s1-r3", { y: -36, opacity: 0 }, { y: 0, opacity: 0.28, duration: 0.32, ease: "power2.out" }, 0.20)
+    // Frame 0 already visible: pendulum + 3-row stack + 3D perspective road
+    tl.fromTo("#s1-pendulum", { scaleY: 0.45 }, { scaleY: 1.0, duration: 0.34, ease: "power3.out" }, 0.00)
+      .fromTo("#s1-r2", { scaleY: 1.18, y: -24 }, { scaleY: 1.0, y: 0, duration: 0.36, ease: "power3.out" }, 0.00)
+      .fromTo("#s1-r1", { y: 18, opacity: 0.16 }, { y: 0, opacity: 0.28, duration: 0.30, ease: "power2.out" }, 0.06)
+      .fromTo("#s1-r3", { y: -18, opacity: 0.16 }, { y: 0, opacity: 0.28, duration: 0.30, ease: "power2.out" }, 0.08)
 
-    // 0.95 - 1.90s: Smooth ease-out swipe to Blanco Hueso (#F4F6F5)
-      .to("#s1-stack", { y: -50, filter: "blur(6px)", opacity: 0, duration: 0.28, ease: "power2.in" }, 0.72)
-      .fromTo("#s1-b2", { xPercent: 100, opacity: 1 }, { xPercent: 0, opacity: 1, duration: 0.30, ease: "power3.out" }, 0.88)
-      .set("#s1-pill", { opacity: 0 }, 0.92)
-      .to("#s1-top", { color: "#0F2D37", duration: 0.18 }, 0.92)
-      .to("#s1-pendulum", { height: 390, duration: 0.38, ease: "power2.out" }, 0.92)
-      .fromTo("#s1-w2", { x: 200, opacity: 0, filter: "blur(4px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "power3.out" }, 0.95)
+    // 0.88 - 1.82s: Swipe to #F4F6F5 -> ABRE ENRUTA (immediateRender: false prevents covering Frame 0!)
+      .to("#s1-stack", { y: -44, filter: "blur(6px)", opacity: 0, duration: 0.24, ease: "power2.in" }, 0.72)
+      .fromTo("#s1-b2", { xPercent: 100, opacity: 1 }, { xPercent: 0, opacity: 1, duration: 0.28, ease: "power3.out", immediateRender: false }, 0.86)
+      .set("#s1-pill", { opacity: 0 }, 0.90)
+      .to("#s1-top", { color: "#0F2D37", duration: 0.16 }, 0.90)
+      .to("#s1-pendulum", { height: 390, duration: 0.34, ease: "power2.out" }, 0.90)
+      .fromTo("#s1-w2", { x: 180, opacity: 0, filter: "blur(4px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 0.92)
 
-    // 1.90 - 3.10s: Smooth vertical oval iris wipe (#0F2D37) -> EN VENEZUELA + phone anticipation
-      .to("#s1-pendulum", { scaleY: 0, opacity: 0, duration: 0.20, ease: "power2.in" }, 1.80)
-      .to("#s1-b3", { clipPath: "ellipse(120% 130% at 50% 48%)", duration: 0.40, ease: "power2.inOut" }, 1.86)
-      .set("#s1-w2", { opacity: 0 }, 2.00)
-      .to("#s1-top", { color: "#FBBF24", duration: 0.18 }, 1.94)
-      .fromTo("#s1-w3", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1.0, duration: 0.42, ease: "power3.out" }, 1.98)
-      .fromTo("#s1-peek", { opacity: 0, y: 120 }, { opacity: 1, y: 16, duration: 0.52, ease: "power2.out" }, 2.46);
+    // 1.82 - 2.90s: Vertical oval iris back onto 3D route -> SAL EN MOTO EN VENEZUELA + phone peek
+      .to("#s1-pendulum", { scaleY: 0, opacity: 0, duration: 0.18, ease: "power2.in" }, 1.74)
+      .to("#s1-b3", { clipPath: "ellipse(120% 130% at 50% 48%)", duration: 0.36, ease: "power2.inOut" }, 1.80)
+      .set("#s1-w2", { opacity: 0 }, 1.92)
+      .to("#s1-top", { color: "#FBBF24", duration: 0.16 }, 1.88)
+      .fromTo("#s1-w3", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1.0, duration: 0.36, ease: "power3.out", immediateRender: false }, 1.90)
+      .fromTo("#s1-peek", { opacity: 0, y: 120 }, { opacity: 1, y: 16, duration: 0.44, ease: "power2.out", immediateRender: false }, 2.38);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s1_hook"] = tl;
