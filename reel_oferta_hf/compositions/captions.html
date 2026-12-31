@@ -1,0 +1,179 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Inter', 'Liberation Sans', sans-serif;
+      pointer-events: none;
+    }
+    .cap-group {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      top: 1145px;
+      height: 135px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: visible;
+    }
+    .cap-box {
+      display: inline-block;
+      max-width: 930px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      background: rgba(15, 45, 55, 0.92);
+      border: 1.5px solid rgba(251, 191, 36, 0.58);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #F4F6F5;
+      white-space: pre-line;
+    }
+    .cap-kw {
+      color: #FBBF24;
+      font-weight: 900;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-host"></div>
+  </div>
+  <script>
+    const FALLBACK_SRT = `1
+00:00:00,150 --> 00:00:02,850
+Las apps de tarifa fija
+ponen el precio por ti,
+
+2
+00:00:02,900 --> 00:00:05,500
+estés en hora pico
+o a tres cuadras.
+
+3
+00:00:05,600 --> 00:00:08,350
+En ENRUTA tú propones
+tu oferta en dólares
+
+4
+00:00:08,400 --> 00:00:11,100
+y ves en vivo el monto
+en bolívares a tasa BCV.
+
+5
+00:00:11,200 --> 00:00:15,350
+Los motorizados ven tu ruta
+y te mandan sus contraofertas.
+
+6
+00:00:15,450 --> 00:00:18,650
+Tú eliges al conductor
+y tocas Aceptar oferta.
+
+7
+00:00:18,750 --> 00:00:21,150
+Pagas directo al llegar
+por Pago Móvil o efectivo,
+
+8
+00:00:21,200 --> 00:00:23,450
+sin bajar apps pesadas
+en tu teléfono.
+
+9
+00:00:23,550 --> 00:00:26,650
+Pide tu próximo mototaxi
+en el link de @enruta58
+
+10
+00:00:26,700 --> 00:00:29,500
+o sigue a enrutadeli
+para pedir en Caripito.`;
+
+    const KW_REGEX = /(ENRUTA|tarifa fija|oferta|tasa BCV|contraofertas|Aceptar oferta|directo|Pago Móvil|efectivo|mototaxi|@enruta58|enrutadeli|Caripito)/gi;
+
+    function appendHighlighted(container, text) {
+      let last = 0;
+      let match;
+      KW_REGEX.lastIndex = 0;
+      while ((match = KW_REGEX.exec(text)) !== null) {
+        if (match.index > last) {
+          container.appendChild(document.createTextNode(text.slice(last, match.index)));
+        }
+        const span = document.createElement("span");
+        span.className = "cap-kw";
+        span.textContent = match[0];
+        container.appendChild(span);
+        last = match.index + match[0].length;
+      }
+      if (last < text.length) {
+        container.appendChild(document.createTextNode(text.slice(last)));
+      }
+    }
+
+    function parseTs(ts) {
+      const m = ts.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
+      if (!m) return 0;
+      return (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) + (+m[4]) / 1000;
+    }
+
+    function parseSrt(raw) {
+      return raw
+        .trim()
+        .split(/\r?\n\r?\n+/)
+        .map((block) => {
+          const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          const tsLine = lines.find((l) => l.includes("-->"));
+          if (!tsLine) return null;
+          const [s, e] = tsLine.split("-->");
+          const idx = lines.indexOf(tsLine);
+          const text = lines.slice(idx + 1).join("\n").replace(/\*\*/g, "").trim();
+          return { start: parseTs(s), end: parseTs(e), text };
+        })
+        .filter((c) => c && c.text && c.end > c.start);
+    }
+
+    (async () => {
+      let srtText = FALLBACK_SRT;
+      try {
+        const res = await fetch("assets/clean.srt");
+        if (res.ok) {
+          const fetched = await res.text();
+          if (fetched.includes("-->")) srtText = fetched;
+        }
+      } catch (_) {}
+
+      const cues = parseSrt(srtText);
+      const host = document.getElementById("cap-host");
+      const tl = gsap.timeline({ paused: true });
+
+      cues.forEach((cue, i) => {
+        const group = document.createElement("div");
+        group.id = "cap-" + i;
+        group.className = "cap-group";
+        group.style.opacity = "0";
+        group.style.visibility = "hidden";
+
+        const box = document.createElement("div");
+        box.className = "cap-box";
+        appendHighlighted(box, cue.text);
+        group.appendChild(box);
+        host.appendChild(group);
+
+        const tStart = cue.start;
+        const tEnd = cue.end;
+        const durIn = Math.min(0.12, (tEnd - tStart) * 0.22);
+        const durOut = Math.min(0.08, (tEnd - tStart) * 0.18);
+
+        tl.set(group, { visibility: "visible", opacity: 0 }, tStart);
+        tl.fromTo(group, { opacity: 0, y: 10, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: durIn, ease: "power3.out" }, tStart);
+        tl.to(group, { opacity: 0, duration: durOut, ease: "power2.in" }, Math.max(tStart + durIn, tEnd - durOut));
+        tl.set(group, { opacity: 0, visibility: "hidden" }, tEnd);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

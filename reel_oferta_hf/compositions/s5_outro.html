@@ -1,0 +1,206 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      overflow: hidden;
+      background: #0F2D37;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+    }
+    .s5-stage {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 20;
+    }
+    .s5-logo-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 42px;
+    }
+    #s5-logo-tile {
+      width: 156px;
+      height: 156px;
+      border-radius: 38px;
+      background: #F4F6F5;
+      border: 4px solid #E05A47;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 44px rgba(8, 23, 29, 0.56);
+      flex-shrink: 0;
+    }
+    #s5-logo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    #s5-logo-text {
+      font-size: 98px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      color: #F4F6F5;
+      line-height: 1;
+    }
+    .s5-search-wrap {
+      position: relative;
+      width: 100%;
+      margin-bottom: 28px;
+    }
+    .s5-rgb-bar {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+    }
+    #s5-rgb-cyan { background: rgba(0, 242, 234, 0.72); }
+    #s5-rgb-terra { background: rgba(224, 90, 71, 0.78); }
+    .s5-search-box {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      background: #F4F6F5;
+      border: 5px solid #FBBF24;
+      border-radius: 999px;
+      padding: 18px 20px 18px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 24px 56px rgba(8, 23, 29, 0.56);
+    }
+    .s5-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s5-icon { width: 40px; height: 40px; flex-shrink: 0; }
+    .s5-typed {
+      display: flex;
+      align-items: center;
+      font-size: 52px;
+      font-weight: 900;
+      color: #0F2D37;
+      letter-spacing: -1px;
+      min-height: 62px;
+    }
+    .s5-ch { display: inline-block; }
+    #s5-cursor {
+      display: inline-block;
+      width: 6px;
+      height: 48px;
+      background: #E05A47;
+      margin-left: 6px;
+      border-radius: 3px;
+    }
+    #s5-btn {
+      background: #E05A47;
+      color: #F4F6F5;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      padding: 18px 30px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    #s5-handles {
+      font-size: 30px;
+      font-weight: 900;
+      color: #FBBF24;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+    }
+    #s5-link-line {
+      font-size: 26px;
+      font-weight: 800;
+      color: #F4F6F5;
+      letter-spacing: 0.6px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5_outro" data-width="1080" data-height="1920">
+    <canvas id="s5-3d" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;z-index:1;"></canvas>
+
+    <div class="s5-stage">
+      <div class="s5-logo-lockup" id="s5-logo">
+        <div id="s5-logo-tile">
+          <img src="assets/logo_mark.png" alt="ENRUTA" />
+        </div>
+        <div id="s5-logo-text">ENRUTA</div>
+      </div>
+
+      <div class="s5-search-wrap">
+        <div class="s5-rgb-bar" id="s5-rgb-cyan"></div>
+        <div class="s5-rgb-bar" id="s5-rgb-terra"></div>
+        <div class="s5-search-box" id="s5-box">
+          <div class="s5-left">
+            <svg class="s5-icon" id="s5-lupa" viewBox="0 0 24 24" fill="none" stroke="#0F2D37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <div class="s5-typed" aria-label="@enruta58">
+              <span class="s5-ch" id="o0">@</span>
+              <span class="s5-ch" id="o1">e</span>
+              <span class="s5-ch" id="o2">n</span>
+              <span class="s5-ch" id="o3">r</span>
+              <span class="s5-ch" id="o4">u</span>
+              <span class="s5-ch" id="o5">t</span>
+              <span class="s5-ch" id="o6">a</span>
+              <span class="s5-ch" id="o7">5</span>
+              <span class="s5-ch" id="o8">8</span>
+              <span id="s5-cursor"></span>
+            </div>
+          </div>
+          <div id="s5-btn">ENTRA AL LINK</div>
+        </div>
+      </div>
+
+      <div id="s5-handles">TikTok: @enruta58 · Instagram / Facebook: enrutadeli</div>
+      <div id="s5-link-line">enruta-pb2w.onrender.com · LINK EN LA BIO</div>
+    </div>
+  </div>
+
+  <script src="assets/route3d.js"></script>
+  <script>
+    if (window.ENRUTA_ROUTE3D) {
+      window.ENRUTA_ROUTE3D("s5-3d", { horizonY: 0.56, camSpeed: 9.0, logoAlpha: 0.12 });
+    }
+
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#s5-rgb-cyan", { x: -34, y: 10, scaleX: 1.14, opacity: 0 });
+    gsap.set("#s5-rgb-terra", { x: 34, y: -10, scaleX: 1.14, opacity: 0 });
+    gsap.set("#s5-box", { scaleX: 0.52, opacity: 0.35 });
+    gsap.set(".s5-ch", { opacity: 0, y: 10 });
+    gsap.set("#s5-handles, #s5-link-line", { y: 14, opacity: 0 });
+
+    tl.to("#s5-rgb-cyan", { opacity: 0.86, x: -24, scaleX: 1.06, duration: 0.18, ease: "power2.out" }, 0.02)
+      .to("#s5-rgb-terra", { opacity: 0.86, x: 24, scaleX: 1.06, duration: 0.18, ease: "power2.out" }, 0.02)
+      .to("#s5-rgb-cyan, #s5-rgb-terra", { x: 0, y: 0, scaleX: 1.0, opacity: 0, duration: 0.24, ease: "power2.inOut" }, 0.22)
+      .to("#s5-box", { scaleX: 1.0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.04)
+      .to("#s5-handles", { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 0.35)
+      .to("#s5-link-line", { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 0.48);
+
+    for (let i = 0; i < 9; i++) {
+      tl.to("#o" + i, { opacity: 1, y: 0, duration: 0.07, ease: "power2.out" }, 0.55 + i * 0.09);
+    }
+
+    tl.to("#s5-btn", { scale: 1.06, duration: 0.26, ease: "power2.out" }, 1.65)
+      .to("#s5-btn", { scale: 1.0, duration: 0.26, ease: "power2.inOut" }, 1.95);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s5_outro"] = tl;
+  </script>
+</template>

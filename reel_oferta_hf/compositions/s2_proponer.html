@@ -1,0 +1,337 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+      overflow: hidden;
+      background: #F4F6F5;
+    }
+    #s2-3d {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 1;
+    }
+    .hdr {
+      position: absolute;
+      top: 52px;
+      left: 52px;
+      right: 52px;
+      text-align: center;
+      z-index: 25;
+    }
+    .kicker {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 3.5px;
+      color: #E05A47;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .title {
+      font-size: 52px;
+      font-weight: 900;
+      color: #0F2D37;
+      letter-spacing: -1.5px;
+      line-height: 1.06;
+    }
+    .title span { color: #E05A47; }
+
+    .stage-3d {
+      position: absolute;
+      top: 195px;
+      left: 0;
+      right: 0;
+      height: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      z-index: 15;
+    }
+    .phone {
+      width: 520px;
+      height: 870px;
+      border-radius: 44px;
+      border: 10px solid #08171D;
+      background: #F4F6F5;
+      box-shadow: 0 32px 70px rgba(15, 45, 55, 0.34);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+    }
+    .map-top {
+      height: 250px;
+      background: linear-gradient(155deg, #D8E2E0 0%, #B6CDD4 100%);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid #E5DFD7;
+    }
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(15, 45, 55, 0.10) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(15, 45, 55, 0.10) 2px, transparent 2px);
+      background-size: 46px 46px;
+    }
+    .map-route-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .map-chip {
+      position: absolute;
+      right: 18px;
+      background: #FFFFFF;
+      border: 2px solid #D8E2E0;
+      border-radius: 14px;
+      padding: 8px 14px;
+      box-shadow: 0 6px 14px rgba(15, 45, 55, 0.14);
+      text-align: left;
+    }
+    .map-chip.dest { top: 20px; }
+    .map-chip.orig { top: 104px; }
+    .map-chip small { display: block; font-size: 13px; font-weight: 800; color: #E05A47; }
+    .map-chip strong { display: block; font-size: 17px; font-weight: 800; color: #0F2D37; }
+    .dur-pill {
+      position: absolute;
+      left: 18px;
+      top: 108px;
+      background: #E05A47;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 900;
+      padding: 8px 14px;
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(224, 90, 71, 0.35);
+    }
+
+    .sheet {
+      flex: 1;
+      padding: 18px 22px 20px;
+      background: #F4F6F5;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .fare-card {
+      background: #FFFFFF;
+      border: 2.5px solid #E05A47;
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(15, 45, 55, 0.08);
+    }
+    .fare-lbl { font-size: 20px; font-weight: 800; color: #0F2D37; }
+    .fare-sub { font-size: 15px; font-weight: 700; color: #4A6570; margin-top: 2px; }
+    .fare-right { text-align: right; }
+    .fare-usd { font-size: 32px; font-weight: 900; color: #E05A47; line-height: 1.05; }
+    .fare-bs { font-size: 20px; font-weight: 800; color: #0F2D37; margin-top: 2px; }
+    .fare-sug { font-size: 13px; font-weight: 700; color: #4A6570; margin-top: 3px; }
+
+    .mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .mode-btn {
+      padding: 13px 12px;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      border: 2px solid #D8E2E0;
+      background: #FFFFFF;
+      color: #0F2D37;
+    }
+    .mode-btn.active {
+      background: #E05A47;
+      border-color: #E05A47;
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(224, 90, 71, 0.28);
+    }
+
+    .offer-box {
+      background: #FFFFFF;
+      border: 2px solid #FBBF24;
+      border-radius: 18px;
+      padding: 13px 16px;
+    }
+    .offer-lbl { font-size: 15px; font-weight: 700; color: #4A6570; margin-bottom: 6px; }
+    .offer-input {
+      background: #EAEFEE;
+      border: 2px solid #0F2D37;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 26px;
+      font-weight: 900;
+      color: #0F2D37;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bcv-pill {
+      font-size: 15px;
+      font-weight: 900;
+      background: #FBBF24;
+      color: #08171D;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .pay-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .pay-card {
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 2px solid #D8E2E0;
+      background: #FFFFFF;
+      color: #0F2D37;
+    }
+    .pay-card.sel {
+      background: #0F2D37;
+      border-color: #FBBF24;
+      color: #F4F6F5;
+    }
+    .pay-card strong { font-size: 16px; font-weight: 800; display: block; }
+    .pay-card small { font-size: 13px; font-weight: 600; opacity: 0.85; }
+
+    .cta-btn {
+      margin-top: auto;
+      background: #E05A47;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 18px 20px;
+      font-size: 23px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(224, 90, 71, 0.34);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2_proponer" data-width="1080" data-height="1920">
+    <canvas id="s2-3d" width="1080" height="1920"></canvas>
+
+    <div class="hdr">
+      <div class="kicker">TÚ DECIDES LA TARIFA</div>
+      <div class="title">Oferta y tasa <span>BCV en vivo</span></div>
+    </div>
+
+    <div class="stage-3d">
+      <div class="phone" id="s2-phone">
+        <div class="map-top">
+          <div class="map-grid"></div>
+          <svg class="map-route-svg" viewBox="0 0 520 250">
+            <path d="M 90 190 Q 210 175 260 110 T 435 55" fill="none" stroke="#E05A47" stroke-width="8" stroke-linecap="round" />
+            <circle cx="90" cy="190" r="12" fill="#2563EB" stroke="#FFFFFF" stroke-width="4" />
+            <circle cx="435" cy="55" r="12" fill="#E05A47" stroke="#FFFFFF" stroke-width="4" />
+          </svg>
+          <div class="dur-pill">2.4 km · 7 min</div>
+          <div class="map-chip dest">
+            <small>Destino</small>
+            <strong>Centro de Caripito</strong>
+          </div>
+          <div class="map-chip orig">
+            <small>Origen</small>
+            <strong>Tu ubicación actual</strong>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="fare-card" id="s2-fare-card">
+            <div>
+              <div class="fare-lbl">Tarifa del viaje</div>
+              <div class="fare-sub">2.4 km · 7 min</div>
+            </div>
+            <div class="fare-right">
+              <div class="fare-usd" id="s2-usd-a">$2,00</div>
+              <div class="fare-bs" id="s2-bs-a">Bs. 125,00</div>
+              <div class="fare-sug">Sugerido: $2,00 · Mín: $1,00</div>
+            </div>
+          </div>
+
+          <div class="mode-row">
+            <div class="mode-btn" id="s2-btn-std">Tarifa normal</div>
+            <div class="mode-btn active" id="s2-btn-prop">Proponer oferta</div>
+          </div>
+
+          <div class="offer-box" id="s2-offer-box">
+            <div class="offer-lbl">Tu oferta en USD (calculado a tasa BCV)</div>
+            <div class="offer-input">
+              <span id="s2-typed-usd">$2.00</span>
+              <span class="bcv-pill" id="s2-live-bcv">BCV en vivo</span>
+            </div>
+          </div>
+
+          <div class="pay-row">
+            <div class="pay-card sel">
+              <strong>📱 Pago Móvil</strong>
+              <small>Directo al conductor</small>
+            </div>
+            <div class="pay-card">
+              <strong>💵 Efectivo</strong>
+              <small>Pago directo al llegar</small>
+            </div>
+          </div>
+
+          <div class="cta-btn" id="s2-cta">Enviar oferta ($2.00)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/route3d.js"></script>
+  <script>
+    if (window.ENRUTA_ROUTE3D) {
+      window.ENRUTA_ROUTE3D("s2-3d", { bg: "#F4F6F5", lightMode: true, horizonY: 0.54, camSpeed: 6.5, parallaxLogo: false });
+    }
+
+    const usdEl = document.getElementById("s2-usd-a");
+    const bsEl = document.getElementById("s2-bs-a");
+    const typedEl = document.getElementById("s2-typed-usd");
+    const ctaEl = document.getElementById("s2-cta");
+
+    const state = { val: 2.0 };
+    function syncFare() {
+      const v = state.val;
+      const usdComma = "$" + v.toFixed(2).replace(".", ",");
+      const usdDot = "$" + v.toFixed(2);
+      const bs = "Bs. " + (v * 62.5).toFixed(2).replace(".", ",");
+      usdEl.textContent = usdComma;
+      bsEl.textContent = bs;
+      typedEl.textContent = usdDot;
+      ctaEl.textContent = "Enviar oferta (" + usdDot + ")";
+    }
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s2-phone", { y: 40, rotateY: -6, opacity: 0.92 }, { y: 0, rotateY: -3, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.00)
+      .fromTo("#s2-btn-prop", { scale: 0.94 }, { scale: 1.04, duration: 0.25, ease: "power2.out" }, 0.85)
+      .to("#s2-btn-prop", { scale: 1.0, duration: 0.22, ease: "power2.inOut" }, 1.12)
+      .to(state, {
+        val: 2.50,
+        duration: 1.65,
+        ease: "power2.inOut",
+        onUpdate: syncFare
+      }, 1.55)
+      .fromTo("#s2-fare-card", { scale: 1.0 }, { scale: 1.03, duration: 0.35, ease: "power2.out" }, 3.25)
+      .to("#s2-fare-card", { scale: 1.0, duration: 0.35, ease: "power2.inOut" }, 3.65)
+      .to("#s2-phone", { rotateY: 2, duration: 1.80, ease: "sine.inOut" }, 3.20)
+      .to("#s2-cta", { scale: 0.95, duration: 0.16, ease: "power2.in" }, 4.65)
+      .to("#s2-cta", { scale: 1.04, duration: 0.24, ease: "back.out(1.6)" }, 4.82);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s2_proponer"] = tl;
+  </script>
+</template>
