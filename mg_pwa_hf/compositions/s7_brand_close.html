@@ -114,14 +114,14 @@
         <div id="s7-cta">ENTRA AL LINK</div>
       </div>
 
-      <div id="s7-link-line">@enruta58 · enrutadeli · <span>enruta-pb2w.onrender.com</span></div>
+      <div id="s7-link-line">TikTok: <span>@enruta58</span> · Respaldo: enrutadeli · <span>enruta-pb2w.onrender.com</span></div>
     </div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Seamless handoff from s6 centered logo.png -> slides slightly up & reveals brand close (solo estilo.mp4 #09)
+    // Seamless handoff from s6 centered logo.png -> glides up & reveals brand close
     gsap.set("#s7-logo-wrap", { y: 240, scale: 1.0 });
     gsap.set("#s7-h1, #s7-h2", { y: 40, opacity: 0 });
     gsap.set("#s7-cta-wrap", { y: 30, scale: 0.92, opacity: 0 });
@@ -129,24 +129,20 @@
     gsap.set("#s7-link-line", { y: 20, opacity: 0 });
     gsap.set("#s7-arc-tl, #s7-arc-br", { scale: 0.78, opacity: 0 });
 
-    // 19.50 - 25.90s global (6.40s)
-    tl.to("#s7-logo-wrap", { y: 0, scale: 0.92, duration: 0.50, ease: "power3.inOut" }, 0.04)
-      .to("#s7-h1", { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.40)
-      .to("#s7-h2", { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.56)
-      .to("#s7-cta-wrap", { y: 0, scale: 1.0, opacity: 1, duration: 0.40, ease: "back.out(1.4)" }, 0.76)
-      .to("#s7-link-line", { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 0.96)
-      .to("#s7-arc-tl, #s7-arc-br", { scale: 1.0, opacity: 1, duration: 0.60, ease: "power2.out" }, 0.88)
+    // 30.00 - 33.20s global (3.20s)
+    tl.to("#s7-logo-wrap", { y: 0, scale: 0.94, duration: 0.65, ease: "power2.inOut" }, 0.04)
+      .to("#s7-h1", { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" }, 0.48)
+      .to("#s7-h2", { y: 0, opacity: 1, duration: 0.46, ease: "power3.out" }, 0.68)
+      .to("#s7-cta-wrap", { y: 0, scale: 1.0, opacity: 1, duration: 0.50, ease: "power3.out" }, 0.92)
+      .to("#s7-link-line", { y: 0, opacity: 1, duration: 0.44, ease: "power2.out" }, 1.15)
+      .to("#s7-arc-tl, #s7-arc-br", { scale: 1.0, opacity: 1, duration: 0.72, ease: "power2.out" }, 1.02)
 
-      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.85, duration: 0.34, ease: "power2.out" }, 1.45)
-      .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.40, ease: "power2.in" }, 1.79)
-      .to("#s7-cta", { scale: 1.05, duration: 0.28, ease: "power2.out" }, 2.40)
-      .to("#s7-cta", { scale: 1.00, duration: 0.32, ease: "power2.inOut" }, 2.68)
-      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.85, duration: 0.34, ease: "power2.out" }, 3.45)
-      .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.40, ease: "power2.in" }, 3.79)
-      .to("#s7-cta", { scale: 1.05, duration: 0.28, ease: "power2.out" }, 4.55)
-      .to("#s7-cta", { scale: 1.00, duration: 0.32, ease: "power2.inOut" }, 4.83)
-      .to("#s7-arc-tl", { rotation: 24, scale: 1.06, duration: 4.80, ease: "sine.inOut" }, 1.40)
-      .to("#s7-arc-br", { rotation: -24, scale: 1.06, duration: 4.80, ease: "sine.inOut" }, 1.40);
+      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.85, duration: 0.42, ease: "power2.out" }, 1.65)
+      .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.48, ease: "power2.in" }, 2.08)
+      .to("#s7-cta", { scale: 1.05, duration: 0.36, ease: "power2.out" }, 2.35)
+      .to("#s7-cta", { scale: 1.00, duration: 0.40, ease: "power2.inOut" }, 2.72)
+      .to("#s7-arc-tl", { rotation: 18, scale: 1.05, duration: 2.10, ease: "sine.inOut" }, 1.05)
+      .to("#s7-arc-br", { rotation: -18, scale: 1.05, duration: 2.10, ease: "sine.inOut" }, 1.05);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s7_brand_close"] = tl;

@@ -50,7 +50,6 @@
       object-fit: contain;
       display: block;
     }
-    /* Pendulum drop-line + dot from solo estilo 1.mp4 */
     #s1-pendulum {
       position: absolute;
       top: 0;
@@ -77,8 +76,8 @@
       position: absolute;
       top: 325px;
       left: 50%;
-      margin-left: -290px;
-      width: 580px;
+      margin-left: -305px;
+      width: 610px;
       text-align: center;
       padding: 12px 24px;
       border-radius: 999px;
@@ -91,7 +90,6 @@
       text-transform: uppercase;
       z-index: 15;
     }
-    /* 3-row stacked kinetic opening inspired by solo estilo 1.mp4 (HEY x3) */
     #s1-stack {
       position: absolute;
       left: 48px;
@@ -137,8 +135,8 @@
     }
     .w-3 span {
       display: inline-block;
-      margin-top: 12px;
-      padding: 8px 28px;
+      margin-top: 14px;
+      padding: 10px 30px;
       border-radius: 24px;
       background: #E05A47;
       color: #F4F6F5;
@@ -167,14 +165,14 @@
       <div class="tag-badge">
         <img src="assets/logo_mark.png" alt="ENRUTA" />
       </div>
-      <span>@enruta58 · Caripito</span>
+      <span>@enruta58 · Venezuela</span>
     </div>
 
     <div id="s1-pendulum">
       <div id="s1-pendulum-dot"></div>
     </div>
 
-    <div id="s1-pill" class="loc-pill">CARIPITO · MOTORIZADOS Y CLIENTES</div>
+    <div id="s1-pill" class="loc-pill">VENEZUELA · MOTORIZADOS Y CLIENTES</div>
 
     <div id="s1-stack">
       <div class="stack-row dim" id="s1-r1">CARRERAS</div>
@@ -186,33 +184,33 @@
     <div id="s1-w2" class="center-word w-2">¿SIN <span>MARGEN?</span></div>
 
     <div id="s1-b3" class="bg-layer"></div>
-    <div id="s1-w3" class="center-word w-3">¿O ENTREGAS?<br /><span>EN CARIPITO</span></div>
+    <div id="s1-w3" class="center-word w-3">¿O ENTREGAS?<br /><span>EN VENEZUELA</span></div>
     <div id="s1-peek" class="peek-edge"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // 0.00 - 0.37s: Pendulum drop + 3-row kinetic stack with vertical motion-blur snap (solo estilo 1.mp4)
-    tl.fromTo("#s1-pendulum", { scaleY: 0.1 }, { scaleY: 1.0, duration: 0.22, ease: "power3.out" }, 0.00)
-      .fromTo("#s1-r2", { scaleY: 1.45, y: -80, filter: "blur(10px)" }, { scaleY: 1.0, y: 0, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 0.00)
-      .fromTo("#s1-r1", { y: 40, opacity: 0 }, { y: 0, opacity: 0.28, duration: 0.18, ease: "power3.out" }, 0.10)
-      .fromTo("#s1-r3", { y: -40, opacity: 0 }, { y: 0, opacity: 0.28, duration: 0.18, ease: "power3.out" }, 0.12)
+    // 0.00 - 0.95s: Smooth pendulum drop + 3-row kinetic CARRERAS
+    tl.fromTo("#s1-pendulum", { scaleY: 0.1 }, { scaleY: 1.0, duration: 0.38, ease: "power2.out" }, 0.00)
+      .fromTo("#s1-r2", { scaleY: 1.32, y: -60, filter: "blur(6px)" }, { scaleY: 1.0, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 0.00)
+      .fromTo("#s1-r1", { y: 36, opacity: 0 }, { y: 0, opacity: 0.28, duration: 0.32, ease: "power2.out" }, 0.16)
+      .fromTo("#s1-r3", { y: -36, opacity: 0 }, { y: 0, opacity: 0.28, duration: 0.32, ease: "power2.out" }, 0.20)
 
-    // 0.37 - 1.00s: Swipe to Blanco Hueso (#F4F6F5) + vertical motion-blurred CARRERAS exit
-      .to("#s1-stack", { y: -60, filter: "blur(8px)", opacity: 0, duration: 0.14, ease: "power2.in" }, 0.32)
-      .fromTo("#s1-b2", { xPercent: 100, opacity: 1 }, { xPercent: 0, opacity: 1, duration: 0.16, ease: "power4.out" }, 0.37)
-      .set("#s1-pill", { opacity: 0 }, 0.38)
-      .to("#s1-top", { color: "#0F2D37", duration: 0.10 }, 0.38)
-      .to("#s1-pendulum", { height: 390, duration: 0.24, ease: "power3.out" }, 0.38)
-      .fromTo("#s1-w2", { x: 260, opacity: 0, filter: "blur(6px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 0.39)
+    // 0.95 - 1.90s: Smooth ease-out swipe to Blanco Hueso (#F4F6F5)
+      .to("#s1-stack", { y: -50, filter: "blur(6px)", opacity: 0, duration: 0.28, ease: "power2.in" }, 0.72)
+      .fromTo("#s1-b2", { xPercent: 100, opacity: 1 }, { xPercent: 0, opacity: 1, duration: 0.30, ease: "power3.out" }, 0.88)
+      .set("#s1-pill", { opacity: 0 }, 0.92)
+      .to("#s1-top", { color: "#0F2D37", duration: 0.18 }, 0.92)
+      .to("#s1-pendulum", { height: 390, duration: 0.38, ease: "power2.out" }, 0.92)
+      .fromTo("#s1-w2", { x: 200, opacity: 0, filter: "blur(4px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "power3.out" }, 0.95)
 
-    // 1.00 - 1.70s: Vertical oval iris wipe (#0F2D37) from solo estilo 1.mp4 + phone anticipation
-      .to("#s1-pendulum", { scaleY: 0, opacity: 0, duration: 0.12, ease: "power2.in" }, 0.96)
-      .to("#s1-b3", { clipPath: "ellipse(120% 130% at 50% 48%)", duration: 0.24, ease: "power3.inOut" }, 0.98)
-      .set("#s1-w2", { opacity: 0 }, 1.05)
-      .to("#s1-top", { color: "#FBBF24", duration: 0.10 }, 1.02)
-      .fromTo("#s1-w3", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1.0, duration: 0.24, ease: "power4.out" }, 1.04)
-      .fromTo("#s1-peek", { opacity: 0, y: 120 }, { opacity: 1, y: 16, duration: 0.34, ease: "power3.out" }, 1.35);
+    // 1.90 - 3.10s: Smooth vertical oval iris wipe (#0F2D37) -> EN VENEZUELA + phone anticipation
+      .to("#s1-pendulum", { scaleY: 0, opacity: 0, duration: 0.20, ease: "power2.in" }, 1.80)
+      .to("#s1-b3", { clipPath: "ellipse(120% 130% at 50% 48%)", duration: 0.40, ease: "power2.inOut" }, 1.86)
+      .set("#s1-w2", { opacity: 0 }, 2.00)
+      .to("#s1-top", { color: "#FBBF24", duration: 0.18 }, 1.94)
+      .fromTo("#s1-w3", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1.0, duration: 0.42, ease: "power3.out" }, 1.98)
+      .fromTo("#s1-peek", { opacity: 0, y: 120 }, { opacity: 1, y: 16, duration: 0.52, ease: "power2.out" }, 2.46);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s1_hook"] = tl;

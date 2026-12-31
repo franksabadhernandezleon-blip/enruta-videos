@@ -212,18 +212,19 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s2-phone", { y: 920, scale: 0.94 }, { y: 0, scale: 1.0, duration: 0.50, ease: "power3.out" }, 0.00);
-    tl.to("#s2-prev", { opacity: 0, duration: 0.22 }, 0.14);
+    // 3.10 - 6.70s global (3.60s): Comfortable phone reveal + parallax read
+    tl.fromTo("#s2-phone", { y: 920, scale: 0.94 }, { y: 0, scale: 1.0, duration: 0.72, ease: "power3.out" }, 0.00);
+    tl.to("#s2-prev", { opacity: 0, duration: 0.34, ease: "power2.out" }, 0.20);
 
-    tl.fromTo("#s2-title", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.30, ease: "power4.out" }, 0.42);
-    tl.fromTo("#s2-pmoto", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.40, ease: "power3.out" }, 0.55);
-    tl.fromTo("#s2-ppkg", { opacity: 0, x: -90 }, { opacity: 1, x: 0, duration: 0.40, ease: "power3.out" }, 0.65);
+    tl.fromTo("#s2-title", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.44, ease: "power3.out" }, 0.56);
+    tl.fromTo("#s2-pmoto", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.56, ease: "power3.out" }, 0.74);
+    tl.fromTo("#s2-ppkg", { opacity: 0, x: -90 }, { opacity: 1, x: 0, duration: 0.56, ease: "power3.out" }, 0.88);
 
-    tl.fromTo(["#s2-sp1", "#s2-sp2", "#s2-sp3"], { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1.15, duration: 0.45, stagger: 0.08, ease: "power3.out" }, 1.25);
-    tl.to("#s2-pmoto", { x: -10, y: -14, duration: 0.85, ease: "power2.out" }, 1.40);
-    tl.to("#s2-ppkg", { x: 10, y: -12, duration: 0.85, ease: "power2.out" }, 1.40);
+    tl.fromTo(["#s2-sp1", "#s2-sp2", "#s2-sp3"], { opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1.12, duration: 0.62, stagger: 0.12, ease: "power2.out" }, 1.48);
+    tl.to("#s2-pmoto", { x: -12, y: -14, duration: 1.25, ease: "sine.inOut" }, 1.65);
+    tl.to("#s2-ppkg", { x: 12, y: -12, duration: 1.25, ease: "sine.inOut" }, 1.65);
 
-    tl.to("#s2-stage", { y: -18, scale: 0.98, duration: 0.45, ease: "power2.in" }, 2.52);
+    tl.to("#s2-stage", { y: -16, scale: 0.985, duration: 0.60, ease: "power2.inOut" }, 2.95);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s2_radar"] = tl;

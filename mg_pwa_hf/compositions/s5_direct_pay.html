@@ -197,14 +197,15 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s5-wipe", { xPercent: -100 }, { xPercent: 0, duration: 0.22, ease: "power4.out" }, 0.00);
-    tl.fromTo("#s5-curve", { x: 360, opacity: 0 }, { x: 0, opacity: 1, duration: 0.30, ease: "power3.out" }, 0.20);
-    tl.fromTo("#s5-phone", { x: 280, rotateZ: 9, opacity: 0 }, { x: 0, rotateZ: 5, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.22);
-    tl.fromTo("#s5-cobra", { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.26);
+    // 20.80 - 25.20s global (4.40s): Smooth direct-payment wipe & comfortable read pause
+    tl.fromTo("#s5-wipe", { xPercent: -100 }, { xPercent: 0, duration: 0.42, ease: "power3.out" }, 0.00);
+    tl.fromTo("#s5-curve", { x: 360, opacity: 0 }, { x: 0, opacity: 1, duration: 0.56, ease: "power2.out" }, 0.34);
+    tl.fromTo("#s5-phone", { x: 280, rotateZ: 9, opacity: 0 }, { x: 0, rotateZ: 4, opacity: 1, duration: 0.64, ease: "power3.out" }, 0.38);
+    tl.fromTo("#s5-cobra", { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46, ease: "power3.out" }, 0.46);
 
-    tl.fromTo("#s5-peajes", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.48);
-    tl.fromTo("#s5-sub", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 0.66);
-    tl.to("#s5-phone", { scale: 1.03, rotateZ: 3, duration: 0.36, ease: "power2.inOut" }, 1.00);
+    tl.fromTo("#s5-peajes", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46, ease: "power3.out" }, 0.84);
+    tl.fromTo("#s5-sub", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: "power2.out" }, 1.18);
+    tl.to("#s5-phone", { scale: 1.03, rotateZ: 2.5, duration: 2.20, ease: "sine.inOut" }, 1.85);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s5_direct_pay"] = tl;

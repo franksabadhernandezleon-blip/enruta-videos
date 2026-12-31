@@ -16,7 +16,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 0 72px 260px;
+      padding: 0 72px 380px;
       text-align: center;
     }
     #s6-p1 { background: #E05A47; z-index: 10; }
@@ -145,22 +145,22 @@
     gsap.set("#s6-contract", { clipPath: "ellipse(0% 0% at 50% 42%)" });
     gsap.set("#s6-logo", { scale: 1.24, opacity: 0 });
 
-    // 17.60 - 19.50s (1.90s): Action cuts + solo estilo 1.mp4 vertical stack + oval iris morph into clean logo.png
-    tl.to("#s6-w1", { y: 0, scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 0.02)
-      .to("#s6-st1, #s6-sb1", { y: 0, opacity: 1, duration: 0.16, ease: "power3.out" }, 0.08)
+    // 25.20 - 30.00s global (4.80s): Comfortable action beats + COBRA stack + smooth oval iris morph into logo.png
+    tl.to("#s6-w1", { y: 0, scale: 1.0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.04)
+      .to("#s6-st1, #s6-sb1", { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 0.16)
 
-      .to("#s6-p2", { y: 0, duration: 0.16, ease: "power4.out" }, 0.50)
-      .to("#s6-w2", { y: 0, scale: 1.0, opacity: 1, duration: 0.16, ease: "power4.out" }, 0.54)
-      .to("#s6-st2, #s6-sb2", { y: 0, opacity: 1, duration: 0.16, ease: "power3.out" }, 0.60)
+      .to("#s6-p2", { y: 0, duration: 0.36, ease: "power3.out" }, 1.32)
+      .to("#s6-w2", { y: 0, scale: 1.0, opacity: 1, duration: 0.34, ease: "power3.out" }, 1.44)
+      .to("#s6-st2, #s6-sb2", { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 1.56)
 
-      .to("#s6-p3", { opacity: 1, duration: 0.06, ease: "none" }, 0.94)
-      .to(".s6-stack-item", { y: 0, opacity: 1, duration: 0.14, stagger: 0.03, ease: "power3.out" }, 0.96)
-      .to("#s6-st3, #s6-sb3", { y: 0, opacity: 1, duration: 0.14, ease: "power3.out" }, 1.02)
+      .to("#s6-p3", { opacity: 1, duration: 0.22, ease: "power2.out" }, 2.66)
+      .to(".s6-stack-item", { y: 0, opacity: 1, duration: 0.30, stagger: 0.05, ease: "power3.out" }, 2.74)
+      .to("#s6-st3, #s6-sb3", { y: 0, opacity: 1, duration: 0.30, ease: "power2.out" }, 2.86)
 
-      // Reverse vertical oval iris to Blanco Hueso (#F4F6F5) + vertical motion-blur exit on COBRA stack
-      .to("#s6-stack-wrap", { y: -70, filter: "blur(8px)", opacity: 0, duration: 0.18, ease: "power2.in" }, 1.44)
-      .to("#s6-contract", { clipPath: "ellipse(125% 130% at 50% 42%)", duration: 0.28, ease: "power3.inOut" }, 1.46)
-      .to("#s6-logo", { scale: 1.0, opacity: 1, duration: 0.24, ease: "back.out(1.2)" }, 1.58);
+      // Smooth vertical oval iris to Blanco Hueso (#F4F6F5) + logo.png (zero yellow halo)
+      .to("#s6-stack-wrap", { y: -60, filter: "blur(6px)", opacity: 0, duration: 0.30, ease: "power2.in" }, 3.96)
+      .to("#s6-contract", { clipPath: "ellipse(125% 130% at 50% 42%)", duration: 0.52, ease: "power2.inOut" }, 4.02)
+      .to("#s6-logo", { scale: 1.0, opacity: 1, duration: 0.42, ease: "power3.out" }, 4.24);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s6_rhythm_cuts"] = tl;
