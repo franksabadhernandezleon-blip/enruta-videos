@@ -2,276 +2,245 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     #root {
-      width: 1080px;
-      height: 1920px;
-      position: relative;
-      overflow: hidden;
-      background: #0F2D37;
-      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
-    }
-    .s4-grid {
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(rgba(244, 246, 245, 0.05) 2px, transparent 2px),
-        linear-gradient(90deg, rgba(244, 246, 245, 0.05) 2px, transparent 2px);
-      background-size: 90px 90px;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+      overflow: hidden;
+      background: #0F2D37;
     }
-    .s4-wave-top {
+    #s4-3d {
       position: absolute;
-      top: -40px;
-      left: -60px;
-      width: 1200px;
-      height: 390px;
-      background: #F4F6F5;
-      border-bottom-left-radius: 540px 130px;
-      border-bottom-right-radius: 540px 130px;
-      box-shadow: 0 22px 50px rgba(8, 23, 29, 0.35);
-      z-index: 25;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 1;
+    }
+    /* Phase A (29:00-31:50): Centered Aceptar pedido button card before morphing */
+    #s4-pre {
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding-top: 38px;
+      padding: 0 72px 260px;
+      text-align: center;
+      z-index: 10;
+    }
+    .pre-kicker {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #FBBF24;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .pre-title {
+      font-size: 66px;
+      font-weight: 900;
+      color: #F4F6F5;
+      letter-spacing: -2px;
+      line-height: 1.04;
+      margin-bottom: 42px;
+    }
+    #s4-btn-morph-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s4-tap-ring {
+      position: absolute;
+      inset: -14px;
+      border-radius: 999px;
+      border: 5px solid #FBBF24;
+      opacity: 0;
+    }
+    #s4-accept-btn {
+      width: 480px;
+      height: 120px;
+      border-radius: 999px;
+      background: #E05A47;
+      color: #F4F6F5;
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 24px 52px rgba(8, 23, 29, 0.55);
+    }
+    /* Expanding morph fill -> reveals active route UI */
+    #s4-morph-shell {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 480px;
+      height: 120px;
+      margin-left: -240px;
+      margin-top: -60px;
+      border-radius: 999px;
+      background: #E05A47;
+      opacity: 0;
+      z-index: 16;
+    }
+    #s4-ui-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      opacity: 0;
+    }
+    .ui-hdr {
+      position: absolute;
+      top: 56px;
+      left: 52px;
+      right: 52px;
       text-align: center;
     }
-    .s4-kicker {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 5px;
-      color: #E05A47;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .s4-title {
-      font-size: 70px;
+    .ui-kicker {
+      font-size: 24px;
       font-weight: 900;
-      line-height: 1.02;
-      color: #0F2D37;
-      letter-spacing: -2px;
+      letter-spacing: 4px;
+      color: #FBBF24;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
-    .s4-title span { color: #E05A47; }
-    .s4-bottom-bar {
+    .ui-title {
+      font-size: 56px;
+      font-weight: 900;
+      color: #F4F6F5;
+      letter-spacing: -1.5px;
+    }
+    .ui-title span { color: #E05A47; }
+
+    .ui-phone {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 410px;
-      background: linear-gradient(180deg, #E05A47 0%, #C44634 100%);
-      border-top-left-radius: 84px;
-      border-top-right-radius: 84px;
-      z-index: 12;
-      box-shadow: 0 -18px 50px rgba(8, 23, 29, 0.35);
-    }
-    .s4-fan {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 380px;
-      height: 750px;
-      z-index: 20;
-    }
-    .s4-card {
-      position: absolute;
-      top: 20px;
-      width: 390px;
-      height: 710px;
-      border-radius: 40px;
-      background: #08171D;
-      padding: 10px;
-      box-shadow: 0 32px 68px rgba(8, 23, 29, 0.62);
-      border: 3px solid rgba(244, 246, 245, 0.16);
-      overflow: hidden;
-    }
-    #s4-c1 { left: 48px; z-index: 18; }
-    #s4-c3 { right: 48px; z-index: 18; }
-    #s4-c2 {
-      left: 315px;
-      top: 0;
+      left: 50%;
+      top: 190px;
       width: 450px;
-      height: 740px;
-      z-index: 24;
-      border: 4px solid #FBBF24;
-      box-shadow: 0 38px 80px rgba(8, 23, 29, 0.72), 0 0 36px rgba(251, 191, 36, 0.28);
-    }
-    .s4-screen {
-      width: 100%;
-      height: 100%;
-      border-radius: 30px;
+      height: 900px;
+      margin-left: -225px;
+      border-radius: 44px;
+      border: 10px solid #08171D;
+      background: #08171D;
+      box-shadow: 0 34px 74px rgba(0, 0, 0, 0.58);
       overflow: hidden;
-      position: relative;
-      background: #0B1F2A;
+      z-index: 22;
     }
-    .s4-screen img {
+    .ui-phone img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
       display: block;
     }
-    .s4-tag-top {
+    .ui-side-shot {
       position: absolute;
-      top: 18px;
-      left: 18px;
-      background: rgba(15, 45, 55, 0.92);
-      color: #F4F6F5;
-      font-size: 20px;
-      font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 2px solid rgba(244, 246, 245, 0.24);
-      letter-spacing: 0.6px;
-    }
-    .s4-bid-float {
-      position: absolute;
-      left: 20px;
-      right: 20px;
-      bottom: 22px;
-      background: rgba(8, 23, 29, 0.95);
-      border: 3px solid #FBBF24;
+      right: 24px;
+      top: 320px;
+      width: 240px;
+      height: 490px;
       border-radius: 26px;
-      padding: 16px 18px;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+      border: 4px solid #FBBF24;
+      background: #08171D;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.48);
+      overflow: hidden;
+      z-index: 18;
+      opacity: 0;
     }
-    .s4-bid-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
+    .ui-side-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
-    .s4-bid-label {
-      font-size: 20px;
-      font-weight: 800;
-      color: #FBBF24;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    .s4-bid-bcv {
-      font-size: 18px;
-      font-weight: 700;
-      color: #F4F6F5;
-      background: rgba(224, 90, 71, 0.25);
-      border: 1.5px solid #E05A47;
-      border-radius: 999px;
-      padding: 4px 10px;
-    }
-    .s4-bid-chips {
-      display: flex;
-      gap: 10px;
-      justify-content: space-between;
-    }
-    .s4-chip {
-      flex: 1;
-      text-align: center;
-      font-size: 24px;
-      font-weight: 900;
-      padding: 11px 6px;
-      border-radius: 14px;
-      background: #0F2D37;
-      color: #F4F6F5;
-      border: 2px solid rgba(244, 246, 245, 0.18);
-    }
-    .s4-chip.active {
-      background: #FBBF24;
-      color: #08171D;
-      border-color: #F4F6F5;
-    }
-    .s4-note {
+    /* Route callouts (Origen, Destino, Distancia) */
+    .callout {
       position: absolute;
-      left: 110px;
-      right: 110px;
-      bottom: 62px;
-      z-index: 26;
-      text-align: center;
-      font-size: 28px;
-      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 18px;
+      background: rgba(8, 23, 29, 0.96);
+      border: 3px solid #FBBF24;
       color: #F4F6F5;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      background: rgba(15, 45, 55, 0.92);
-      border: 2px solid #FBBF24;
-      padding: 14px 24px;
-      border-radius: 999px;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+      z-index: 26;
+      opacity: 0;
     }
+    .c-origen { left: 38px; top: 430px; border-color: #FBBF24; }
+    .c-origen span { color: #FBBF24; display: block; font-size: 16px; letter-spacing: 2px; }
+    .c-destino { right: 38px; top: 240px; border-color: #E05A47; }
+    .c-destino span { color: #E05A47; display: block; font-size: 16px; letter-spacing: 2px; }
+    .c-dist { left: 38px; top: 615px; border-color: #F4F6F5; }
+    .c-dist span { color: #FBBF24; display: block; font-size: 16px; letter-spacing: 2px; }
   </style>
 
   <div id="root" data-composition-id="s4_fan_bid" data-width="1080" data-height="1920">
-    <canvas id="s4-3d" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;z-index:1;"></canvas>
+    <canvas id="s4-3d" width="1080" height="1920"></canvas>
 
-    <div class="s4-wave-top" id="s4-wave">
-      <div class="s4-kicker">TU TARIFA · TASA BCV</div>
-      <div class="s4-title">Contraoferta <span>al toque</span></div>
-    </div>
-
-    <div class="s4-bottom-bar" id="s4-bottom"></div>
-
-    <div class="s4-fan" id="s4-fan">
-      <div class="s4-card" id="s4-c1">
-        <div class="s4-screen">
-          <img src="assets/shots/account.png" alt="Mi Cuenta ENRUTA" />
-          <div class="s4-tag-top">REGISTRO MOTORIZADO</div>
-        </div>
-      </div>
-
-      <div class="s4-card" id="s4-c3">
-        <div class="s4-screen">
-          <img src="assets/shots/rider_modal.png" alt="Solicitud Motorizado ENRUTA" />
-          <div class="s4-tag-top">ACTIVA TU CUENTA</div>
-        </div>
-      </div>
-
-      <div class="s4-card" id="s4-c2">
-        <div class="s4-screen">
-          <img src="assets/shots/radar_active.png" alt="Radar Activo ENRUTA" />
-          <div class="s4-tag-top">RADAR EN VIVO</div>
-          <div class="s4-bid-float" id="s4-bid-box">
-            <div class="s4-bid-row">
-              <span class="s4-bid-label">Contraofertar</span>
-              <span class="s4-bid-bcv">BCV · Directo</span>
-            </div>
-            <div class="s4-bid-chips">
-              <div class="s4-chip">+$0.50</div>
-              <div class="s4-chip active" id="s4-chip-mid">+$1.00</div>
-              <div class="s4-chip">+$2.00</div>
-            </div>
-          </div>
-        </div>
+    <!-- Phase A: Aceptar pedido button -->
+    <div id="s4-pre">
+      <div class="pre-kicker">UN SOLO TOQUE</div>
+      <div class="pre-title">El botón se vuelve ruta</div>
+      <div id="s4-btn-morph-wrap">
+        <div id="s4-tap-ring"></div>
+        <div id="s4-accept-btn">Aceptar pedido</div>
       </div>
     </div>
 
-    <div class="s4-note" id="s4-note">ENTRA POR EL LINK · SIN TIENDAS</div>
+    <!-- Morph shell expanding from button into interface -->
+    <div id="s4-morph-shell"></div>
+
+    <!-- Phase B: Active route UI with real screenshots & callouts -->
+    <div id="s4-ui-stage">
+      <div class="ui-hdr">
+        <div class="ui-kicker">RUTA ACTIVA · SIN RODEOS</div>
+        <div class="ui-title">Origen, destino y <span>distancia</span></div>
+      </div>
+
+      <div class="ui-side-shot" id="s4-side">
+        <img src="assets/shots/rider_modal.png" alt="Activación motorizado ENRUTA" />
+      </div>
+
+      <div class="ui-phone" id="s4-phone">
+        <img src="assets/shots/radar_active.png" alt="Ruta activa origen destino distancia ENRUTA" />
+      </div>
+
+      <div class="callout c-origen" id="s4-co"><span>ORIGEN · PUNTO A</span>Recogida confirmada</div>
+      <div class="callout c-destino" id="s4-cd"><span>DESTINO · PUNTO B</span>Entrega directa</div>
+      <div class="callout c-dist" id="s4-ckm"><span>DISTANCIA REAL</span>2.8 km · Sin rodeos</div>
+    </div>
   </div>
 
   <script src="assets/route3d.js"></script>
   <script>
     if (window.ENRUTA_ROUTE3D) {
-      window.ENRUTA_ROUTE3D("s4-3d", { horizonY: 0.50, camSpeed: 6.5, logoAlpha: 0.08 });
+      window.ENRUTA_ROUTE3D("s4-3d", { horizonY: 0.54, camSpeed: 7.5, logoAlpha: 0.11 });
     }
 
     const tl = gsap.timeline({ paused: true });
 
-    // Frame 0 already shows center card & top wave cleanly (no empty seam)
-    gsap.set("#s4-wave", { y: -120, opacity: 1 });
-    gsap.set("#s4-bottom", { y: 180, opacity: 1 });
-    gsap.set("#s4-c1", { x: 180, y: 60, rotation: 0, scale: 0.86, opacity: 0.6 });
-    gsap.set("#s4-c3", { x: -180, y: 60, rotation: 0, scale: 0.86, opacity: 0.6 });
-    gsap.set("#s4-c2", { scale: 1.04, y: 20, opacity: 1 });
-    gsap.set("#s4-bid-box", { y: 24, opacity: 0, scale: 0.94 });
-    gsap.set("#s4-note", { y: 24, opacity: 0 });
+    // 29.00 - 31.30s (0.00 - 2.30s local): Button visible at Frame 0 -> tap pulse
+    tl.fromTo("#s4-accept-btn", { scale: 0.94 }, { scale: 1.0, duration: 0.45, ease: "power3.out" }, 0.00)
+      .to("#s4-accept-btn", { scale: 0.92, duration: 0.18, ease: "power2.in" }, 1.45)
+      .to("#s4-accept-btn", { scale: 1.05, duration: 0.24, ease: "back.out(1.5)" }, 1.63)
+      .fromTo("#s4-tap-ring", { opacity: 0.95, scale: 0.9 }, { opacity: 0, scale: 1.38, duration: 0.55, ease: "power2.out", immediateRender: false }, 1.60)
 
-    // 16.20 - 21.00s global (4.80s): Smooth 3-screen fan spread & moto registration hold
-    tl.to("#s4-wave", { y: 0, duration: 0.58, ease: "power3.out" }, 0.00)
-      .to("#s4-bottom", { y: 0, duration: 0.62, ease: "power3.out" }, 0.04)
-      .to("#s4-c2", { y: 0, scale: 1.0, duration: 0.58, ease: "power3.out" }, 0.00)
-      .to("#s4-c1", { x: 0, y: 24, rotation: -8, scale: 0.94, opacity: 1, duration: 0.70, ease: "power3.out" }, 0.20)
-      .to("#s4-c3", { x: 0, y: 24, rotation: 8, scale: 0.94, opacity: 1, duration: 0.70, ease: "power3.out" }, 0.20)
-      .to("#s4-bid-box", { y: 0, opacity: 1, scale: 1.0, duration: 0.54, ease: "power3.out" }, 0.84)
-      .to("#s4-note", { y: 0, opacity: 1, duration: 0.48, ease: "power2.out" }, 1.06)
-      .to("#s4-chip-mid", { scale: 1.12, duration: 0.34, ease: "power2.out" }, 1.75)
-      .to("#s4-chip-mid", { scale: 1.0, duration: 0.36, ease: "power2.inOut" }, 2.10)
-      .to("#s4-c1", { y: 10, rotation: -10, duration: 2.30, ease: "sine.inOut" }, 1.55)
-      .to("#s4-c3", { y: 38, rotation: 10, duration: 2.30, ease: "sine.inOut" }, 1.55)
-      .to("#s4-fan", { scale: 1.03, y: -10, duration: 1.75, ease: "sine.inOut" }, 2.90);
+    // 31.30 - 33.60s (2.30 - 4.60s local): Button morphs/expands to fill frame -> reveals active route UI!
+      .set("#s4-morph-shell", { opacity: 1, scaleX: 1, scaleY: 1, y: 0 }, 2.25)
+      .to("#s4-morph-shell", { scaleX: 2.8, scaleY: 18.5, y: 76, duration: 0.72, ease: "power3.inOut" }, 2.26)
+      .to("#s4-pre", { opacity: 0, duration: 0.25 }, 2.35)
+      .to("#s4-morph-shell", { opacity: 0, duration: 0.35, ease: "power2.out" }, 2.98)
+      .fromTo("#s4-ui-stage", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1.0, duration: 0.55, ease: "power3.out", immediateRender: false }, 2.86)
+
+    // 33.60 - 39.00s (4.60 - 10.00s local): Highlight Origen, Destino, Distancia + secondary shot
+      .fromTo("#s4-co", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 4.20)
+      .fromTo("#s4-cd", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 4.80)
+      .fromTo("#s4-ckm", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 5.40)
+      .fromTo("#s4-side", { opacity: 0, x: 50, rotation: 0 }, { opacity: 0.92, x: 0, rotation: 6, duration: 0.65, ease: "power3.out", immediateRender: false }, 5.90)
+      .to("#s4-phone", { scale: 1.03, duration: 2.20, ease: "sine.inOut" }, 6.90);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s4_fan_bid"] = tl;

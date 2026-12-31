@@ -1,46 +1,49 @@
 1
-00:00:00,120 --> 00:00:02,650
-¿Necesitas rodar ya en Venezuela?
+00:00:00,250 --> 00:00:03,800
+Si sigues cobrando tarde
+o perdiendo margen por entrega,
 
 2
-00:00:02,800 --> 00:00:05,550
-Abre ENRUTA y sal en moto en segundos.
+00:00:03,950 --> 00:00:08,100
+el problema no es tu moto:
+es el intermediario.
 
 3
-00:00:05,800 --> 00:00:10,150
-Pides directo desde el LINK,
-con tasa BCV visible al momento.
+00:00:09,150 --> 00:00:13,100
+En ENRUTA todo encadena:
+abres el radar y ves pedidos cerca.
 
 4
-00:00:10,400 --> 00:00:15,950
-Elige mototaxi o delivery en tu zona
-y puja tu tarifa en el radar.
+00:00:13,250 --> 00:00:18,000
+El selector te separa al instante
+entre mototaxi y delivery.
 
 5
-00:00:16,250 --> 00:00:20,850
-Si tienes moto, regístrate en minutos
-y activa tu cuenta.
+00:00:19,150 --> 00:00:23,100
+Insignia de verificado
+y contraoferta en tu pantalla.
 
 6
-00:00:21,100 --> 00:00:25,100
-Sin intermediarios: el cliente paga
-directo al motorizado.
+00:00:23,250 --> 00:00:27,200
+Tú decides si subes el monto
+antes de arrancar.
 
 7
-00:00:25,200 --> 00:00:28,000
-Abre, puja y rueda sin retiros.
+00:00:29,150 --> 00:00:32,900
+Aceptas y se abre la ruta activa
+con origen y destino claros.
 
 8
-00:00:28,250 --> 00:00:31,150
-Tu ruta, tu viaje rápido
-en Venezuela.
+00:00:33,050 --> 00:00:36,800
+Distancia exacta en el mapa,
+sin rodeos ni confusiones.
 
 9
-00:00:31,300 --> 00:00:35,600
-Busca @enruta58 en TikTok
-o enrutadeli en Facebook e Instagram,
+00:00:39,150 --> 00:00:43,500
+Cero esperas de liberación:
+pago directo del cliente al motorizado.
 
 10
-00:00:35,700 --> 00:00:38,950
-entra al LINK en la bio
-y activa tu viaje ya.
+00:00:43,700 --> 00:00:48,500
+Entra por el link en la bio
+de TikTok @enruta58.

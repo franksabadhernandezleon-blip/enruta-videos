@@ -8,33 +8,28 @@
       overflow: hidden;
       background: #0F2D37;
     }
-    .bg-layer {
+    .mask-panel {
       position: absolute;
       inset: 0;
+      overflow: hidden;
     }
-    #s1-3d {
+    #s1-p1 { z-index: 5; background: #0F2D37; }
+    #s1-p2 {
+      z-index: 12;
+      background: #E05A47;
+      clip-path: inset(100% 0% 0% 0%);
+    }
+    #s1-p3 {
+      z-index: 18;
+      background: #0F2D37;
+      clip-path: inset(0% 0% 0% 100%);
+    }
+    .canvas-3d {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
       z-index: 1;
-    }
-    #s1-b2 {
-      background: #F4F6F5;
-      opacity: 0;
-      z-index: 10;
-    }
-    #s1-b3 {
-      background: transparent;
-      clip-path: ellipse(0% 0% at 50% 48%);
-      z-index: 14;
-      overflow: hidden;
-    }
-    #s1-3d-b3 {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
     }
     .tag-top {
       position: absolute;
@@ -47,7 +42,7 @@
       font-weight: 800;
       color: #FBBF24;
       letter-spacing: 0.8px;
-      z-index: 24;
+      z-index: 30;
     }
     .tag-badge {
       width: 48px;
@@ -67,36 +62,20 @@
       object-fit: contain;
       display: block;
     }
-    #s1-pendulum {
+    .mask-stage {
       position: absolute;
-      top: 0;
-      left: 50%;
-      margin-left: -2px;
-      width: 4px;
-      height: 290px;
-      background: #FBBF24;
-      z-index: 22;
-      transform-origin: top center;
-    }
-    #s1-pendulum-dot {
-      position: absolute;
-      bottom: -14px;
-      left: 50%;
-      margin-left: -14px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #FBBF24;
-      border: 4px solid #08171D;
-    }
-    .loc-pill {
-      position: absolute;
+      left: 60px;
+      right: 60px;
       top: 320px;
-      left: 50%;
-      margin-left: -310px;
-      width: 620px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      padding: 12px 24px;
+      gap: 22px;
+    }
+    .pill-kicker {
+      padding: 12px 28px;
       border-radius: 999px;
       background: rgba(8, 23, 29, 0.92);
       border: 2.5px solid #FBBF24;
@@ -105,135 +84,125 @@
       font-weight: 900;
       letter-spacing: 3px;
       text-transform: uppercase;
-      z-index: 8;
     }
-    #s1-stack {
-      position: absolute;
-      left: 48px;
-      right: 48px;
-      top: 410px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      z-index: 8;
+    .pill-kicker.dark {
+      background: #0F2D37;
+      border-color: #F4F6F5;
+      color: #F4F6F5;
     }
-    .stack-row {
-      font-size: 118px;
+    .mask-title-box {
+      overflow: hidden;
+      padding: 8px 16px;
+    }
+    .hero-hl {
+      font-size: 124px;
       font-weight: 900;
-      line-height: 0.94;
+      line-height: 0.95;
       letter-spacing: -4px;
       color: #F4F6F5;
       text-transform: uppercase;
     }
-    .stack-row.dim { opacity: 0.28; }
-    .center-word {
-      position: absolute;
-      left: 48px;
-      right: 48px;
-      top: 435px;
-      text-align: center;
-      font-size: 126px;
-      font-weight: 900;
-      line-height: 0.98;
-      letter-spacing: -4px;
-      z-index: 16;
+    .hero-hl span {
+      color: #FBBF24;
+      display: block;
     }
-    .w-2 { color: #0F2D37; opacity: 0; }
-    .w-2 span { color: #E05A47; }
-    .w-3 {
-      top: 415px;
-      font-size: 114px;
-      color: #F4F6F5;
-      opacity: 0;
-      z-index: 18;
+    .hero-hl.terra span {
+      color: #0F2D37;
     }
-    .w-3 span {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 10px 30px;
-      border-radius: 24px;
+    .accent-bar {
+      width: 340px;
+      height: 12px;
+      border-radius: 999px;
       background: #E05A47;
-      color: #F4F6F5;
-      font-size: 68px;
-      letter-spacing: -1px;
     }
-    .peek-edge {
-      position: absolute;
-      left: 50%;
-      top: 1030px;
-      width: 470px;
-      height: 170px;
-      margin-left: -235px;
-      border-radius: 44px 44px 0 0;
-      border: 10px solid #08171D;
-      border-bottom: none;
-      background: #0B1F2A;
-      box-shadow: 0 -10px 40px rgba(8, 23, 29, 0.36);
-      opacity: 0;
-      z-index: 19;
+    .accent-bar.dark {
+      background: #0F2D37;
+    }
+    .sub-card {
+      padding: 18px 34px;
+      border-radius: 22px;
+      background: rgba(8, 23, 29, 0.88);
+      border: 2px solid rgba(244, 246, 245, 0.25);
+      color: #F4F6F5;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .sub-card.terra-pill {
+      background: #E05A47;
+      border-color: #FBBF24;
     }
   </style>
+
   <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
-    <canvas id="s1-3d" width="1080" height="1920"></canvas>
-    <div class="tag-top" id="s1-top">
+    <div class="tag-top">
       <div class="tag-badge">
         <img src="assets/logo_mark.png" alt="ENRUTA" />
       </div>
-      <span>@enruta58 · Venezuela</span>
+      <span>@enruta58 · ENRUTA</span>
     </div>
 
-    <div id="s1-pendulum">
-      <div id="s1-pendulum-dot"></div>
+    <!-- Beat 1 (0.00-3.20s): Máscara direccional izquierda -> derecha: COBRAS TARDE -->
+    <div class="mask-panel" id="s1-p1">
+      <canvas id="s1-3d-1" class="canvas-3d" width="1080" height="1920"></canvas>
+      <div class="mask-stage">
+        <div class="pill-kicker" id="s1-k1">ATENCIÓN MOTORIZADO</div>
+        <div class="mask-title-box">
+          <div class="hero-hl" id="s1-h1">COBRAS<span>TARDE</span></div>
+        </div>
+        <div class="accent-bar" id="s1-b1"></div>
+        <div class="sub-card" id="s1-c1">Esperas días por tu dinero</div>
+      </div>
     </div>
 
-    <div id="s1-pill" class="loc-pill">VENEZUELA · VIAJA EN MOTO YA</div>
-
-    <div id="s1-stack">
-      <div class="stack-row dim" id="s1-r1">¿RODAR YA?</div>
-      <div class="stack-row" id="s1-r2">¿RODAR YA?</div>
-      <div class="stack-row dim" id="s1-r3">¿RODAR YA?</div>
+    <!-- Beat 2 (3.20-5.80s): Máscara vertical sobre #E05A47: MENOS MARGEN -->
+    <div class="mask-panel" id="s1-p2">
+      <div class="mask-stage">
+        <div class="pill-kicker dark">POR CADA ENTREGA</div>
+        <div class="mask-title-box">
+          <div class="hero-hl terra" id="s1-h2">MENOS<span>MARGEN</span></div>
+        </div>
+        <div class="accent-bar dark" id="s1-b2"></div>
+        <div class="sub-card">Te descuentan porcentaje</div>
+      </div>
     </div>
 
-    <div id="s1-b2" class="bg-layer"></div>
-    <div id="s1-w2" class="center-word w-2">ABRE <span>ENRUTA</span></div>
-
-    <div id="s1-b3" class="bg-layer">
-      <canvas id="s1-3d-b3" width="1080" height="1920"></canvas>
+    <!-- Beat 3 (5.80-9.00s): Máscara horizontal sobre #0F2D37 3D: ES EL INTERMEDIARIO -->
+    <div class="mask-panel" id="s1-p3">
+      <canvas id="s1-3d-3" class="canvas-3d" width="1080" height="1920"></canvas>
+      <div class="mask-stage">
+        <div class="pill-kicker">EL PROBLEMA NO ES TU MOTO</div>
+        <div class="mask-title-box">
+          <div class="hero-hl" id="s1-h3">ES EL<span>INTERMEDIARIO</span></div>
+        </div>
+        <div class="sub-card terra-pill" id="s1-c3">ENRUTA lo elimina</div>
+      </div>
     </div>
-    <div id="s1-w3" class="center-word w-3">SAL EN MOTO<br /><span>EN VENEZUELA</span></div>
-    <div id="s1-peek" class="peek-edge"></div>
   </div>
+
   <script src="assets/route3d.js"></script>
   <script>
     if (window.ENRUTA_ROUTE3D) {
-      window.ENRUTA_ROUTE3D("s1-3d", { horizonY: 0.56, camSpeed: 9.0, logoAlpha: 0.12 });
-      window.ENRUTA_ROUTE3D("s1-3d-b3", { horizonY: 0.56, camSpeed: 10.5, logoAlpha: 0.14 });
+      window.ENRUTA_ROUTE3D("s1-3d-1", { horizonY: 0.56, camSpeed: 8.5, logoAlpha: 0.12 });
+      window.ENRUTA_ROUTE3D("s1-3d-3", { horizonY: 0.56, camSpeed: 9.5, logoAlpha: 0.14 });
     }
 
     const tl = gsap.timeline({ paused: true });
 
-    // Frame 0 already visible: pendulum + 3-row stack + 3D perspective road
-    tl.fromTo("#s1-pendulum", { scaleY: 0.45 }, { scaleY: 1.0, duration: 0.34, ease: "power3.out" }, 0.00)
-      .fromTo("#s1-r2", { scaleY: 1.18, y: -24 }, { scaleY: 1.0, y: 0, duration: 0.36, ease: "power3.out" }, 0.00)
-      .fromTo("#s1-r1", { y: 18, opacity: 0.16 }, { y: 0, opacity: 0.28, duration: 0.30, ease: "power2.out" }, 0.06)
-      .fromTo("#s1-r3", { y: -18, opacity: 0.16 }, { y: 0, opacity: 0.28, duration: 0.30, ease: "power2.out" }, 0.08)
+    // Frame 0 already visible: directional clip-path reveal on COBRAS TARDE
+    tl.fromTo("#s1-h1", { clipPath: "inset(0% 55% 0% 0%)", x: -40 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.65, ease: "power3.out" }, 0.00)
+      .fromTo("#s1-b1", { scaleX: 0.25 }, { scaleX: 1.0, duration: 0.55, ease: "power3.out" }, 0.10)
+      .fromTo("#s1-c1", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.48, ease: "power3.out" }, 0.45)
 
-    // 0.88 - 1.82s: Swipe to #F4F6F5 -> ABRE ENRUTA (immediateRender: false prevents covering Frame 0!)
-      .to("#s1-stack", { y: -44, filter: "blur(6px)", opacity: 0, duration: 0.24, ease: "power2.in" }, 0.72)
-      .fromTo("#s1-b2", { xPercent: 100, opacity: 1 }, { xPercent: 0, opacity: 1, duration: 0.28, ease: "power3.out", immediateRender: false }, 0.86)
-      .set("#s1-pill", { opacity: 0 }, 0.90)
-      .to("#s1-top", { color: "#0F2D37", duration: 0.16 }, 0.90)
-      .to("#s1-pendulum", { height: 390, duration: 0.34, ease: "power2.out" }, 0.90)
-      .fromTo("#s1-w2", { x: 180, opacity: 0, filter: "blur(4px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 0.92)
+    // 3.15 - 5.80s: Directional vertical clip-path wipe to #E05A47 MENOS MARGEN
+      .fromTo("#s1-p2", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.inOut", immediateRender: false }, 3.15)
+      .fromTo("#s1-h2", { clipPath: "inset(0% 100% 0% 0%)", y: 24 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.55, ease: "power3.out", immediateRender: false }, 3.45)
+      .fromTo("#s1-b2", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", immediateRender: false }, 3.70)
 
-    // 1.82 - 2.90s: Vertical oval iris back onto 3D route -> SAL EN MOTO EN VENEZUELA + phone peek
-      .to("#s1-pendulum", { scaleY: 0, opacity: 0, duration: 0.18, ease: "power2.in" }, 1.74)
-      .to("#s1-b3", { clipPath: "ellipse(120% 130% at 50% 48%)", duration: 0.36, ease: "power2.inOut" }, 1.80)
-      .set("#s1-w2", { opacity: 0 }, 1.92)
-      .to("#s1-top", { color: "#FBBF24", duration: 0.16 }, 1.88)
-      .fromTo("#s1-w3", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1.0, duration: 0.36, ease: "power3.out", immediateRender: false }, 1.90)
-      .fromTo("#s1-peek", { opacity: 0, y: 120 }, { opacity: 1, y: 16, duration: 0.44, ease: "power2.out", immediateRender: false }, 2.38);
+    // 5.75 - 9.00s: Directional horizontal wipe to #0F2D37 3D ES EL INTERMEDIARIO
+      .fromTo("#s1-p3", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.inOut", immediateRender: false }, 5.75)
+      .fromTo("#s1-h3", { clipPath: "inset(100% 0% 0% 0%)", y: 30 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.60, ease: "power3.out", immediateRender: false }, 6.05)
+      .fromTo("#s1-c3", { scale: 0.88, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.45, ease: "back.out(1.3)", immediateRender: false }, 6.65);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s1_hook"] = tl;

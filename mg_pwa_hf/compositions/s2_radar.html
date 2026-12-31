@@ -1,5 +1,6 @@
 <template>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     #root {
       position: absolute;
       inset: 0;
@@ -7,211 +8,190 @@
       overflow: hidden;
       background: #F4F6F5;
     }
-    .prev-text {
+    #s2-3d {
       position: absolute;
-      top: 470px;
-      left: 48px;
-      right: 48px;
-      text-align: center;
-      font-size: 126px;
-      font-weight: 900;
-      color: #0F2D37;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 1;
     }
-    .top-title {
+    .chain-hdr {
       position: absolute;
-      top: 54px;
+      top: 56px;
       left: 48px;
       right: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      font-size: 54px;
-      font-weight: 900;
-      line-height: 1.06;
-      opacity: 0;
+      gap: 14px;
+      z-index: 20;
     }
-    .top-mark {
-      width: 56px;
-      height: 56px;
-      border-radius: 15px;
+    .hdr-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       background: #F4F6F5;
       border: 3px solid #E05A47;
       padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(15, 45, 55, 0.22);
-      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(15, 45, 55, 0.20);
     }
-    .top-mark img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .t-enruta {
-      color: #E05A47;
-    }
-    .t-res {
+    .hdr-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .hdr-txt {
+      font-size: 46px;
+      font-weight: 900;
       color: #0F2D37;
+      letter-spacing: -1.5px;
     }
-    .stage {
+    .hdr-txt span { color: #E05A47; }
+
+    .chain-stage {
       position: absolute;
-      top: 118px;
+      top: 140px;
       left: 0;
       right: 0;
-      height: 920px;
+      height: 970px;
+      z-index: 12;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1200px;
-      z-index: 8;
     }
-    .phone-frame {
-      width: 450px;
-      height: 900px;
-      border-radius: 44px;
-      border: 10px solid #0F2D37;
-      background: #0F2D37;
-      box-shadow: 0 30px 60px rgba(15, 45, 55, 0.42);
-      overflow: hidden;
-      box-sizing: border-box;
-      position: relative;
-      z-index: 5;
-    }
-    .phone-screen {
-      width: 100%;
-      height: 100%;
-      border-radius: 34px;
-      background: #0F2D37;
-      overflow: hidden;
-      position: relative;
-    }
-    .notch {
+    .chain-block {
       position: absolute;
-      top: 10px;
-      left: 50%;
-      width: 120px;
-      height: 18px;
-      margin-left: -60px;
-      border-radius: 999px;
+      width: 820px;
+      padding: 28px 34px;
+      border-radius: 36px;
       background: #0F2D37;
-      z-index: 15;
+      border: 4px solid #E05A47;
+      box-shadow: 0 32px 68px rgba(15, 45, 55, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
     }
-    .shot-full {
+    .blk-badge {
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: #FBBF24;
+      color: #08171D;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .blk-badge.terra { background: #E05A47; color: #F4F6F5; }
+    .blk-title {
+      font-size: 52px;
+      font-weight: 900;
+      color: #F4F6F5;
+      letter-spacing: -1.5px;
+      text-align: center;
+    }
+    .blk-phone {
+      width: 390px;
+      height: 700px;
+      border-radius: 36px;
+      border: 8px solid #08171D;
+      background: #08171D;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+    .blk-phone img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
       display: block;
     }
-    .inset-badges {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 76px;
-      padding: 12px 14px;
-      border-radius: 18px;
-      background: rgba(11, 31, 42, 0.94);
-      border: 2px solid #FBBF24;
+    /* Block 3 split selector */
+    .split-row {
+      width: 100%;
       display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .sel-card {
+      flex: 1;
+      background: #F4F6F5;
+      border: 4px solid #E05A47;
+      border-radius: 28px;
+      padding: 34px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      z-index: 12;
+      gap: 14px;
+      box-shadow: 0 16px 34px rgba(8, 23, 29, 0.25);
     }
-    .badge-ver {
-      padding: 5px 11px;
+    .sel-card.amber { border-color: #FBBF24; }
+    .sel-ico { font-size: 74px; line-height: 1; }
+    .sel-name { font-size: 40px; font-weight: 900; color: #0F2D37; letter-spacing: -1px; }
+    .sel-sub { font-size: 22px; font-weight: 700; color: #0F2D37; opacity: 0.85; }
+    .sel-pill {
+      padding: 8px 22px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.22);
-      border: 1px solid #10B981;
-      color: #6EE7B7;
-      font-size: 14px;
-      font-weight: 800;
-    }
-    .badge-unver {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid #FBBF24;
-      color: #FBBF24;
-      font-size: 14px;
-      font-weight: 800;
-    }
-    .par-shot {
-      position: absolute;
-      width: 245px;
-      border-radius: 22px;
-      background: #0F2D37;
-      border: 3.5px solid #FBBF24;
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.38);
-      padding: 12px 16px;
-      box-sizing: border-box;
-      z-index: 3;
-      opacity: 0;
-    }
-    .p-left {
-      left: 22px;
-      top: 230px;
-    }
-    .p-right {
-      right: 22px;
-      bottom: 150px;
-      border-color: #E05A47;
-    }
-    .spark {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
       background: #FBBF24;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.72);
-      opacity: 0;
-      z-index: 2;
+      color: #08171D;
+      font-size: 20px;
+      font-weight: 900;
     }
-    .sp1 { left: 150px; top: 150px; }
-    .sp2 { right: 145px; top: 520px; }
-    .sp3 { left: 165px; bottom: 210px; }
+    .sel-pill.terra { background: #E05A47; color: #F4F6F5; }
   </style>
-  <div id="root" data-composition-id="s2_radar" data-width="1080" data-height="1920">
-    <canvas id="s2-3d" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;z-index:1;"></canvas>
-    <div id="s2-prev" class="prev-text" style="z-index:6;">SAL EN MOTO</div>
 
-    <div id="s2-title" class="top-title" style="z-index:10;">
-      <div class="top-mark">
+  <div id="root" data-composition-id="s2_radar" data-width="1080" data-height="1920">
+    <canvas id="s2-3d" width="1080" height="1920"></canvas>
+
+    <div class="chain-hdr">
+      <div class="hdr-mark">
         <img src="assets/logo_mark.png" alt="ENRUTA" />
       </div>
-      <div><span class="t-enruta">ENRUTA</span> <span class="t-res">· VIAJA EN MOTO</span></div>
+      <div class="hdr-txt"><span>ENRUTA</span> · ENCADENADO</div>
     </div>
 
-    <div id="s2-stage" class="stage">
-      <div id="s2-pmoto" class="par-shot p-left">
-        <div style="font-size:18px;font-weight:900;color:#FBBF24;">TASA BCV VISIBLE</div>
-        <div style="font-size:24px;font-weight:900;color:#F4F6F5;margin-top:4px;">949,22 Bs/USD</div>
+    <div class="chain-stage">
+      <!-- Block 1: ABRES EL RADAR (visible at t=0.00) -->
+      <div class="chain-block" id="s2-blk1">
+        <div class="blk-badge">1 · ABRES EL RADAR</div>
+        <div class="blk-title">Pedidos y tasa BCV al instante</div>
+        <div class="blk-phone">
+          <img src="assets/shots/home.png" alt="Inicio y Tasa BCV ENRUTA" />
+        </div>
       </div>
 
-      <div id="s2-ppkg" class="par-shot p-right">
-        <div style="font-size:18px;font-weight:900;color:#E05A47;">REGISTRO MOTORIZADO</div>
-        <img src="assets/shots/account.png" alt="Trabajar con nosotros" style="width:100%;height:110px;object-fit:cover;object-position:50% 60%;border-radius:12px;margin-top:8px;" />
+      <!-- Block 2: PEDIDOS CERCA (pushes Block 1 left) -->
+      <div class="chain-block" id="s2-blk2">
+        <div class="blk-badge terra">2 · PEDIDOS CERCA</div>
+        <div class="blk-title">Mapa vivo en tu zona</div>
+        <div class="blk-phone">
+          <img src="assets/shots/radar_active.png" alt="Radar de pedidos cerca ENRUTA" />
+        </div>
       </div>
 
-      <div id="s2-sp1" class="spark sp1"></div>
-      <div id="s2-sp2" class="spark sp2"></div>
-      <div id="s2-sp3" class="spark sp3"></div>
-
-      <div id="s2-phone" class="phone-frame">
-        <div class="phone-screen">
-          <div class="notch"></div>
-          <img class="shot-full" src="assets/shots/home.png" alt="ENRUTA Home Tasa BCV" />
-          <div class="inset-badges">
-            <span class="badge-ver">✓ Verificado</span>
-            <span class="badge-unver">No verificado</span>
+      <!-- Block 3: SELECTOR AL INSTANTE (pushes Block 2 left & splits modes) -->
+      <div class="chain-block" id="s2-blk3">
+        <div class="blk-badge">3 · SELECTOR INSTANTÁNEO</div>
+        <div class="blk-title">Separa tu modo al toque</div>
+        <div class="split-row">
+          <div class="sel-card amber" id="s2-sel-moto">
+            <div class="sel-ico">🏍️</div>
+            <div class="sel-name">MOTOTAXI</div>
+            <div class="sel-sub">Viajes directos y rápidos</div>
+            <div class="sel-pill">ACTIVO</div>
+          </div>
+          <div class="sel-card" id="s2-sel-deliv">
+            <div class="sel-ico">📦</div>
+            <div class="sel-name">DELIVERY</div>
+            <div class="sel-sub">Entregas en tu zona</div>
+            <div class="sel-pill terra">ACTIVO</div>
           </div>
         </div>
       </div>
     </div>
   </div>
+
   <script src="assets/route3d.js"></script>
   <script>
     if (window.ENRUTA_ROUTE3D) {
@@ -219,26 +199,31 @@
         bg: "#F4F6F5",
         lightMode: true,
         horizonY: 0.56,
-        camSpeed: 7.2,
+        camSpeed: 7.5,
         parallaxLogo: false,
         parallaxCards: true,
       });
     }
 
     const tl = gsap.timeline({ paused: true });
-    // 2.90 - 5.80s global (2.90s): Smartphone opens ENRUTA cleanly over SAL EN MOTO
-    tl.fromTo("#s2-phone", { y: 820, scale: 0.94 }, { y: 0, scale: 1.0, duration: 0.62, ease: "power3.out" }, 0.00);
-    tl.to("#s2-prev", { opacity: 0, duration: 0.28, ease: "power2.out" }, 0.14);
 
-    tl.fromTo("#s2-title", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out", immediateRender: false }, 0.42);
-    tl.fromTo("#s2-pmoto", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.48, ease: "power3.out", immediateRender: false }, 0.56);
-    tl.fromTo("#s2-ppkg", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.48, ease: "power3.out", immediateRender: false }, 0.68);
+    // Frame 0 already shows Block 1 settling cleanly
+    gsap.set("#s2-blk1", { x: 80, scale: 0.96, opacity: 1 });
+    gsap.set("#s2-blk2", { x: 1120, scale: 0.95, opacity: 1 });
+    gsap.set("#s2-blk3", { x: 1120, scale: 0.95, opacity: 1 });
 
-    tl.fromTo(["#s2-sp1", "#s2-sp2", "#s2-sp3"], { opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1.12, duration: 0.50, stagger: 0.10, ease: "power2.out", immediateRender: false }, 1.15);
-    tl.to("#s2-pmoto", { x: -12, y: -12, duration: 1.05, ease: "sine.inOut" }, 1.30);
-    tl.to("#s2-ppkg", { x: 12, y: -10, duration: 1.05, ease: "sine.inOut" }, 1.30);
+    // 09.00 - 12.20s (0.00 - 3.20s local): Block 1 lands
+    tl.to("#s2-blk1", { x: 0, scale: 1.0, duration: 0.55, ease: "power3.out" }, 0.00)
 
-    tl.to("#s2-stage", { y: -14, scale: 0.985, duration: 0.48, ease: "power2.inOut" }, 2.38);
+    // 12.20 - 15.20s (3.20 - 6.20s local): Block 2 slams in from right & physically pushes Block 1 left!
+      .to("#s2-blk2", { x: 0, scale: 1.0, duration: 0.62, ease: "back.out(1.15)" }, 3.15)
+      .to("#s2-blk1", { x: -1120, rotation: -4, scale: 0.94, duration: 0.58, ease: "power3.inOut" }, 3.22)
+
+    // 15.20 - 19.00s (6.20 - 10.00s local): Block 3 slams in & physically pushes Block 2 left, then splits cards!
+      .to("#s2-blk3", { x: 0, scale: 1.0, duration: 0.62, ease: "back.out(1.15)" }, 6.15)
+      .to("#s2-blk2", { x: -1120, rotation: -4, scale: 0.94, duration: 0.58, ease: "power3.inOut" }, 6.22)
+      .to("#s2-sel-moto", { x: -12, y: -6, duration: 0.50, ease: "power2.out" }, 7.15)
+      .to("#s2-sel-deliv", { x: 12, y: 6, duration: 0.50, ease: "power2.out" }, 7.15);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s2_radar"] = tl;
