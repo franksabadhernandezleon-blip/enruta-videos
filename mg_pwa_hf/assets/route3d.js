@@ -164,9 +164,12 @@
     function drawParallaxCard(px, py, pw, ph, label, accent, alpha) {
       ctx.save();
       ctx.globalAlpha = alpha;
+      ctx.font = "800 17px Montserrat, Inter, sans-serif";
+      const minW = Math.ceil(ctx.measureText(label).width + 58);
+      const cardW = Math.max(pw, minW);
       const r = 14;
       ctx.beginPath();
-      ctx.roundRect(px, py, pw, ph, r);
+      ctx.roundRect(px, py, cardW, ph, r);
       ctx.fillStyle = o.lightMode ? "rgba(15, 45, 55, 0.88)" : "rgba(8, 23, 29, 0.84)";
       ctx.fill();
       ctx.lineWidth = 2;
@@ -179,7 +182,6 @@
       ctx.fill();
 
       ctx.fillStyle = "#F4F6F5";
-      ctx.font = "800 17px Montserrat, Inter, sans-serif";
       ctx.textBaseline = "middle";
       ctx.fillText(label, px + 36, py + ph * 0.5);
       ctx.restore();
