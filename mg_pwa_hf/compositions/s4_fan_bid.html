@@ -253,18 +253,18 @@
     gsap.set("#s4-bid-box", { y: 30, opacity: 0, scale: 0.92 });
     gsap.set("#s4-note", { y: 32, opacity: 0 });
 
-    tl.to("#s4-wave", { y: 0, opacity: 1, duration: 0.40, ease: "power3.out" }, 0.05)
-      .to("#s4-bottom", { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.08)
-      .to("#s4-c2", { y: 0, scale: 1.0, duration: 0.42, ease: "power3.out" }, 0.05)
-      .to("#s4-c1", { x: 0, y: 24, rotation: -8, scale: 0.94, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.16)
-      .to("#s4-c3", { x: 0, y: 24, rotation: 8, scale: 0.94, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.16)
-      .to("#s4-bid-box", { y: 0, opacity: 1, scale: 1.0, duration: 0.36, ease: "back.out(1.4)" }, 0.55)
-      .to("#s4-note", { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 0.72)
-      .to("#s4-chip-mid", { scale: 1.14, duration: 0.20, ease: "power2.out" }, 1.10)
-      .to("#s4-chip-mid", { scale: 1.0, duration: 0.22, ease: "power2.inOut" }, 1.32)
-      .to("#s4-c1", { y: 10, rotation: -10, duration: 1.45, ease: "sine.inOut" }, 1.10)
-      .to("#s4-c3", { y: 38, rotation: 10, duration: 1.45, ease: "sine.inOut" }, 1.10)
-      .to("#s4-fan", { scale: 1.04, y: -12, duration: 1.10, ease: "power1.inOut" }, 1.85);
+    tl.to("#s4-wave", { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.05)
+      .to("#s4-bottom", { y: 0, opacity: 1, duration: 0.50, ease: "power3.out" }, 0.08)
+      .to("#s4-c2", { y: 0, scale: 1.0, duration: 0.45, ease: "power3.out" }, 0.05)
+      .to("#s4-c1", { x: 0, y: 24, rotation: -8, scale: 0.94, opacity: 1, duration: 0.50, ease: "power3.out" }, 0.20)
+      .to("#s4-c3", { x: 0, y: 24, rotation: 8, scale: 0.94, opacity: 1, duration: 0.50, ease: "power3.out" }, 0.20)
+      .to("#s4-bid-box", { y: 0, opacity: 1, scale: 1.0, duration: 0.40, ease: "back.out(1.4)" }, 0.70)
+      .to("#s4-note", { y: 0, opacity: 1, duration: 0.36, ease: "power2.out" }, 0.90)
+      .to("#s4-chip-mid", { scale: 1.14, duration: 0.22, ease: "power2.out" }, 1.45)
+      .to("#s4-chip-mid", { scale: 1.0, duration: 0.24, ease: "power2.inOut" }, 1.68)
+      .to("#s4-c1", { y: 10, rotation: -10, duration: 1.85, ease: "sine.inOut" }, 1.35)
+      .to("#s4-c3", { y: 38, rotation: 10, duration: 1.85, ease: "sine.inOut" }, 1.35)
+      .to("#s4-fan", { scale: 1.04, y: -12, duration: 1.35, ease: "power1.inOut" }, 2.55);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s4_fan_bid"] = tl;

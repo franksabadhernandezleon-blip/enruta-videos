@@ -47,11 +47,11 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 22px;
+      gap: 20px;
     }
-    .mc-ico { font-size: 96px; line-height: 1; }
-    .mc-title { font-size: 56px; font-weight: 900; color: #0F2D37; letter-spacing: 1px; }
-    .mc-sub { font-size: 26px; font-weight: 700; color: #0F2D37; opacity: 0.82; }
+    .mc-ico { font-size: 92px; line-height: 1; }
+    .mc-title { font-size: 46px; font-weight: 900; color: #0F2D37; letter-spacing: 0.5px; line-height: 1.05; }
+    .mc-sub { font-size: 25px; font-weight: 700; color: #0F2D37; opacity: 0.82; }
     .mc-pill {
       padding: 10px 24px;
       border-radius: 999px;
@@ -62,7 +62,7 @@
     }
     .mc-pill.terra { background: #E05A47; color: #F4F6F5; }
 
-    /* 00:09 - 00:13: Active ENRUTA Radar Zoom Layer */
+    /* Circular expansion to active ENRUTA Radar */
     #s3-radar-stage {
       position: absolute;
       inset: 0;
@@ -201,22 +201,21 @@
     <div id="s3-world" class="pan-world">
       <div class="dual-row">
         <div id="s3-moto" class="mode-card">
-          <div class="mc-ico">🏍️</div>
-          <div class="mc-title">MOTOTAXI</div>
-          <div class="mc-sub">Viajes directos y tu ruta activa</div>
-          <div class="mc-pill">ACTIVO</div>
+          <div class="mc-ico">🛍️</div>
+          <div class="mc-title">PEDIDO<br />DIRECTO</div>
+          <div class="mc-sub">Recogida o viaje directo sin peajes</div>
+          <div class="mc-pill">MOTOTAXI</div>
         </div>
 
         <div id="s3-deliv" class="mode-card">
-          <div id="s3-deliv-ico" class="mc-ico">📦</div>
-          <div class="mc-title">DELIVERY</div>
-          <div class="mc-sub">Pedidos de comercios en tu zona</div>
-          <div class="mc-pill terra">COMERCIOS</div>
+          <div class="mc-ico">🏍️</div>
+          <div class="mc-title">ENTREGA<br />EN MOTO</div>
+          <div class="mc-sub">Delivery activo en Caripito</div>
+          <div class="mc-pill terra">DELIVERY</div>
         </div>
       </div>
     </div>
 
-    <!-- 00:09 - 00:13: DELIVERY zoom into active ENRUTA Radar + lateral Contraofertar pan -->
     <div id="s3-radar-stage">
       <div class="s3-grid"></div>
       <div class="s3-hdr" id="s3-hdr">
@@ -255,35 +254,35 @@
     gsap.set("#s3-phone", { scale: 0.78, y: 60, opacity: 0 });
     gsap.set("#s3-bid-overlay", { x: 120, opacity: 0, scale: 0.9 });
 
-    // 08:60 - 09:05: Dual mode entry
-    tl.to("#s3-moto", { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 0.02)
-      .to("#s3-deliv", { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 0.06)
+    // 4.70 - 5.30: Two modes entry
+    tl.to("#s3-moto", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.02)
+      .to("#s3-deliv", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.06)
 
-      // 09:05 - 10:30: Curved left band -> MOTOTAXI focus
-      .to("#s3-band-l", { x: 240, duration: 0.45, ease: "power3.out" }, 0.45)
-      .to("#s3-moto", { scale: 1.10, boxShadow: "0 28px 60px rgba(251, 191, 36, 0.45)", borderColor: "#FBBF24", duration: 0.45, ease: "power3.out" }, 0.45)
-      .to("#s3-deliv", { opacity: 0.35, scale: 0.90, duration: 0.38, ease: "power2.out" }, 0.45)
-      .to("#s3-world", { x: 210, scale: 1.07, duration: 0.55, ease: "power3.inOut" }, 0.65)
+      // 5.30 - 6.80: Curved coral band left -> PEDIDO DIRECTO (MOTOTAXI) focus
+      .to("#s3-band-l", { x: 240, duration: 0.50, ease: "power3.out" }, 0.55)
+      .to("#s3-moto", { scale: 1.10, boxShadow: "0 28px 60px rgba(251, 191, 36, 0.45)", borderColor: "#FBBF24", duration: 0.50, ease: "power3.out" }, 0.55)
+      .to("#s3-deliv", { opacity: 0.35, scale: 0.90, duration: 0.42, ease: "power2.out" }, 0.55)
+      .to("#s3-world", { x: 210, scale: 1.07, duration: 0.65, ease: "power3.inOut" }, 0.80)
 
-      // 10:15 - 11:05: Pan right -> DELIVERY surge into active zoom
-      .to("#s3-band-l", { x: -120, duration: 0.35, ease: "power2.in" }, 1.55)
-      .to("#s3-world", { x: -230, scale: 1.09, duration: 0.50, ease: "power3.inOut" }, 1.60)
-      .to("#s3-moto", { opacity: 0.28, scale: 0.88, duration: 0.32 }, 1.60)
-      .to("#s3-deliv", { opacity: 1, scale: 1.14, boxShadow: "0 28px 60px rgba(224, 90, 71, 0.42)", duration: 0.38, ease: "power3.out" }, 1.72)
-      .to("#s3-band-r", { x: -220, y: -320, duration: 0.45, ease: "power3.out" }, 1.92)
+      // 6.80 - 8.20: Horizontal pan right -> ENTREGA EN MOTO (DELIVERY) + right coral curve
+      .to("#s3-band-l", { x: -120, duration: 0.40, ease: "power2.in" }, 2.00)
+      .to("#s3-world", { x: -230, scale: 1.09, duration: 0.58, ease: "power3.inOut" }, 2.05)
+      .to("#s3-moto", { opacity: 0.28, scale: 0.88, duration: 0.36 }, 2.05)
+      .to("#s3-deliv", { opacity: 1, scale: 1.14, boxShadow: "0 28px 60px rgba(224, 90, 71, 0.42)", duration: 0.45, ease: "power3.out" }, 2.20)
+      .to("#s3-band-r", { x: -220, y: -320, duration: 0.55, ease: "power3.out" }, 2.45)
 
-      // 11:00 - 12:60 (2.40s - 4.00s): DELIVERY zoom activates real ENRUTA Radar (radar_active.png)
-      .to("#s3-deliv-ico", { scale: 1.28, duration: 0.28, ease: "power2.in" }, 2.25)
-      .to("#s3-radar-stage", { clipPath: "circle(145% at 62% 48%)", duration: 0.50, ease: "power3.inOut" }, 2.40)
-      .to("#s3-hdr", { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 2.68)
-      .to("#s3-phone", { scale: 1.02, y: 0, opacity: 1, duration: 0.46, ease: "back.out(1.2)" }, 2.65)
+      // 8.20 - 10.00 (3.50s - 5.30s): Circular expansion straight into active ENRUTA Radar
+      .to("#s3-deliv-ico", { scale: 1.28, duration: 0.32, ease: "power2.in" }, 3.35)
+      .to("#s3-radar-stage", { clipPath: "circle(145% at 62% 48%)", duration: 0.55, ease: "power3.inOut" }, 3.50)
+      .to("#s3-hdr", { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 3.80)
+      .to("#s3-phone", { scale: 1.02, y: 0, opacity: 1, duration: 0.50, ease: "back.out(1.2)" }, 3.75)
 
-      // 12:50 - 14:80 (3.90s - 6.20s): Lateral pan + zoom pulse on Contraofertar (+$0.50 / +$1.00 / +$2.00)
-      .to("#s3-pan-cam", { x: -86, scale: 1.12, duration: 0.65, ease: "power3.inOut" }, 3.85)
-      .to("#s3-bid-overlay", { x: 0, opacity: 1, scale: 1.0, duration: 0.40, ease: "back.out(1.4)" }, 4.05)
-      .to("#s3-chip-hit", { scale: 1.16, duration: 0.22, ease: "power2.out" }, 4.55)
-      .to("#s3-chip-hit", { scale: 1.0, duration: 0.24, ease: "power2.inOut" }, 4.78)
-      .to("#s3-pan-cam", { x: -42, scale: 1.06, duration: 0.85, ease: "sine.inOut" }, 5.25);
+      // 9.75 - 12.20 (5.05s - 7.50s): Lateral pan + Contraofertar (+$0.50 / +$1.00 / +$2.00) pulse
+      .to("#s3-pan-cam", { x: -86, scale: 1.12, duration: 0.72, ease: "power3.inOut" }, 4.95)
+      .to("#s3-bid-overlay", { x: 0, opacity: 1, scale: 1.0, duration: 0.44, ease: "back.out(1.4)" }, 5.15)
+      .to("#s3-chip-hit", { scale: 1.16, duration: 0.24, ease: "power2.out" }, 5.65)
+      .to("#s3-chip-hit", { scale: 1.0, duration: 0.26, ease: "power2.inOut" }, 5.90)
+      .to("#s3-pan-cam", { x: -42, scale: 1.06, duration: 1.05, ease: "sine.inOut" }, 6.35);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s3_modes"] = tl;

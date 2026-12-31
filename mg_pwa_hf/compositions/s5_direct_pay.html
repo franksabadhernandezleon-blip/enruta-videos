@@ -149,8 +149,8 @@
 
     <div class="left-copy">
       <div id="s5-cobra" class="cobra-big">Cobra</div>
-      <div id="s5-peajes" class="sin-peajes">sin peajes</div>
-      <div id="s5-sub" class="sub-direct">Efectivo o acuerdo directo</div>
+      <div id="s5-peajes" class="sin-peajes">100% directo</div>
+      <div id="s5-sub" class="sub-direct">Cliente → Motorizado · Sin peajes</div>
     </div>
 
     <div id="s5-phone" class="phone-tilt">
@@ -164,29 +164,25 @@
             <line x1="21" y1="4" x2="21" y2="42" stroke="#E05A47" stroke-width="7" stroke-linecap="round" />
             <polyline points="10,32 21,45 32,32" fill="none" stroke="#E05A47" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <div class="node-box you">🏍️ Repartidor (Tú)</div>
+          <div class="node-box you">🏍️ Motorizado (Tú)</div>
         </div>
 
-        <div class="confirm-pill">✓ Pago directo confirmado</div>
-        <div class="mode-note">Efectivo o acuerdo directo<br />Sin intermediarios</div>
+        <div class="confirm-pill">✓ Confirmación directa</div>
+        <div class="mode-note">Pago directo al instante<br />Sin intermediarios</div>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // 00:16.000: Wipe #0F2D37 covers carousel
-    tl.fromTo("#s5-wipe", { xPercent: -100 }, { xPercent: 0, duration: 0.30, ease: "power4.out" }, 0.00);
-    // 00:16.500: Curved #F4F6F5 cutout + tilted right phone + "Cobra" peek
-    tl.fromTo("#s5-curve", { x: 420, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.38);
-    tl.fromTo("#s5-phone", { x: 320, rotateZ: 10, opacity: 0 }, { x: 0, rotateZ: 5, opacity: 1, duration: 0.48, ease: "power3.out" }, 0.42);
-    tl.fromTo("#s5-cobra", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, ease: "power4.out" }, 0.48);
+    // 16.20 - 17.60s (1.40s): Fast direct-payment confirmation matching Jiwa+ #05
+    tl.fromTo("#s5-wipe", { xPercent: -100 }, { xPercent: 0, duration: 0.22, ease: "power4.out" }, 0.00);
+    tl.fromTo("#s5-curve", { x: 360, opacity: 0 }, { x: 0, opacity: 1, duration: 0.30, ease: "power3.out" }, 0.20);
+    tl.fromTo("#s5-phone", { x: 280, rotateZ: 9, opacity: 0 }, { x: 0, rotateZ: 5, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.22);
+    tl.fromTo("#s5-cobra", { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.26);
 
-    // 00:17.000 - 00:17.500: Full "Cobra sin peajes" settled
-    tl.fromTo("#s5-peajes", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power4.out" }, 0.85);
-    tl.fromTo("#s5-sub", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.30, ease: "power3.out" }, 1.15);
-
-    // 00:18.000: Subtle camera micro-nudge before rhythmic cut
-    tl.to("#s5-phone", { scale: 1.03, rotateZ: 3, duration: 0.45, ease: "power2.inOut" }, 2.00);
+    tl.fromTo("#s5-peajes", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power4.out" }, 0.48);
+    tl.fromTo("#s5-sub", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 0.66);
+    tl.to("#s5-phone", { scale: 1.03, rotateZ: 3, duration: 0.36, ease: "power2.inOut" }, 1.00);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s5_direct_pay"] = tl;

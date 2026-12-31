@@ -22,11 +22,11 @@
       width: 620px;
       height: 620px;
       border-radius: 50%;
-      border: 14px solid rgba(251, 191, 36, 0.28);
+      border: 14px solid rgba(224, 90, 71, 0.30);
       pointer-events: none;
     }
     #s7-arc-tl { top: -310px; left: -310px; }
-    #s7-arc-br { bottom: -310px; right: -310px; border-color: rgba(224, 90, 71, 0.30); }
+    #s7-arc-br { bottom: -310px; right: -310px; border-color: rgba(251, 191, 36, 0.24); }
 
     .s7-stage {
       position: absolute;
@@ -46,24 +46,18 @@
       gap: 28px;
       margin-bottom: 44px;
     }
-    /* Dark #08171D tile with #E05A47 border so real orange enruta_icon.png pops cleanly */
+    /* Clean #F4F6F5 SVG emblem on #E05A47 tile without blurry yellow glow */
     #s7-tile {
       width: 168px;
       height: 168px;
       border-radius: 42px;
-      background: #08171D;
-      border: 4px solid #E05A47;
+      background: #E05A47;
+      border: 4px solid rgba(244, 246, 245, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 20px 44px rgba(8, 23, 29, 0.62);
       flex-shrink: 0;
-    }
-    #s7-tile img {
-      width: 132px;
-      height: 94px;
-      object-fit: contain;
-      display: block;
     }
     #s7-brand {
       font-size: 104px;
@@ -106,7 +100,6 @@
       box-shadow: 0 18px 40px rgba(8, 23, 29, 0.55);
       text-transform: uppercase;
     }
-    /* Single unified domain + bio line, no redundant duplicate box */
     #s7-link-line {
       font-size: 29px;
       font-weight: 800;
@@ -126,7 +119,13 @@
     <div class="s7-stage" id="s7-stage">
       <div class="s7-lockup">
         <div id="s7-tile">
-          <img src="assets/enruta_icon.png" alt="ENRUTA" />
+          <svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo ENRUTA">
+            <circle cx="28" cy="88" r="13" fill="#F4F6F5" />
+            <path d="M 38 82 C 56 76, 48 44, 78 38 L 94 34" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="75,20 97,33 84,54" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 28 52 L 50 52" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
+            <path d="M 68 86 L 96 86" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
+          </svg>
         </div>
         <div id="s7-brand">ENRUTA</div>
       </div>
@@ -141,7 +140,7 @@
         <div id="s7-cta">ENTRA AL LINK</div>
       </div>
 
-      <div id="s7-link-line">enruta-pb2w.onrender.com · <span>LINK EN LA BIO</span></div>
+      <div id="s7-link-line">@enruta58 · enrutadeli · <span>enruta-pb2w.onrender.com</span></div>
     </div>
   </div>
 
@@ -156,26 +155,26 @@
     gsap.set("#s7-link-line", { y: 20, opacity: 0 });
     gsap.set("#s7-arc-tl, #s7-arc-br", { scale: 0.78, opacity: 0 });
 
-    // 25.00s - 29.20s global (0.00s - 4.20s local): clean aligned closing lockup matching 00:00 loop start
-    tl.to("#s7-tile", { x: 0, duration: 0.44, ease: "power3.out" }, 0.04)
-      .to("#s7-brand", { x: 0, opacity: 1, duration: 0.40, ease: "power3.out" }, 0.16)
-      .to("#s7-h1", { y: 0, opacity: 1, duration: 0.30, ease: "power3.out" }, 0.34)
-      .to("#s7-h2", { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.48)
-      .to("#s7-cta-wrap", { y: 0, scale: 1.0, opacity: 1, duration: 0.36, ease: "back.out(1.4)" }, 0.66)
-      .to("#s7-link-line", { y: 0, opacity: 1, duration: 0.30, ease: "power2.out" }, 0.84)
-      .to("#s7-arc-tl, #s7-arc-br", { scale: 1.0, opacity: 1, duration: 0.55, ease: "power2.out" }, 0.80)
+    // 19.50 - 25.90s global (6.40s matching Jiwa+ #09)
+    tl.to("#s7-tile", { x: 0, duration: 0.48, ease: "power3.out" }, 0.04)
+      .to("#s7-brand", { x: 0, opacity: 1, duration: 0.44, ease: "power3.out" }, 0.18)
+      .to("#s7-h1", { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.42)
+      .to("#s7-h2", { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.58)
+      .to("#s7-cta-wrap", { y: 0, scale: 1.0, opacity: 1, duration: 0.40, ease: "back.out(1.4)" }, 0.78)
+      .to("#s7-link-line", { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 0.98)
+      .to("#s7-arc-tl, #s7-arc-br", { scale: 1.0, opacity: 1, duration: 0.60, ease: "power2.out" }, 0.90)
 
-      // Continuous clean CTA pulses right up to loop handoff at 29.20s
-      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.92, duration: 0.30, ease: "power2.out" }, 1.25)
-      .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.36, ease: "power2.in" }, 1.55)
-      .to("#s7-cta", { scale: 1.05, duration: 0.26, ease: "power2.out" }, 1.98)
-      .to("#s7-cta", { scale: 1.00, duration: 0.28, ease: "power2.inOut" }, 2.24)
-      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.92, duration: 0.30, ease: "power2.out" }, 2.68)
-      .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.36, ease: "power2.in" }, 2.98)
-      .to("#s7-cta", { scale: 1.05, duration: 0.26, ease: "power2.out" }, 3.45)
-      .to("#s7-cta", { scale: 1.00, duration: 0.28, ease: "power2.inOut" }, 3.72)
-      .to("#s7-arc-tl", { rotation: 20, scale: 1.06, duration: 2.80, ease: "sine.inOut" }, 1.30)
-      .to("#s7-arc-br", { rotation: -20, scale: 1.06, duration: 2.80, ease: "sine.inOut" }, 1.30);
+      // Continuous clean CTA pulses across 1.40s - 6.40s
+      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.92, duration: 0.34, ease: "power2.out" }, 1.45)
+      .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.40, ease: "power2.in" }, 1.79)
+      .to("#s7-cta", { scale: 1.05, duration: 0.28, ease: "power2.out" }, 2.40)
+      .to("#s7-cta", { scale: 1.00, duration: 0.32, ease: "power2.inOut" }, 2.68)
+      .to("#s7-cta-ring", { scale: 1.12, opacity: 0.92, duration: 0.34, ease: "power2.out" }, 3.45)
+      .to("#s7-cta-ring", { scale: 1.24, opacity: 0, duration: 0.40, ease: "power2.in" }, 3.79)
+      .to("#s7-cta", { scale: 1.05, duration: 0.28, ease: "power2.out" }, 4.55)
+      .to("#s7-cta", { scale: 1.00, duration: 0.32, ease: "power2.inOut" }, 4.83)
+      .to("#s7-arc-tl", { rotation: 24, scale: 1.06, duration: 4.80, ease: "sine.inOut" }, 1.40)
+      .to("#s7-arc-br", { rotation: -24, scale: 1.06, duration: 4.80, ease: "sine.inOut" }, 1.40);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s7_brand_close"] = tl;

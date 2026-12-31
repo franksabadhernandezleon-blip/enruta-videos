@@ -35,24 +35,18 @@
       gap: 28px;
       margin-bottom: 44px;
     }
-    /* Dark #08171D tile with #E05A47 border so real orange enruta_icon.png pops cleanly */
+    /* Clean #F4F6F5 SVG emblem on #E05A47 tile without blurry yellow glow */
     #s8-logo-tile {
       width: 168px;
       height: 168px;
       border-radius: 42px;
-      background: #08171D;
-      border: 4px solid #E05A47;
+      background: #E05A47;
+      border: 4px solid rgba(244, 246, 245, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 20px 44px rgba(8, 23, 29, 0.62);
       flex-shrink: 0;
-    }
-    #s8-logo-tile img {
-      width: 132px;
-      height: 94px;
-      object-fit: contain;
-      display: block;
     }
     #s8-logo-text {
       font-size: 104px;
@@ -71,7 +65,7 @@
       align-items: center;
       justify-content: space-between;
       box-shadow: 0 24px 56px rgba(8, 23, 29, 0.56);
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
     .s8-left {
       display: flex;
@@ -108,20 +102,18 @@
       text-transform: uppercase;
       flex-shrink: 0;
     }
+    #s8-handles {
+      font-size: 30px;
+      font-weight: 900;
+      color: #FBBF24;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
     #s8-link-line {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       color: #F4F6F5;
       letter-spacing: 0.8px;
-    }
-    #s8-link-line span {
-      color: #FBBF24;
-    }
-    #s8-wipe-out {
-      position: absolute;
-      inset: 0;
-      background: #E05A47;
-      z-index: 40;
     }
   </style>
 
@@ -131,7 +123,13 @@
     <div class="s8-stage" id="s8-stage">
       <div class="s8-logo-lockup" id="s8-logo">
         <div id="s8-logo-tile">
-          <img src="assets/enruta_icon.png" alt="ENRUTA" />
+          <svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo ENRUTA">
+            <circle cx="28" cy="88" r="13" fill="#F4F6F5" />
+            <path d="M 38 82 C 56 76, 48 44, 78 38 L 94 34" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="75,20 97,33 84,54" stroke="#F4F6F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 28 52 L 50 52" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
+            <path d="M 68 86 L 96 86" stroke="#F4F6F5" stroke-width="10" stroke-linecap="round" />
+          </svg>
         </div>
         <div id="s8-logo-text">ENRUTA</div>
       </div>
@@ -158,42 +156,45 @@
         <div id="s8-btn">ENTRA AL LINK</div>
       </div>
 
-      <div id="s8-link-line">enruta-pb2w.onrender.com · <span>LINK EN LA BIO</span></div>
+      <div id="s8-handles">@enruta58 · enrutadeli</div>
+      <div id="s8-link-line">enruta-pb2w.onrender.com · LINK EN LA BIO</div>
     </div>
-
-    <div id="s8-wipe-out"></div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Frame 0 matches closing lockup (s7) cleanly for seamless loop
+    // Seamless handoff from s7: ENRUTA SVG lockup stays visible at top
     gsap.set("#s8-logo", { opacity: 1, scale: 1.0 });
-    gsap.set("#s8-box", { scaleX: 0.72, opacity: 0.4 });
+    gsap.set("#s8-box", { scaleX: 0.58, opacity: 0.25 });
     gsap.set("#s8-lupa", { scale: 0.85, opacity: 1 });
-    gsap.set("#s8-btn", { scale: 0.92, opacity: 0.7 });
+    gsap.set("#s8-btn", { scale: 0.90, opacity: 0.65 });
     gsap.set(".s8-ch", { opacity: 0, y: 10 });
     gsap.set("#s8-cursor", { opacity: 1 });
-    gsap.set("#s8-link-line", { y: 12, opacity: 0.6 });
-    gsap.set("#s8-wipe-out", { xPercent: 100 });
+    gsap.set("#s8-handles, #s8-link-line", { y: 14, opacity: 0 });
 
-    tl.to("#s8-box", { scaleX: 1.0, opacity: 1, duration: 0.24, ease: "power3.out" }, 0.00)
-      .to("#s8-lupa", { scale: 1.0, duration: 0.20, ease: "back.out(1.6)" }, 0.06)
-      .to("#s8-btn", { scale: 1.0, opacity: 1, duration: 0.22, ease: "back.out(1.4)" }, 0.10)
-      .to("#s8-link-line", { y: 0, opacity: 1, duration: 0.24, ease: "power2.out" }, 0.12);
+    tl.to("#s8-box", { scaleX: 1.0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.04)
+      .to("#s8-lupa", { scale: 1.0, duration: 0.24, ease: "back.out(1.6)" }, 0.14)
+      .to("#s8-btn", { scale: 1.0, opacity: 1, duration: 0.26, ease: "back.out(1.4)" }, 0.18)
+      .to("#s8-handles", { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 0.24)
+      .to("#s8-link-line", { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 0.32);
 
-    // Synced with 9 keyboard SFX clicks at 0.25s + i*0.06s
+    // Synced to 9 keyboard clicks at 26.40s + i*0.06s global = 0.50s + i*0.06s local
     for (let i = 0; i < 9; i++) {
-      tl.to("#c" + i, { opacity: 1, y: 0, duration: 0.05, ease: "power2.out" }, 0.25 + i * 0.06);
+      tl.to("#c" + i, { opacity: 1, y: 0, duration: 0.05, ease: "power2.out" }, 0.50 + i * 0.06);
     }
 
-    tl.to("#s8-btn", { scale: 1.08, duration: 0.22, ease: "power2.out" }, 0.95)
-      .to("#s8-btn", { scale: 1.00, duration: 0.24, ease: "power2.inOut" }, 1.18)
-      .to("#s8-cursor", { opacity: 0.15, duration: 0.20, ease: "none" }, 1.00)
-      .to("#s8-cursor", { opacity: 1.0, duration: 0.20, ease: "none" }, 1.25)
-      .to("#s8-stage", { scale: 1.04, duration: 0.95, ease: "sine.inOut" }, 1.25)
-      // Clean horizontal wipe into s1_hook (#E05A47 comisiones)
-      .to("#s8-wipe-out", { xPercent: 0, duration: 0.26, ease: "power4.inOut" }, 2.34);
+    tl.to("#s8-cursor", { opacity: 0.15, duration: 0.22, ease: "none" }, 1.25)
+      .to("#s8-cursor", { opacity: 1.0, duration: 0.22, ease: "none" }, 1.50)
+      .to("#s8-cursor", { opacity: 0.15, duration: 0.22, ease: "none" }, 1.85)
+      .to("#s8-cursor", { opacity: 1.0, duration: 0.22, ease: "none" }, 2.10)
+      .to("#s8-cursor", { opacity: 0.15, duration: 0.22, ease: "none" }, 2.45)
+      .to("#s8-cursor", { opacity: 1.0, duration: 0.22, ease: "none" }, 2.70)
+      .to("#s8-btn", { scale: 1.08, duration: 0.28, ease: "power2.out" }, 1.45)
+      .to("#s8-btn", { scale: 1.00, duration: 0.30, ease: "power2.inOut" }, 1.75)
+      .to("#s8-btn", { scale: 1.07, duration: 0.28, ease: "power2.out" }, 2.55)
+      .to("#s8-btn", { scale: 1.00, duration: 0.30, ease: "power2.inOut" }, 2.85)
+      .to("#s8-stage", { scale: 1.028, duration: 2.30, ease: "sine.inOut" }, 1.55);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s8_tiktok_outro"] = tl;
