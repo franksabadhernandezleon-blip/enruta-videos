@@ -15,10 +15,10 @@
       height: 1920px;
       z-index: 1;
     }
-    /* Phase A (0.00 - 2.10s local): Deja de regalar margen */
+    /* Phase A (0.00 - 1.95s local): Clean punch exiting BEFORE #s4-close enters */
     #s4-punch {
       position: absolute;
-      top: 280px;
+      top: 300px;
       left: 64px;
       right: 64px;
       display: flex;
@@ -28,39 +28,26 @@
       gap: 14px;
       z-index: 20;
     }
-    .p-kicker {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: 3.5px;
-      color: #FBBF24;
-      text-transform: uppercase;
-    }
     .p-line1 {
-      font-size: 74px;
-      font-weight: 900;
+      font-size: 68px;
+      font-weight: 800;
       color: #F4F6F5;
-      line-height: 1.04;
-      letter-spacing: -2px;
+      line-height: 1.06;
+      letter-spacing: -1.8px;
     }
-    .p-line2 {
-      font-size: 92px;
-      font-weight: 900;
-      color: #E05A47;
-      line-height: 1.0;
-      letter-spacing: -2.5px;
-    }
+    .p-line1 span { color: #E05A47; }
     .p-bar {
-      width: 300px;
-      height: 8px;
+      width: 160px;
+      height: 4px;
       border-radius: 999px;
       background: #FBBF24;
       margin-top: 8px;
     }
 
-    /* Phase B (2.10 - 6.15s local): Bevelled 3D emblem (zero fuzzy halo) + single closing CTA */
+    /* Phase B (2.20 - 6.15s local): Crisp bevelled emblem + single CTA well above lowered 3D route */
     #s4-close {
       position: absolute;
-      top: 245px;
+      top: 290px;
       left: 56px;
       right: 56px;
       display: flex;
@@ -76,32 +63,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: 22px;
       transform-style: preserve-3d;
     }
-    /* Relief 3D badge with subtle lateral rim highlight & clean crisp shadow (no yellow halo) */
     .lockup-mark {
-      width: 144px;
-      height: 144px;
-      border-radius: 34px;
+      width: 132px;
+      height: 132px;
+      border-radius: 30px;
       overflow: hidden;
       background: linear-gradient(145deg, #FFFFFF 0%, #E7ECEA 100%);
-      border-top: 3px solid rgba(255, 255, 255, 0.95);
-      border-left: 3px solid rgba(255, 255, 255, 0.85);
-      border-right: 3px solid rgba(8, 23, 29, 0.45);
-      border-bottom: 5px solid rgba(8, 23, 29, 0.55);
-      box-shadow:
-        10px 18px 36px rgba(0, 0, 0, 0.52),
-        inset 0 2px 6px rgba(255, 255, 255, 0.7);
+      border-top: 2px solid rgba(255, 255, 255, 0.92);
+      border-left: 2px solid rgba(255, 255, 255, 0.85);
+      border-right: 2px solid rgba(8, 23, 29, 0.35);
+      border-bottom: 4px solid rgba(8, 23, 29, 0.45);
+      box-shadow: 0 20px 40px rgba(4, 15, 20, 0.38);
       flex-shrink: 0;
       position: relative;
-    }
-    .lockup-mark::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 48%);
-      pointer-events: none;
     }
     .lockup-mark img {
       width: 100%;
@@ -110,32 +87,29 @@
       display: block;
     }
     .lockup-word {
-      font-size: 98px;
-      font-weight: 900;
-      letter-spacing: -3px;
+      font-size: 88px;
+      font-weight: 800;
+      letter-spacing: -2.5px;
       color: #F4F6F5;
-      text-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
     .tiktok-handle {
-      padding: 12px 28px;
+      padding: 10px 24px;
       border-radius: 999px;
-      background: rgba(8, 23, 29, 0.94);
-      border: 2.5px solid #FBBF24;
-      font-size: 32px;
-      font-weight: 900;
+      background: rgba(11, 35, 44, 0.90);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      font-size: 28px;
+      font-weight: 700;
       color: #FBBF24;
-      letter-spacing: 0.4px;
     }
     .cta-single-box {
-      padding: 26px 44px;
+      padding: 24px 44px;
       border-radius: 999px;
       background: #E05A47;
-      border: 3px solid #F4F6F5;
+      border: 1px solid rgba(244, 246, 245, 0.28);
       color: #F4F6F5;
-      font-size: 37px;
-      font-weight: 900;
-      letter-spacing: 0.2px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      font-size: 36px;
+      font-weight: 800;
+      box-shadow: 0 18px 36px rgba(4, 15, 20, 0.34);
     }
   </style>
 
@@ -143,9 +117,7 @@
     <canvas id="s4-3d" width="1080" height="1920"></canvas>
 
     <div id="s4-punch">
-      <div class="p-kicker">TU RUTA · TU GANANCIA</div>
-      <div class="p-line1">DEJA DE REGALAR</div>
-      <div class="p-line2">MARGEN</div>
+      <div class="p-line1">DEJA DE REGALAR <span>MARGEN</span></div>
       <div class="p-bar" id="s4-pbar"></div>
     </div>
 
@@ -167,7 +139,8 @@
   <script>
     if (window.ENRUTA_ROUTE3D) {
       window.ENRUTA_ROUTE3D("s4-3d", {
-        horizonY: 0.48,
+        horizonY: 0.60,
+        routeMaxZ: 18.0,
         startOffset: 20.25,
         camSpeed: 225.0 / 26.4,
         loopDuration: 26.4,
@@ -176,17 +149,18 @@
 
     const tl = gsap.timeline({ paused: true });
 
-    // 20.25 - 26.40s global (6.15s local): Punch -> 3D bevelled emblem + single CTA -> clean loop exit to 00:00
-    tl.fromTo("#s4-punch", { y: 26, opacity: 0.90 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.00)
-      .fromTo("#s4-pbar", { scaleX: 0.2 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.04)
-      .to("#s4-punch", { y: -30, opacity: 0, duration: 0.35, ease: "power2.in" }, 1.85)
+    // 20.25 - 26.40s global (6.15s local): Clean punch exits by 22.15s -> closing lockup above lowered route -> pull-back dissolve into 00:00
+    tl.fromTo("#s4-punch", { y: 22, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.00)
+      .fromTo("#s4-pbar", { scaleX: 0.25 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.04)
+      .to("#s4-punch", { y: -26, opacity: 0, duration: 0.32, ease: "power2.in" }, 1.62)
 
-      .fromTo("#s4-close", { y: 36, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.50, ease: "power3.out", immediateRender: false }, 2.05)
-      .fromTo("#s4-emblem", { rotateY: -12 }, { rotateY: 6, duration: 1.80, ease: "sine.inOut", immediateRender: false }, 2.15)
-      .to("#s4-emblem", { rotateY: 0, duration: 1.40, ease: "sine.inOut" }, 4.00)
-      .to("#s4-cta", { scale: 1.05, duration: 0.32, ease: "power2.out" }, 3.20)
-      .to("#s4-cta", { scale: 1.00, duration: 0.36, ease: "power2.inOut" }, 3.54)
-      .to("#s4-close", { opacity: 0, y: -18, duration: 0.40, ease: "power2.in" }, 5.72);
+      .fromTo("#s4-close", { y: 30, scale: 0.95, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.50, ease: "power3.out", immediateRender: false }, 2.15)
+      .fromTo("#s4-emblem", { rotateY: -10 }, { rotateY: 5, duration: 1.80, ease: "sine.inOut", immediateRender: false }, 2.25)
+      .to("#s4-emblem", { rotateY: 0, duration: 1.15, ease: "sine.inOut" }, 4.10)
+      .to("#s4-cta", { scale: 1.04, duration: 0.32, ease: "power2.out" }, 3.25)
+      .to("#s4-cta", { scale: 1.00, duration: 0.34, ease: "power2.inOut" }, 3.60)
+      // Editorial pull-back returning cleanly into 00:00 frame
+      .to("#s4-close", { scale: 0.88, opacity: 0, duration: 0.78, ease: "power2.inOut" }, 5.34);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s4_fan_bid"] = tl;

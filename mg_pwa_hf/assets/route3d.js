@@ -1,6 +1,6 @@
 // Deterministic 3D fly-through engine for ENRUTA (HyperFrames hf-seek compatible)
-// Periodic world math over LOOP_PERIOD = 45.0 units (10 * cellStep = 30 * zStep)
-// so a 26.40s reel at camSpeed = 225.0 / 26.40 loops frame-accurately back to 00:00.
+// Editorial atmospheric depth fog + periodic world math over LOOP_PERIOD = 45.0 units
+// so 26.40s at camSpeed = 225.0 / 26.40 loops frame-accurately back to 00:00.
 (function () {
   var LOOP_PERIOD = 45.0;
   var CELL_STEP = 4.5;
@@ -21,17 +21,19 @@
     var o = Object.assign(
       {
         bg: "#0F2D37",
-        gridColor: "42, 118, 138",
+        gridColor: "38, 108, 128",
         routeColor: "#E05A47",
         beaconColor: "#FBBF24",
-        horizonY: 0.48,
+        horizonY: 0.57,
         camSpeed: 225.0 / 26.4,
         startOffset: 0.0,
         loopDuration: 26.4,
-        beaconZ: 15.0,
+        beaconZ: 13.5,
+        routeMaxZ: 21.0,
         buildings: true,
         radarArcs: true,
         motes: true,
+        dofFog: true,
       },
       opts || {}
     );
@@ -41,14 +43,14 @@
 
     function terrainHeight(x, zWorld) {
       return (
-        Math.sin(x * 0.24) * 0.48 +
-        Math.cos(zWorld * kPeriod) * 0.36 +
-        Math.sin(x * 0.14 + zWorld * kPeriod * 2) * 0.24
+        Math.sin(x * 0.24) * 0.44 +
+        Math.cos(zWorld * kPeriod) * 0.34 +
+        Math.sin(x * 0.14 + zWorld * kPeriod * 2) * 0.22
       );
     }
 
     function routeCenterX(zWorld) {
-      return Math.sin(zWorld * kPeriod) * 2.4 + Math.cos(zWorld * kPeriod * 2) * 0.9;
+      return Math.sin(zWorld * kPeriod) * 2.2 + Math.cos(zWorld * kPeriod * 2) * 0.85;
     }
 
     function project(x, y, z, camX, camY) {
@@ -62,9 +64,9 @@
       };
     }
 
-    function drawBuilding3D(bx, bzDepth, bw, bd, bh, camX, camY, fog, hasBeaconStrip) {
+    function drawBuilding3D(bx, bzDepth, bw, bd, bh, camX, camY, fog, hasAccent) {
       var zWorld = (o.startOffset + lastT) * o.camSpeed + bzDepth;
-      var yBase = 1.45 + terrainHeight(bx, zWorld) * 0.46;
+      var yBase = 1.45 + terrainHeight(bx, zWorld) * 0.44;
       var yTop = yBase - bh;
       var hx = bw * 0.5;
       var hz = bd * 0.5;
@@ -84,10 +86,11 @@
 
       if (!fbl || !fbr || !ftl || !ftr || !btl || !btr) return;
 
-      var f = Math.max(0.08, fog);
+      // Soft depth-of-field fog curve so distant buildings dissolve cleanly into #0F2D37
+      var f = Math.pow(Math.max(0.0, fog), 1.35);
+      if (f <= 0.04) return;
       ctx.save();
 
-      // Shadowed inner side face (#07161C) for crisp 3D depth
       if (bx > camX && bbl) {
         ctx.beginPath();
         ctx.moveTo(fbl.x, fbl.y);
@@ -95,7 +98,7 @@
         ctx.lineTo(btl.x, btl.y);
         ctx.lineTo(bbl.x, bbl.y);
         ctx.closePath();
-        ctx.fillStyle = "rgba(7, 22, 28, " + (0.96 * f).toFixed(3) + ")";
+        ctx.fillStyle = "rgba(8, 24, 30, " + (0.92 * f).toFixed(3) + ")";
         ctx.fill();
       } else if (bx < camX && bbr) {
         ctx.beginPath();
@@ -104,44 +107,41 @@
         ctx.lineTo(btr.x, btr.y);
         ctx.lineTo(bbr.x, bbr.y);
         ctx.closePath();
-        ctx.fillStyle = "rgba(7, 22, 28, " + (0.96 * f).toFixed(3) + ")";
+        ctx.fillStyle = "rgba(8, 24, 30, " + (0.92 * f).toFixed(3) + ")";
         ctx.fill();
       }
 
-      // Lit top roof plane (#1C5263) with crisp rim light
       ctx.beginPath();
       ctx.moveTo(ftl.x, ftl.y);
       ctx.lineTo(ftr.x, ftr.y);
       ctx.lineTo(btr.x, btr.y);
       ctx.lineTo(btl.x, btl.y);
       ctx.closePath();
-      ctx.fillStyle = "rgba(28, 82, 99, " + (0.92 * f).toFixed(3) + ")";
+      ctx.fillStyle = "rgba(24, 71, 86, " + (0.86 * f).toFixed(3) + ")";
       ctx.fill();
 
-      // Crisp front face (#113542 -> #0F2D37 gradient)
       ctx.beginPath();
       ctx.moveTo(fbl.x, fbl.y);
       ctx.lineTo(ftl.x, ftl.y);
       ctx.lineTo(ftr.x, ftr.y);
       ctx.lineTo(fbr.x, fbr.y);
       ctx.closePath();
-      ctx.fillStyle = "rgba(17, 53, 66, " + (0.94 * f).toFixed(3) + ")";
+      ctx.fillStyle = "rgba(15, 45, 55, " + (0.94 * f).toFixed(3) + ")";
       ctx.fill();
 
-      // Specular top-edge & silhouette wireframe (#3A8FA6)
-      ctx.strokeStyle = "rgba(58, 143, 166, " + (0.68 * f).toFixed(3) + ")";
-      ctx.lineWidth = Math.max(1.2, 2.1 * f);
+      // Subtle hairline edge (no neon outlines)
+      ctx.strokeStyle = "rgba(72, 146, 166, " + (0.36 * f).toFixed(3) + ")";
+      ctx.lineWidth = Math.max(1.0, 1.5 * f);
       ctx.stroke();
 
-      // Crisp top lip highlight
-      ctx.beginPath();
-      ctx.moveTo(ftl.x, ftl.y);
-      ctx.lineTo(ftr.x, ftr.y);
-      ctx.strokeStyle = hasBeaconStrip
-        ? "rgba(251, 191, 36, " + (0.85 * f).toFixed(3) + ")"
-        : "rgba(148, 212, 228, " + (0.50 * f).toFixed(3) + ")";
-      ctx.lineWidth = Math.max(1.4, 2.6 * f);
-      ctx.stroke();
+      if (hasAccent) {
+        ctx.beginPath();
+        ctx.moveTo(ftl.x, ftl.y);
+        ctx.lineTo(ftr.x, ftr.y);
+        ctx.strokeStyle = "rgba(251, 191, 36, " + (0.55 * f).toFixed(3) + ")";
+        ctx.lineWidth = Math.max(1.2, 2.0 * f);
+        ctx.stroke();
+      }
 
       ctx.restore();
     }
@@ -151,28 +151,25 @@
       lastT = t;
       var globalT = o.startOffset + t;
       var travel = globalT * o.camSpeed;
-      var camX = routeCenterX(travel + 4.5) * 0.48;
+      var camX = routeCenterX(travel + 4.5) * 0.46;
       var camY = -2.85 + Math.sin((globalT / o.loopDuration) * Math.PI * 6) * 0.14;
       var hY = H * o.horizonY;
 
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = o.bg;
-      ctx.fillRect(0, 0, W, H);
 
-      // Clean Petroleo horizon depth band (zero yellow wash)
       var skyGrad = ctx.createLinearGradient(0, 0, 0, H);
-      skyGrad.addColorStop(0, "#0B222A");
-      skyGrad.addColorStop(Math.max(0.1, o.horizonY - 0.04), "#0F2D37");
-      skyGrad.addColorStop(Math.min(0.95, o.horizonY + 0.18), "#091B22");
-      skyGrad.addColorStop(1, "#071419");
+      skyGrad.addColorStop(0, "#0B232C");
+      skyGrad.addColorStop(Math.max(0.12, o.horizonY - 0.05), "#0F2D37");
+      skyGrad.addColorStop(Math.min(0.95, o.horizonY + 0.18), "#0A1E26");
+      skyGrad.addColorStop(1, "#08171D");
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // 3D Terrain Grid
+      // Ground grid fading gently into atmospheric fog
       var zMin = 2.0;
-      var zMax = 38.0;
+      var zMax = 34.0;
       var zStep = 1.5;
-      var xCols = 14;
+      var xCols = 13;
       var xSpan = 1.75;
       var zMod = ((travel % zStep) + zStep) % zStep;
 
@@ -180,14 +177,14 @@
         var zDepth = z - zMod;
         if (zDepth <= 0.65) continue;
         var zWorld = travel + zDepth;
-        var fog = Math.max(0, Math.min(1, 1 - (zDepth - 2) / 34));
-        if (fog <= 0.02) continue;
+        var fog = Math.max(0, Math.min(1, 1 - (zDepth - 2) / 30));
+        if (fog <= 0.03) continue;
 
         ctx.beginPath();
         var started = false;
         for (var xi = -xCols; xi <= xCols; xi++) {
           var x = xi * xSpan;
-          var y = 1.42 + terrainHeight(x, zWorld) * 0.56;
+          var y = 1.42 + terrainHeight(x, zWorld) * 0.52;
           var p = project(x, y, zDepth, camX, camY);
           if (!p) continue;
           if (!started) {
@@ -197,8 +194,8 @@
             ctx.lineTo(p.x, p.y);
           }
         }
-        ctx.strokeStyle = "rgba(" + o.gridColor + ", " + (0.48 * fog).toFixed(3) + ")";
-        ctx.lineWidth = Math.max(1.0, 2.2 * fog);
+        ctx.strokeStyle = "rgba(" + o.gridColor + ", " + (0.34 * fog).toFixed(3) + ")";
+        ctx.lineWidth = Math.max(1.0, 1.8 * fog);
         ctx.stroke();
       }
 
@@ -210,7 +207,7 @@
           var gzDepth = gz - zMod;
           if (gzDepth <= 0.65) continue;
           var gzWorld = travel + gzDepth;
-          var gy = 1.42 + terrainHeight(gx, gzWorld) * 0.56;
+          var gy = 1.42 + terrainHeight(gx, gzWorld) * 0.52;
           var gp = project(gx, gy, gzDepth, camX, camY);
           if (!gp) continue;
           if (!gStarted) {
@@ -220,43 +217,43 @@
             ctx.lineTo(gp.x, gp.y);
           }
         }
-        ctx.strokeStyle = "rgba(" + o.gridColor + ", 0.24)";
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = "rgba(" + o.gridColor + ", 0.18)";
+        ctx.lineWidth = 1.2;
         ctx.stroke();
       }
 
-      // Crisp 3D #0F2D37 city buildings flanking the route (back-to-front)
+      // Minimalist 3D city silhouettes
       if (o.buildings) {
         var baseIdx = Math.floor(travel / CELL_STEP);
         var items = [];
         for (var idx = baseIdx + 8; idx >= baseIdx + 1; idx--) {
           var bDepth = idx * CELL_STEP - travel;
-          if (bDepth < 2.2 || bDepth > 36) continue;
-          var bFog = Math.max(0, Math.min(1, 1 - (bDepth - 2.2) / 33));
+          if (bDepth < 2.4 || bDepth > 34) continue;
+          var bFog = Math.max(0, Math.min(1, 1 - (bDepth - 2.4) / 31));
           var rc = routeCenterX(idx * CELL_STEP);
 
-          var hL = 1.9 + hash(idx * 3 + 1) * 3.8;
-          var xL = rc - (4.6 + hash(idx * 7 + 2) * 3.8);
+          var hL = 1.8 + hash(idx * 3 + 1) * 3.4;
+          var xL = rc - (4.8 + hash(idx * 7 + 2) * 3.6);
           items.push({
             x: xL,
             z: bDepth,
-            w: 2.0 + hash(idx * 2 + 1) * 1.1,
-            d: 1.9,
+            w: 1.9 + hash(idx * 2 + 1) * 1.0,
+            d: 1.8,
             h: hL,
             fog: bFog,
-            strip: idx % 3 === 0,
+            strip: idx % 4 === 0,
           });
 
-          var hR = 1.9 + hash(idx * 5 + 3) * 3.8;
-          var xR = rc + (4.6 + hash(idx * 9 + 4) * 3.8);
+          var hR = 1.8 + hash(idx * 5 + 3) * 3.4;
+          var xR = rc + (4.8 + hash(idx * 9 + 4) * 3.6);
           items.push({
             x: xR,
             z: bDepth,
-            w: 2.0 + hash(idx * 4 + 3) * 1.1,
-            d: 1.9,
+            w: 1.9 + hash(idx * 4 + 3) * 1.0,
+            d: 1.8,
             h: hR,
             fog: bFog,
-            strip: idx % 3 === 1,
+            strip: idx % 4 === 2,
           });
         }
         items.sort(function (a, b) { return b.z - a.z; });
@@ -266,136 +263,145 @@
         }
       }
 
-      // 3D Radar Arcs (#FBBF24)
+      // Radar pulse rings (#FBBF24)
       if (o.radarArcs) {
         var rz = o.beaconZ;
         var rWorld = travel + rz;
         var rx = routeCenterX(rWorld);
-        var ry = 1.24 + terrainHeight(rx, rWorld) * 0.48;
+        var ry = 1.24 + terrainHeight(rx, rWorld) * 0.45;
         var rp = project(rx, ry, rz, camX, camY);
         if (rp) {
           for (var a = 0; a < 3; a++) {
             var phase = (globalT * 0.55 + a * 0.33) % 1;
-            var rad = (52 + phase * 240) * (rp.s / 95);
-            var fade = (1 - phase) * 0.72;
+            var rad = (48 + phase * 220) * (rp.s / 95);
+            var fade = (1 - phase) * 0.62;
             ctx.save();
             ctx.beginPath();
             ctx.ellipse(rp.x, rp.y, rad * 1.55, rad * 0.48, 0, Math.PI * 1.08, Math.PI * 1.92);
             ctx.strokeStyle = "rgba(251, 191, 36, " + fade.toFixed(3) + ")";
-            ctx.lineWidth = 3.5;
+            ctx.lineWidth = 3.0;
             ctx.stroke();
 
             ctx.beginPath();
             ctx.ellipse(rp.x, rp.y, rad * 1.55, rad * 0.48, 0, Math.PI * 0.12, Math.PI * 0.88);
-            ctx.strokeStyle = "rgba(251, 191, 36, " + (fade * 0.65).toFixed(3) + ")";
-            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = "rgba(251, 191, 36, " + (fade * 0.55).toFixed(3) + ")";
+            ctx.lineWidth = 2.0;
             ctx.stroke();
             ctx.restore();
           }
         }
       }
 
-      // 3D Elevated Route Ribbon (#E05A47 + crisp #F4F6F5 core thread)
+      // Route ribbon capped cleanly at o.routeMaxZ and faded smoothly by segment so it never cuts behind upper CTA blocks
       var routePts = [];
-      for (var rStep = 34.0; rStep >= 1.8; rStep -= 0.75) {
+      for (var rStep = o.routeMaxZ; rStep >= 1.8; rStep -= 0.75) {
         var zW = travel + rStep;
         var rcx = routeCenterX(zW);
-        var rcy = 1.22 + terrainHeight(rcx, zW) * 0.48;
+        var rcy = 1.22 + terrainHeight(rcx, zW) * 0.45;
         var pt = project(rcx, rcy, rStep, camX, camY);
-        if (pt) routePts.push(pt);
+        if (pt) {
+          pt.fade = Math.max(0, Math.min(1, (o.routeMaxZ - rStep) / 6.5));
+          routePts.push(pt);
+        }
       }
 
       if (routePts.length > 2) {
         ctx.save();
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
+        for (var seg = 0; seg < routePts.length - 1; seg++) {
+          var p0 = routePts[seg];
+          var p1 = routePts[seg + 1];
+          var al = Math.min(p0.fade, p1.fade);
+          if (al <= 0.02) continue;
 
-        ctx.beginPath();
-        ctx.moveTo(routePts[0].x, routePts[0].y);
-        for (var i = 1; i < routePts.length; i++) ctx.lineTo(routePts[i].x, routePts[i].y);
-        ctx.strokeStyle = "rgba(224, 90, 71, 0.34)";
-        ctx.lineWidth = 22;
-        ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = "rgba(224, 90, 71, " + (0.28 * al).toFixed(3) + ")";
+          ctx.lineWidth = 18;
+          ctx.stroke();
 
-        ctx.beginPath();
-        ctx.moveTo(routePts[0].x, routePts[0].y);
-        for (var j = 1; j < routePts.length; j++) ctx.lineTo(routePts[j].x, routePts[j].y);
-        ctx.strokeStyle = o.routeColor;
-        ctx.lineWidth = 9;
-        ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = "rgba(224, 90, 71, " + (0.95 * al).toFixed(3) + ")";
+          ctx.lineWidth = 7.5;
+          ctx.stroke();
 
-        ctx.beginPath();
-        ctx.moveTo(routePts[0].x, routePts[0].y);
-        for (var k = 1; k < routePts.length; k++) ctx.lineTo(routePts[k].x, routePts[k].y);
-        ctx.strokeStyle = "rgba(244, 246, 245, 0.58)";
-        ctx.lineWidth = 2.4;
-        ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = "rgba(244, 246, 245, " + (0.52 * al).toFixed(3) + ")";
+          ctx.lineWidth = 2.0;
+          ctx.stroke();
+        }
         ctx.restore();
       }
 
-      // 3D Pulsing Beacon Marker (#FBBF24)
+      // 3D Beacon Marker (#FBBF24)
       var bz = o.beaconZ;
       var bWorld = travel + bz;
       var bpx = routeCenterX(bWorld);
-      var bpy = 1.20 + terrainHeight(bpx, bWorld) * 0.48;
+      var bpy = 1.20 + terrainHeight(bpx, bWorld) * 0.45;
       var bp = project(bpx, bpy, bz, camX, camY);
       if (bp) {
         var pulse = (globalT * 1.4) % 1;
         for (var r = 0; r < 2; r++) {
           var rPhase = (pulse + r * 0.5) % 1;
-          var rad2 = (22 + rPhase * 74) * (bp.s / 95);
+          var rad2 = (20 + rPhase * 68) * (bp.s / 95);
           ctx.save();
           ctx.beginPath();
           ctx.ellipse(bp.x, bp.y, rad2 * 1.45, rad2 * 0.52, 0, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(251, 191, 36, " + (0.9 * (1 - rPhase)).toFixed(3) + ")";
-          ctx.lineWidth = 3.8;
+          ctx.strokeStyle = "rgba(251, 191, 36, " + (0.85 * (1 - rPhase)).toFixed(3) + ")";
+          ctx.lineWidth = 3.2;
           ctx.stroke();
           ctx.restore();
         }
-        var stemTop = project(bpx, bpy - 1.6, bz, camX, camY);
+        var stemTop = project(bpx, bpy - 1.5, bz, camX, camY);
         if (stemTop) {
           ctx.beginPath();
           ctx.moveTo(bp.x, bp.y);
           ctx.lineTo(stemTop.x, stemTop.y);
           ctx.strokeStyle = "rgba(251, 191, 36, 0.85)";
-          ctx.lineWidth = 3.2;
+          ctx.lineWidth = 2.8;
           ctx.stroke();
 
           ctx.beginPath();
-          ctx.arc(stemTop.x, stemTop.y, Math.max(9, 13 * (bp.s / 95)), 0, Math.PI * 2);
+          ctx.arc(stemTop.x, stemTop.y, Math.max(8, 12 * (bp.s / 95)), 0, Math.PI * 2);
           ctx.fillStyle = o.beaconColor;
           ctx.fill();
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = "#08171D";
-          ctx.stroke();
         }
       }
 
-      // Deterministic 3D depth motes (#FBBF24 / #F4F6F5) synced cleanly across loop
+      // Subtle atmospheric depth particles
       if (o.motes) {
-        for (var m = 0; m < 28; m++) {
-          var mPeriodZ = ((m * 1.65 - (travel % LOOP_PERIOD) + LOOP_PERIOD) % LOOP_PERIOD);
-          var mz = 3.5 + (mPeriodZ / LOOP_PERIOD) * 30.0;
-          var mx = (hash(m + 2) - 0.5) * 18.0;
-          var my = -4.2 + hash(m + 5) * 4.6 + Math.sin((globalT / o.loopDuration) * Math.PI * 4 + m) * 0.25;
+        for (var m = 0; m < 24; m++) {
+          var mPeriodZ = ((m * 1.85 - (travel % LOOP_PERIOD) + LOOP_PERIOD) % LOOP_PERIOD);
+          var mz = 4.0 + (mPeriodZ / LOOP_PERIOD) * 26.0;
+          var mx = (hash(m + 2) - 0.5) * 16.0;
+          var my = -4.0 + hash(m + 5) * 4.4 + Math.sin((globalT / o.loopDuration) * Math.PI * 4 + m) * 0.22;
           var mp = project(mx, my, mz, camX, camY);
           if (!mp) continue;
-          var mAlpha = Math.max(0, Math.min(0.85, (1 - mz / 34) * 0.85));
+          var mAlpha = Math.max(0, Math.min(0.65, (1 - mz / 30) * 0.65));
           ctx.fillStyle = m % 3 === 0
             ? "rgba(251, 191, 36, " + mAlpha.toFixed(3) + ")"
-            : "rgba(244, 246, 245, " + (mAlpha * 0.65).toFixed(3) + ")";
+            : "rgba(244, 246, 245, " + (mAlpha * 0.55).toFixed(3) + ")";
           ctx.beginPath();
-          ctx.arc(mp.x, mp.y, Math.max(1.8, 3.8 * (1 - mz / 35)), 0, Math.PI * 2);
+          ctx.arc(mp.x, mp.y, Math.max(1.5, 3.2 * (1 - mz / 32)), 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // Soft top/bottom vignette keeping horizon crisp
-      var fogBand = ctx.createLinearGradient(0, hY - 50, 0, hY + 120);
-      fogBand.addColorStop(0, "rgba(15, 45, 55, 0.45)");
-      fogBand.addColorStop(1, "rgba(15, 45, 55, 0)");
-      ctx.fillStyle = fogBand;
-      ctx.fillRect(0, hY - 50, W, 170);
+      // Subtle depth-of-field fog band softly veiling distant horizon
+      if (o.dofFog) {
+        var fogBand = ctx.createLinearGradient(0, hY - 90, 0, hY + 140);
+        fogBand.addColorStop(0, "rgba(15, 45, 55, 0)");
+        fogBand.addColorStop(0.45, "rgba(15, 45, 55, 0.72)");
+        fogBand.addColorStop(1, "rgba(15, 45, 55, 0)");
+        ctx.fillStyle = fogBand;
+        ctx.fillRect(0, hY - 90, W, 230);
+      }
     }
 
     render(0);

@@ -26,5 +26,5 @@ Sin comisiones escondidas:
 pago directo al motorizado.
 
 7
-00:00:20,350 --> 00:00:22,600
+00:00:20,350 --> 00:00:22,150
 Deja de regalar margen en cada viaje.
