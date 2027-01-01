@@ -1,30 +1,26 @@
 1
-00:00:00,100 --> 00:00:02,260
+00:00:00,100 --> 00:00:02,220
 ¿Te quitan parte de cada carrera?
 
 2
-00:00:02,320 --> 00:00:05,160
+00:00:02,280 --> 00:00:04,920
 En ENRUTA cobras directo del cliente.
 
 3
-00:00:05,300 --> 00:00:09,900
+00:00:05,080 --> 00:00:09,650
 Abres el link, ves la tasa BCV
 y eliges mototaxi o delivery
 
 4
-00:00:09,980 --> 00:00:12,060
+00:00:09,750 --> 00:00:11,920
 pujando tu tarifa en el radar.
 
 5
-00:00:12,180 --> 00:00:15,750
+00:00:12,050 --> 00:00:15,680
 Si tienes moto, activas tu cuenta
 directo en minutos.
 
 6
-00:00:15,850 --> 00:00:20,240
+00:00:15,780 --> 00:00:20,150
 Sin comisiones escondidas:
 pago directo al motorizado.
-
-7
-00:00:20,350 --> 00:00:22,150
-Deja de regalar margen en cada viaje.

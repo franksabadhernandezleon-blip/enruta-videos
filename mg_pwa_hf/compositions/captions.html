@@ -11,7 +11,7 @@
       position: absolute;
       left: 64px;
       right: 64px;
-      top: 1175px;
+      top: 1205px;
       display: flex;
       justify-content: center;
       z-index: 40;
@@ -21,9 +21,9 @@
       max-width: 952px;
       padding: 16px 32px;
       border-radius: 18px;
-      background: rgba(11, 34, 42, 0.88);
-      border: 1px solid rgba(244, 246, 245, 0.14);
-      box-shadow: 0 12px 28px rgba(4, 15, 20, 0.34);
+      background: rgba(11, 34, 42, 0.90);
+      border: 1px solid rgba(244, 246, 245, 0.16);
+      box-shadow: 0 12px 28px rgba(4, 15, 20, 0.36);
       color: #F4F6F5;
       font-size: 36px;
       font-weight: 700;
@@ -41,35 +41,31 @@
   </div>
   <script>
     const FALLBACK_SRT = `1
-00:00:00,100 --> 00:00:02,260
+00:00:00,100 --> 00:00:02,220
 ¿Te quitan parte de cada carrera?
 
 2
-00:00:02,320 --> 00:00:05,160
+00:00:02,280 --> 00:00:04,920
 En ENRUTA cobras directo del cliente.
 
 3
-00:00:05,300 --> 00:00:09,900
+00:00:05,080 --> 00:00:09,650
 Abres el link, ves la tasa BCV
 y eliges mototaxi o delivery
 
 4
-00:00:09,980 --> 00:00:12,060
+00:00:09,750 --> 00:00:11,920
 pujando tu tarifa en el radar.
 
 5
-00:00:12,180 --> 00:00:15,750
+00:00:12,050 --> 00:00:15,680
 Si tienes moto, activas tu cuenta
 directo en minutos.
 
 6
-00:00:15,850 --> 00:00:20,240
+00:00:15,780 --> 00:00:20,150
 Sin comisiones escondidas:
-pago directo al motorizado.
-
-7
-00:00:20,350 --> 00:00:22,150
-Deja de regalar margen en cada viaje.`;
+pago directo al motorizado.`;
 
     const KW_REGEX = /(ENRUTA|directo|BCV|mototaxi|delivery|radar|moto|motorizado|link|margen)/gi;
 
@@ -126,6 +122,11 @@ Deja de regalar margen en cada viaje.`;
     } catch (_) {}
 
     function renderAt(t) {
+      // Hide bottom captions during 20.20s+ so closing lockup never duplicates bottom text
+      if (t >= 20.20) {
+        host.replaceChildren();
+        return;
+      }
       const active = cues.find((c) => t >= c.start && t < c.end);
       host.replaceChildren();
       if (!active) return;

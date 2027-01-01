@@ -15,7 +15,6 @@
       height: 1920px;
       z-index: 1;
     }
-    /* Editorial max 2 sizes: 48px display / 24px UI pills & labels */
     .rhythm-bar {
       position: absolute;
       top: 56px;
@@ -37,7 +36,7 @@
       letter-spacing: 0.8px;
     }
 
-    /* Phase A: Tilted 3D registration mockup above captions (155 + 840 = 995px < 1175px) */
+    /* Phase A: Tilted 3D rider registration mockup above captions */
     #s3-reg-wrap {
       position: absolute;
       top: 155px;
@@ -46,14 +45,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      perspective: 1200px;
+      perspective: 1100px;
       z-index: 18;
     }
     .reg-sub {
       font-size: 24px;
       font-weight: 700;
       color: #FBBF24;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       margin-bottom: 16px;
     }
@@ -63,7 +62,7 @@
       border-radius: 42px;
       border: 8px solid #091D24;
       background: #091D24;
-      box-shadow: 0 24px 48px rgba(4, 15, 20, 0.36);
+      box-shadow: 0 26px 52px rgba(4, 15, 20, 0.40);
       overflow: hidden;
       position: relative;
       transform-style: preserve-3d;
@@ -75,8 +74,24 @@
       object-position: top center;
       display: block;
     }
+    #s3-reg-badge {
+      position: absolute;
+      right: 40px;
+      top: 410px;
+      padding: 14px 22px;
+      border-radius: 18px;
+      background: rgba(11, 35, 44, 0.94);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 18px 36px rgba(4, 15, 20, 0.36);
+      font-size: 24px;
+      font-weight: 700;
+      color: #F4F6F5;
+      z-index: 26;
+      opacity: 0;
+    }
+    #s3-reg-badge span { color: #FBBF24; }
 
-    /* Phase B (00:16 - 00:20): Real 3D tilted smartphone mockup for Cobro Directo + parallax floating badge */
+    /* Phase B (15.75 - 20.25s global): Tilted 3D smartphone for Cobro Directo */
     #s3-pay-stage {
       position: absolute;
       top: 160px;
@@ -86,7 +101,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      perspective: 1200px;
+      perspective: 1100px;
       z-index: 22;
       opacity: 0;
     }
@@ -109,7 +124,7 @@
       border-radius: 42px;
       border: 8px solid #091D24;
       background: #0B222A;
-      box-shadow: 0 24px 48px rgba(4, 15, 20, 0.38);
+      box-shadow: 0 26px 52px rgba(4, 15, 20, 0.42);
       padding: 32px 24px;
       display: flex;
       flex-direction: column;
@@ -181,8 +196,8 @@
       padding: 14px 22px;
       border-radius: 18px;
       background: rgba(11, 35, 44, 0.94);
-      border: 1px solid rgba(244, 246, 245, 0.16);
-      box-shadow: 0 18px 36px rgba(4, 15, 20, 0.34);
+      border: 1px solid rgba(244, 246, 245, 0.18);
+      box-shadow: 0 18px 36px rgba(4, 15, 20, 0.36);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -205,11 +220,13 @@
     </div>
 
     <div id="s3-reg-wrap">
-      <div class="reg-sub">Activa tu cuenta en minutos</div>
+      <div class="reg-sub">Activa tu moto en ENRUTA</div>
       <div class="phone-frame" id="s3-phone">
-        <img src="assets/shots/rider_modal.png" alt="Registro de motorizado ENRUTA" />
+        <img src="assets/shots/rider_modal.png" alt="Activa tu Moto en ENRUTA" />
       </div>
     </div>
+
+    <div id="s3-reg-badge">Registro en <span>minutos</span></div>
 
     <div id="s3-pay-stage">
       <div class="pay-hdr">Pago <span>100% directo</span></div>
@@ -247,8 +264,9 @@
   <script>
     if (window.ENRUTA_ROUTE3D) {
       window.ENRUTA_ROUTE3D("s3-3d", {
-        horizonY: 0.57,
+        horizonY: 0.56,
         routeMaxZ: 21.0,
+        pulseCount: 4,
         startOffset: 12.00,
         camSpeed: 225.0 / 26.4,
         loopDuration: 26.4,
@@ -262,30 +280,34 @@
       backgroundColor: "rgba(11, 35, 44, 0.90)",
       color: "#F4F6F5",
       borderColor: "rgba(244, 246, 245, 0.16)",
-      duration: 0.22,
+      duration: 0.18,
       ease: "power2.out",
     };
 
-    // 12.00 - 20.25s global (8.25s local): Single active pill -> exits cleanly -> tilted 3D phone for 00:16-00:19
-    tl.fromTo("#s3-phone", { y: 34, scale: 0.92, rotateY: 8 }, { y: 0, scale: 1.0, rotateY: -4, duration: 0.60, ease: "power3.out" }, 0.00)
-      .to("#s3-p1", { scale: 1.08, backgroundColor: "#FBBF24", color: "#091D24", borderColor: "#FBBF24", duration: 0.24, ease: "power2.out" }, 0.25)
-      .to("#s3-p1", OFF, 1.35)
-      .to("#s3-p2", { scale: 1.08, backgroundColor: "#E05A47", color: "#F4F6F5", borderColor: "#E05A47", duration: 0.24, ease: "power2.out" }, 1.50)
-      .to("#s3-p2", OFF, 2.65)
-      .to("#s3-p3", { scale: 1.08, backgroundColor: "#FBBF24", color: "#091D24", borderColor: "#FBBF24", duration: 0.24, ease: "power2.out" }, 2.80)
-      .to("#s3-p3", OFF, 3.65)
+    // 12.00 - 20.25s global (8.25s local): Strong 3D tilt + rapid rhythm cuts + direct payment phone
+    tl.fromTo("#s3-phone", { y: 40, scale: 0.90, rotateY: 14, rotateX: 5 }, { y: 0, scale: 1.0, rotateY: -9, rotateX: 0, duration: 0.52, ease: "power3.out" }, 0.00)
+      .to("#s3-p1", { scale: 1.10, backgroundColor: "#FBBF24", color: "#091D24", borderColor: "#FBBF24", duration: 0.18, ease: "power2.out" }, 0.18)
+      .fromTo("#s3-reg-badge", { opacity: 0, x: 56 }, { opacity: 1, x: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, 0.55)
+      .to("#s3-reg-badge", { x: -16, duration: 2.60, ease: "sine.inOut" }, 0.95)
+      .to("#s3-p1", OFF, 1.25)
+      .to("#s3-p2", { scale: 1.10, backgroundColor: "#E05A47", color: "#F4F6F5", borderColor: "#E05A47", duration: 0.18, ease: "power2.out" }, 1.38)
+      .to("#s3-phone", { rotateY: 8, scale: 1.03, duration: 1.10, ease: "sine.inOut" }, 1.40)
+      .to("#s3-p2", OFF, 2.52)
+      .to("#s3-p3", { scale: 1.10, backgroundColor: "#FBBF24", color: "#091D24", borderColor: "#FBBF24", duration: 0.18, ease: "power2.out" }, 2.66)
+      .to("#s3-p3", OFF, 3.55)
 
-      .to("#s3-rhythm-bar", { y: -80, opacity: 0, duration: 0.34, ease: "power2.in" }, 3.70)
-      .to("#s3-reg-wrap", { x: -1080, opacity: 0, duration: 0.44, ease: "power3.inOut" }, 3.75)
+      .to("#s3-reg-badge", { opacity: 0, x: 40, duration: 0.24, ease: "power2.in" }, 3.58)
+      .to("#s3-rhythm-bar", { y: -80, opacity: 0, duration: 0.28, ease: "power2.in" }, 3.60)
+      .to("#s3-reg-wrap", { x: -1080, opacity: 0, duration: 0.36, ease: "power3.inOut" }, 3.65)
 
-      // 00:16 - 00:20: 3D tilted smartphone + parallax pill
-      .fromTo("#s3-pay-stage", { x: 860, opacity: 0 }, { x: 0, opacity: 1, duration: 0.50, ease: "power3.out", immediateRender: false }, 3.96)
-      .fromTo("#s3-pay-rig", { rotateY: 12, rotateX: 5 }, { rotateY: -6, rotateX: -1, duration: 3.40, ease: "sine.inOut", immediateRender: false }, 4.00)
-      .fromTo("#s3-float-pill", { opacity: 0, x: -46 }, { opacity: 1, x: 0, duration: 0.44, ease: "power3.out", immediateRender: false }, 4.55)
-      .to("#s3-float-pill", { x: 18, duration: 2.60, ease: "sine.inOut" }, 5.05)
-      .fromTo("#s3-arrow", { y: -5 }, { y: 5, duration: 0.42, yoyo: true, repeat: 4, ease: "sine.inOut", immediateRender: false }, 4.70)
-      .to("#s3-float-pill", { opacity: 0, x: -30, duration: 0.28, ease: "power2.in" }, 7.86)
-      .to("#s3-pay-stage", { y: -22, opacity: 0, duration: 0.30, ease: "power2.in" }, 7.90);
+      // 15.80 - 20.25s global: 3D tilted Cobro Directo smartphone + parallax pill
+      .fromTo("#s3-pay-stage", { x: 860, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: "power3.out", immediateRender: false }, 3.82)
+      .fromTo("#s3-pay-rig", { rotateY: 15, rotateX: 5 }, { rotateY: -9, rotateX: -2, duration: 3.60, ease: "sine.inOut", immediateRender: false }, 3.86)
+      .fromTo("#s3-float-pill", { opacity: 0, x: -56 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out", immediateRender: false }, 4.45)
+      .to("#s3-float-pill", { x: 24, duration: 2.75, ease: "sine.inOut" }, 4.90)
+      .fromTo("#s3-arrow", { y: -5 }, { y: 5, duration: 0.42, yoyo: true, repeat: 4, ease: "sine.inOut", immediateRender: false }, 4.60)
+      .to("#s3-float-pill", { opacity: 0, x: -30, duration: 0.26, ease: "power2.in" }, 7.86)
+      .to("#s3-pay-stage", { y: -24, opacity: 0, duration: 0.28, ease: "power2.in" }, 7.90);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s3_modes"] = tl;

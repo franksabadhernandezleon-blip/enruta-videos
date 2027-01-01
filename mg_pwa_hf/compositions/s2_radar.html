@@ -21,11 +21,10 @@
       left: 0;
       right: 0;
       padding: 56px 52px 30px;
-      background: linear-gradient(180deg, rgba(11, 35, 44, 0.95) 68%, rgba(11, 35, 44, 0) 100%);
+      background: linear-gradient(180deg, rgba(10, 30, 38, 0.94) 66%, rgba(10, 30, 38, 0) 100%);
       text-align: center;
       z-index: 30;
     }
-    /* Max 2 typographic sizes: 50px title + 24px chips/labels */
     .s2-title {
       font-size: 50px;
       font-weight: 800;
@@ -34,17 +33,17 @@
     }
     .s2-title span { color: #E05A47; }
 
-    /* Multi-plane 3D stage (phone + parallax float layer) */
+    /* Marked 3D tilt stage strictly above captions */
     .s2-stage {
       position: absolute;
-      top: 175px;
+      top: 170px;
       left: 0;
       right: 0;
       height: 830px;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1200px;
+      perspective: 1100px;
       z-index: 16;
     }
     #s2-phone-rig {
@@ -57,7 +56,7 @@
       border-radius: 42px;
       border: 8px solid #091D24;
       background: #091D24;
-      box-shadow: 0 24px 48px rgba(4, 15, 20, 0.36);
+      box-shadow: 0 26px 52px rgba(4, 15, 20, 0.42);
       overflow: hidden;
       position: relative;
     }
@@ -68,7 +67,6 @@
       object-position: top center;
       display: block;
     }
-    /* Subtle #FBBF24 focus highlight over Tasa BCV */
     #s2-bcv-ring {
       position: absolute;
       left: 18px;
@@ -76,28 +74,28 @@
       width: 182px;
       height: 34px;
       border-radius: 999px;
-      border: 2px solid #FBBF24;
-      background: rgba(251, 191, 36, 0.14);
+      border: 2.5px solid #FBBF24;
+      background: rgba(251, 191, 36, 0.16);
       opacity: 0;
       z-index: 22;
     }
 
-    /* Editorial hairline parallax pills (zero neon borders or harsh drop shadows) */
+    /* Marked multi-plane parallax badges */
     .mode-badge {
       position: absolute;
       padding: 15px 24px;
       border-radius: 18px;
-      background: rgba(11, 35, 44, 0.92);
-      border: 1px solid rgba(244, 246, 245, 0.16);
-      box-shadow: 0 16px 34px rgba(4, 15, 20, 0.32);
+      background: rgba(11, 35, 44, 0.94);
+      border: 1px solid rgba(244, 246, 245, 0.18);
+      box-shadow: 0 18px 36px rgba(4, 15, 20, 0.36);
       z-index: 26;
       opacity: 0;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .mb-moto { left: 36px; top: 375px; }
-    .mb-deli { right: 36px; top: 505px; }
+    .mb-moto { left: 32px; top: 345px; }
+    .mb-deli { right: 32px; top: 475px; }
     .mb-dot-amber { width: 10px; height: 10px; border-radius: 50%; background: #FBBF24; }
     .mb-dot-terra { width: 10px; height: 10px; border-radius: 50%; background: #E05A47; }
     .mb-main {
@@ -106,17 +104,17 @@
       color: #F4F6F5;
     }
 
-    /* Foreground counteroffer card at 945..1085px strictly above captions (1175px) */
+    /* Rapid-cut foreground counteroffer card strictly above captions (1215px) */
     #s2-offer-card {
       position: absolute;
       left: 76px;
       right: 76px;
-      top: 942px;
+      top: 938px;
       padding: 16px 20px;
       border-radius: 20px;
-      background: rgba(11, 35, 44, 0.94);
-      border: 1px solid rgba(244, 246, 245, 0.16);
-      box-shadow: 0 18px 36px rgba(4, 15, 20, 0.34);
+      background: rgba(11, 35, 44, 0.95);
+      border: 1px solid rgba(244, 246, 245, 0.18);
+      box-shadow: 0 18px 36px rgba(4, 15, 20, 0.38);
       z-index: 28;
       opacity: 0;
     }
@@ -155,7 +153,7 @@
     .oc-chip.active {
       background: #E05A47;
       color: #F4F6F5;
-      border-color: rgba(244, 246, 245, 0.32);
+      border-color: rgba(244, 246, 245, 0.34);
     }
   </style>
 
@@ -202,9 +200,10 @@
   <script>
     if (window.ENRUTA_ROUTE3D) {
       window.ENRUTA_ROUTE3D("s2-3d", {
-        horizonY: 0.57,
+        horizonY: 0.56,
         routeMaxZ: 21.0,
-        startOffset: 5.20,
+        pulseCount: 4,
+        startOffset: 5.00,
         camSpeed: 225.0 / 26.4,
         loopDuration: 26.4,
       });
@@ -212,21 +211,27 @@
 
     const tl = gsap.timeline({ paused: true });
 
-    // Stronger 3D tilt + real multi-layer parallax between phone and foreground cards
-    tl.fromTo("#s2-phone-rig", { scale: 0.90, y: 34, rotateY: -12, rotateX: 5 }, { scale: 1.0, y: 0, rotateY: 5, rotateX: 0, duration: 0.72, ease: "power3.out" }, 0.00)
-      .fromTo("#s2-bcv-ring", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1.03, duration: 0.40, ease: "power2.out", immediateRender: false }, 0.85)
-      .fromTo("#s2-moto", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out", immediateRender: false }, 2.00)
-      .fromTo("#s2-deli", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out", immediateRender: false }, 2.55)
-      .to("#s2-moto", { x: 18, duration: 3.40, ease: "sine.inOut" }, 2.50)
-      .to("#s2-deli", { x: -18, duration: 3.40, ease: "sine.inOut" }, 2.95)
-      .fromTo("#s2-offer-card", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 3.65)
-      .to("#s2-oc-hit", { scale: 1.12, duration: 0.26, ease: "power2.out" }, 4.35)
-      .to("#s2-oc-hit", { scale: 1.00, duration: 0.28, ease: "power2.inOut" }, 4.65)
-      .to("#s2-oc-val", { scale: 1.06, duration: 0.28, ease: "power2.out" }, 4.70)
-      .to("#s2-phone-rig", { rotateY: -6, rotateX: -2, duration: 2.60, ease: "sine.inOut" }, 3.50)
-      .to("#s2-moto", { opacity: 0, x: -36, duration: 0.28, ease: "power2.in" }, 6.38)
-      .to("#s2-deli", { opacity: 0, x: 36, duration: 0.28, ease: "power2.in" }, 6.38)
-      .to("#s2-offer-card", { opacity: 0, y: 18, duration: 0.28, ease: "power2.in" }, 6.42);
+    // Marked 3D tilt + multi-layer parallax + sharp snap-cut to radar/counteroffer (05.00 - 12.00s)
+    tl.fromTo("#s2-phone-rig", { scale: 0.88, y: 46, rotateY: -16, rotateX: 7 }, { scale: 1.0, y: 0, rotateY: 9, rotateX: 0, duration: 0.62, ease: "power3.out" }, 0.00)
+      .fromTo("#s2-bcv-ring", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1.03, duration: 0.34, ease: "power2.out", immediateRender: false }, 0.65)
+
+      .fromTo("#s2-moto", { opacity: 0, x: -72, y: 14 }, { opacity: 1, x: 0, y: 0, duration: 0.38, ease: "power3.out", immediateRender: false }, 1.65)
+      .to("#s2-moto", { x: 26, y: -10, duration: 2.30, ease: "sine.inOut" }, 2.08)
+
+      .fromTo("#s2-deli", { opacity: 0, x: 72, y: -10 }, { opacity: 1, x: 0, y: 0, duration: 0.38, ease: "power3.out", immediateRender: false }, 2.25)
+      .to("#s2-deli", { x: -26, y: 8, duration: 2.20, ease: "sine.inOut" }, 2.68)
+
+      // Rapid snap-cut into radar & counteroffer punch
+      .to("#s2-phone-rig", { scale: 1.07, y: -24, rotateY: -11, rotateX: -3, duration: 0.24, ease: "power3.out" }, 3.45)
+      .fromTo("#s2-offer-card", { opacity: 0, y: 34, scale: 0.94 }, { opacity: 1, y: 0, scale: 1.0, duration: 0.28, ease: "power3.out", immediateRender: false }, 3.50)
+      .to("#s2-oc-hit", { scale: 1.14, duration: 0.22, ease: "power2.out" }, 4.25)
+      .to("#s2-oc-hit", { scale: 1.00, duration: 0.24, ease: "power2.inOut" }, 4.50)
+      .to("#s2-oc-val", { scale: 1.08, duration: 0.24, ease: "power2.out" }, 4.54)
+      .to("#s2-phone-rig", { rotateY: 6, y: -14, duration: 2.20, ease: "sine.inOut" }, 4.10)
+
+      .to("#s2-moto", { opacity: 0, x: -40, duration: 0.24, ease: "power2.in" }, 6.62)
+      .to("#s2-deli", { opacity: 0, x: 40, duration: 0.24, ease: "power2.in" }, 6.62)
+      .to("#s2-offer-card", { opacity: 0, y: 20, duration: 0.24, ease: "power2.in" }, 6.66);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s2_radar"] = tl;
