@@ -29,13 +29,13 @@ on:
           - cine
           - caricatura
       width:
-        description: "Ancho interno de render Blender en px (540 recomendado CPU)"
+        description: "Ancho interno de render Blender en px (432 recomendado CPU)"
         required: true
-        default: "540"
+        default: "432"
       fps:
-        description: "Cuadros por segundo Blender (15 recomendado CPU)"
+        description: "Cuadros por segundo Blender (12 recomendado CPU)"
         required: true
-        default: "15"
+        default: "12"
       tts_engine:
         description: "Motor de voz (edge-tts rápido + Whisper, o qwen-tts completo)"
         type: choice
@@ -210,10 +210,14 @@ jobs:
         env:
           RENDER_MODE: ${{ inputs.render_mode }}
           OUTPUT_NAME: ${{ inputs.output_name }}
+          ACABADO: ${{ inputs.acabado }}
         run: |
           MOTOR="/tmp/skill-crear-videos/crear-videos/motor"
           PROJ="/tmp/enruta_job/proj"
           mkdir -p dist/frames
+          if [ "$ACABADO" = "rapido" ]; then
+            export BLENDER_CPU_FAST=1
+          fi
           if [ "$RENDER_MODE" = "prueba" ]; then
             LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" \
               node "$MOTOR/dibujar.mjs" "$PROJ" --prueba

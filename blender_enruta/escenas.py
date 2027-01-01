@@ -1,4 +1,5 @@
-import math as m
+import math as m, os
+import bpy as _bpy
 from cine import *
 from objetos import texto
 
@@ -57,12 +58,27 @@ def enruta_ciudad_3d(n):
     )
     hero.rotation_euler = (1.12, 0.0, 0.0)
 
-    p = motas(140, (12, 12, 12), (0, 1.2, -2), color="FBBF24", f=0.9)
+    p = motas(120, (12, 12, 12), (0, 1.2, -2), color="FBBF24", f=0.9)
     niebla(0.0014, "174250")
     foco_en(hero, px=5)
     listo()
 
+    tuned = {"done": False}
+
     def g(f):
+        if not tuned["done"] and os.environ.get("BLENDER_CPU_FAST") == "1":
+            tuned["done"] = True
+            ee = _bpy.context.scene.eevee
+            for k, v in (
+                ("use_raytracing", False),
+                ("taa_render_samples", 6),
+                ("shadow_ray_count", 1),
+                ("shadow_step_count", 3),
+            ):
+                try:
+                    setattr(ee, k, v)
+                except Exception:
+                    pass
         u = f / max(1, n)
         camara((1.4 * m.sin(u * 1.4), 1.15 - 0.35 * suave(u), 10.6 - 1.8 * suave(u)), (0, 0.45, 0.2))
         hero.location = (0.0, 0.72 + 0.35 * suave(u), 0.6)

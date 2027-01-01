@@ -14,8 +14,8 @@
   "musica": "moderna",
   "volumen_musica": -24,
   "acabado": "rapido",
-  "cuadros": 15,
-  "ancho": 540,
+  "cuadros": 12,
+  "ancho": 432,
   "contorno": false,
   "escenas": [
     {
@@ -24,12 +24,12 @@
       "antes": "Cliente a motorizado",
       "grande": "COBRO|DIRECTO",
       "despues": "Sin intermediarios",
-      "texto": "En Enruta cobras directo del cliente al motorizado, sin intermediarios.",
-      "segundos": 3.6,
+      "texto": "En Enruta cobras directo, sin intermediarios.",
+      "segundos": 2.6,
       "desenfoque": 6,
       "particulas": {
         "tipo": "chispas",
-        "cantidad": 120,
+        "cantidad": 100,
         "color": "fuerte"
       }
     },
