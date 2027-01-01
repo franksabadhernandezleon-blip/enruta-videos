@@ -80,8 +80,8 @@ def enruta_ciudad_3d(n):
                 except Exception:
                     pass
         u = f / max(1, n)
-        camara((1.4 * m.sin(u * 1.4), 1.15 - 0.35 * suave(u), 10.6 - 1.8 * suave(u)), (0, 0.45, 0.2))
-        hero.location = (0.0, 0.72 + 0.35 * suave(u), 0.6)
+        camara((1.3 * m.sin(u * 1.4), 1.55 - 0.30 * suave(u), 11.8 - 1.5 * suave(u)), (0, 0.95, 0.2))
+        hero.location = (0.0, 0.05 + 0.28 * suave(u), 0.6)
         hero.rotation_euler = (1.12 - 0.14 * m.sin(u * m.pi), -0.22 + 0.42 * suave(u), 0.04 * m.cos(u * m.pi))
         ring_p = (u * 2.2) % 1.0
         s_ring = 0.7 + 1.5 * ring_p

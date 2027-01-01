@@ -1,5 +1,5 @@
 {
-  "titulo": "ENRUTA Blender 3D",
+  "titulo": "ENRUTA Blender 3D Accent",
   "letra": "cartel",
   "colores": {
     "clave": "#E05A47",
@@ -7,12 +7,10 @@
     "oscuro": "#0F2D37",
     "claro": "#F4F6F5"
   },
-  "fondo": "degradado",
-  "estilo_sub": "limpio",
+  "fondo": "liso",
+  "subtitulos": false,
   "voz": "Ryan",
-  "ritmo": 1.05,
-  "musica": "moderna",
-  "volumen_musica": -24,
+  "ritmo": 1.08,
   "acabado": "rapido",
   "cuadros": 12,
   "ancho": 432,
@@ -21,29 +19,10 @@
     {
       "forma": "munecos",
       "escena": "enruta_ciudad_3d",
-      "antes": "Cliente a motorizado",
-      "grande": "COBRO|DIRECTO",
-      "despues": "Sin intermediarios",
-      "texto": "En Enruta cobras directo, sin intermediarios.",
-      "segundos": 2.6,
-      "desenfoque": 6,
-      "particulas": {
-        "tipo": "chispas",
-        "cantidad": 100,
-        "color": "fuerte"
-      }
-    },
-    {
-      "forma": "cierre",
-      "fondo3d": true,
-      "logo": "../mg_pwa_hf/assets/logo.png",
-      "antes": "Entra al link en",
-      "grande": "@enruta.cc",
-      "despues": "100% web · Link en bio",
-      "boton": "www.enruta.cc",
-      "usuario": "TikTok @enruta.cc",
-      "texto": "Entra en arroba enruta punto c c o en triple doble v punto enruta punto c c.",
-      "segundos": 3.4
+      "texto": "En Enruta cobras directo del cliente.",
+      "segundos": 3.8,
+      "subtitulos": false,
+      "desenfoque": 5
     }
   ]
 }
