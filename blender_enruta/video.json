@@ -1,0 +1,49 @@
+{
+  "titulo": "ENRUTA Blender 3D",
+  "letra": "cartel",
+  "colores": {
+    "clave": "#E05A47",
+    "fuerte": "#FBBF24",
+    "oscuro": "#0F2D37",
+    "claro": "#F4F6F5"
+  },
+  "fondo": "degradado",
+  "estilo_sub": "limpio",
+  "voz": "Ryan",
+  "ritmo": 1.05,
+  "musica": "moderna",
+  "volumen_musica": -24,
+  "acabado": "rapido",
+  "cuadros": 15,
+  "ancho": 540,
+  "contorno": false,
+  "escenas": [
+    {
+      "forma": "munecos",
+      "escena": "enruta_ciudad_3d",
+      "antes": "Cliente a motorizado",
+      "grande": "COBRO|DIRECTO",
+      "despues": "Sin intermediarios",
+      "texto": "En Enruta cobras directo del cliente al motorizado, sin intermediarios.",
+      "segundos": 3.6,
+      "desenfoque": 6,
+      "particulas": {
+        "tipo": "chispas",
+        "cantidad": 120,
+        "color": "fuerte"
+      }
+    },
+    {
+      "forma": "cierre",
+      "fondo3d": true,
+      "logo": "../mg_pwa_hf/assets/logo.png",
+      "antes": "Entra al link en",
+      "grande": "@enruta.cc",
+      "despues": "100% web · Link en bio",
+      "boton": "www.enruta.cc",
+      "usuario": "TikTok @enruta.cc",
+      "texto": "Entra en arroba enruta punto c c o en triple doble v punto enruta punto c c.",
+      "segundos": 3.4
+    }
+  ]
+}

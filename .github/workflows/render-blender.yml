@@ -1,0 +1,252 @@
+name: Render ENRUTA Blender 3D (Ubuntu Cloud)
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_dir:
+        description: "Carpeta del proyecto Blender dentro del repo"
+        required: true
+        default: "blender_enruta"
+      output_name:
+        description: "Nombre base del artifact y MP4 de salida"
+        required: true
+        default: "enruta_blender_test"
+      render_mode:
+        description: "final (MP4 completo) o prueba (3 cuadros + contacto)"
+        type: choice
+        required: true
+        default: "final"
+        options:
+          - final
+          - prueba
+      acabado:
+        description: "Nivel de acabado Blender (rapido recomendado en CPU)"
+        type: choice
+        required: true
+        default: "rapido"
+        options:
+          - rapido
+          - cine
+          - caricatura
+      width:
+        description: "Ancho interno de render Blender en px (540 recomendado CPU)"
+        required: true
+        default: "540"
+      fps:
+        description: "Cuadros por segundo Blender (15 recomendado CPU)"
+        required: true
+        default: "15"
+      tts_engine:
+        description: "Motor de voz (edge-tts rápido + Whisper, o qwen-tts completo)"
+        type: choice
+        required: true
+        default: "edge-tts"
+        options:
+          - edge-tts
+          - qwen-tts
+      run_buscar_test:
+        description: "Probar también búsqueda de medios libres con buscar.mjs"
+        type: boolean
+        required: false
+        default: false
+
+jobs:
+  render-blender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Descargar repositorio enruta-videos
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Instalar FFmpeg, Mesa (OpenGL/Vulkan software), Xvfb y fuentes
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg xz-utils xvfb \
+            mesa-vulkan-drivers libvulkan1 libgl1 libglu1-mesa libegl1 libgbm1 \
+            libx11-6 libxi6 libxrender1 libxfixes3 libxxf86vm1 libxkbcommon0 \
+            libsm6 libice6 libdbus-1-3 libfontconfig1 \
+            fonts-noto-core fonts-liberation \
+            libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 \
+            libcups2t64 libdrm2 libxcomposite1 libxdamage1 libxrandr2 \
+            libpango-1.0-0 libcairo2 libasound2t64
+
+      - name: Cachear Blender 5.0 Linux x64
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/blender
+          key: blender-5.0-linux-x64
+
+      - name: Instalar Blender 5.0.x headless
+        run: |
+          BLENDER_DIR="$HOME/.local/blender"
+          if [ ! -x "$BLENDER_DIR/blender" ]; then
+            PKG="$(curl -fsSL https://download.blender.org/release/Blender5.0/ | grep -oE 'blender-5\.[0-9]+\.[0-9]+-linux-x64\.tar\.xz' | sort -V | tail -n 1)"
+            echo "Descargando ${PKG}..."
+            curl -fsSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender5.0/${PKG}"
+            mkdir -p "$BLENDER_DIR"
+            tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$BLENDER_DIR"
+            rm -f /tmp/blender.tar.xz
+          fi
+          sudo ln -sf "$BLENDER_DIR/blender" /usr/local/bin/blender
+          blender --version
+
+      - name: Clonar skill-crear-videos temporal en el runner
+        run: |
+          rm -rf /tmp/skill-crear-videos
+          git clone --depth 1 https://github.com/mauricioveganiola-design/skill-crear-videos /tmp/skill-crear-videos
+
+      - name: Cachear dependencias Node/HyperFrames/Python del motor
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/skill-crear-videos/crear-videos/motor/node_modules
+            /tmp/skill-crear-videos/crear-videos/motor/.voz
+            /tmp/skill-crear-videos/crear-videos/motor/.voz-oido
+            /tmp/skill-crear-videos/crear-videos/motor/.recorte
+            ~/.local/share/uv
+            ~/.cache/hyperframes
+            ~/.cache/ms-playwright
+          key: scv-motor-${{ runner.os }}-${{ inputs.tts_engine }}-v1
+
+      - name: Cachear modelo Qwen3-TTS (solo si tts_engine=qwen-tts)
+        if: inputs.tts_engine == 'qwen-tts'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/skill-crear-videos/crear-videos/motor/.voz-modelo
+          key: scv-qwen-tts-v1
+
+      - name: Instalar dependencias de motor (instalar.mjs)
+        env:
+          TTS_ENGINE: ${{ inputs.tts_engine }}
+        run: |
+          MOTOR="/tmp/skill-crear-videos/crear-videos/motor"
+          if [ -d "$MOTOR/.voz" ] && ! "$MOTOR/.voz/bin/python" -c "import sys" 2>/dev/null; then
+            rm -rf "$MOTOR/.voz"
+          fi
+          if [ "$TTS_ENGINE" = "qwen-tts" ]; then
+            node "$MOTOR/instalar.mjs" --instalar
+          else
+            node "$MOTOR/instalar.mjs" --instalar --sin-voz
+            uv pip install --python "$MOTOR/.voz/bin/python" edge-tts
+          fi
+          node "$MOTOR/instalar.mjs" || true
+
+      - name: Preparar copia temporal del proyecto ENRUTA
+        env:
+          PROJECT_DIR: ${{ inputs.project_dir }}
+          ACABADO: ${{ inputs.acabado }}
+          WIDTH: ${{ inputs.width }}
+          FPS: ${{ inputs.fps }}
+        run: |
+          rm -rf /tmp/enruta_job
+          mkdir -p /tmp/enruta_job
+          cp -r "${PROJECT_DIR}" /tmp/enruta_job/proj
+          ln -sfn "$PWD/mg_pwa_hf" /tmp/enruta_job/mg_pwa_hf
+          python3 - << 'EOF'
+          import json, os, pathlib
+          p = pathlib.Path("/tmp/enruta_job/proj/video.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          d["acabado"] = os.environ["ACABADO"]
+          d["ancho"] = int(os.environ["WIDTH"])
+          d["cuadros"] = int(os.environ["FPS"])
+          p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+          print("Configuración efectiva:", d["acabado"], d["ancho"], d["cuadros"])
+          EOF
+
+      - name: Generar voz y tiempos de palabras (voz.py / faster-whisper)
+        env:
+          TTS_ENGINE: ${{ inputs.tts_engine }}
+        run: |
+          MOTOR="/tmp/skill-crear-videos/crear-videos/motor"
+          PY="$MOTOR/.voz/bin/python"
+          PROJ="/tmp/enruta_job/proj"
+          if [ "$TTS_ENGINE" = "edge-tts" ]; then
+            mkdir -p "$PROJ/voz"
+            "$PY" - << 'EOF'
+          import json, pathlib, subprocess, sys
+          PROJ = pathlib.Path("/tmp/enruta_job/proj")
+          data = json.loads((PROJ / "video.json").read_text(encoding="utf-8"))
+          for i, esc in enumerate(data["escenas"], 1):
+              txt = esc.get("texto", "").replace("*", "").replace("|", " ").strip()
+              if not txt:
+                  continue
+              mp3 = PROJ / "voz" / f"{i:02d}.mp3"
+              wav = PROJ / "voz" / f"{i:02d}.wav"
+              subprocess.run([sys.executable, "-m", "edge_tts", "--voice", "es-VE-SebastianNeural", "--rate=+4%", "--text", txt, "--write-media", str(mp3)], check=True)
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ar", "48000", "-ac", "1", str(wav)], check=True)
+              mp3.unlink(missing_ok=True)
+          EOF
+          fi
+          "$PY" "$MOTOR/voz.py" "$PROJ"
+
+      - name: Probar recorte de fondo (recortar.py + ISNet) y búsqueda opcional (buscar.mjs)
+        env:
+          RUN_BUSCAR: ${{ inputs.run_buscar_test }}
+        run: |
+          MOTOR="/tmp/skill-crear-videos/crear-videos/motor"
+          PY="$MOTOR/.voz/bin/python"
+          mkdir -p dist
+          if [ -f "mg_pwa_hf/assets/shots/home.png" ]; then
+            "$PY" "$MOTOR/recortar.py" "mg_pwa_hf/assets/shots/home.png" "dist/recorte_test.png"
+          fi
+          if [ "$RUN_BUSCAR" = "true" ]; then
+            node "$MOTOR/buscar.mjs" "/tmp/enruta_job/proj" foto "delivery motorcycle" --n 2 --libre || true
+          fi
+
+      - name: Renderizar escena 3D en Blender (dibujar.mjs) y ensamblar con HyperFrames (armar.mjs)
+        env:
+          RENDER_MODE: ${{ inputs.render_mode }}
+          OUTPUT_NAME: ${{ inputs.output_name }}
+        run: |
+          MOTOR="/tmp/skill-crear-videos/crear-videos/motor"
+          PROJ="/tmp/enruta_job/proj"
+          mkdir -p dist/frames
+          if [ "$RENDER_MODE" = "prueba" ]; then
+            LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" \
+              node "$MOTOR/dibujar.mjs" "$PROJ" --prueba
+            node "$MOTOR/armar.mjs" "$PROJ"
+          else
+            LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" \
+              node "$MOTOR/dibujar.mjs" "$PROJ"
+            node "$MOTOR/armar.mjs" "$PROJ" --final
+          fi
+
+          [ -f "$PROJ/prueba.jpg" ] && cp -f "$PROJ/prueba.jpg" "dist/prueba.jpg"
+          find "$PROJ/cuadros" "$PROJ/prueba" -type f -name '*.png' 2>/dev/null | head -n 30 | xargs -I{} cp -f {} dist/frames/ || true
+
+          if [ "$RENDER_MODE" = "final" ] && [ -f "$PROJ/video-final.mp4" ]; then
+            ffmpeg -y -i "$PROJ/video-final.mp4" \
+              -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=#0F2D37,fps=30,format=yuv420p" \
+              -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p \
+              -af "loudnorm=I=-16:TP=-1.5:LRA=11" \
+              -c:a aac -b:a 192k -ar 48000 -movflags +faststart \
+              "dist/${OUTPUT_NAME}.mp4"
+            ffprobe -v error \
+              -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt \
+              "$PWD/dist/${OUTPUT_NAME}.mp4"
+          fi
+          ls -lh dist/ dist/frames/ || true
+
+      - name: Subir resultado Blender + frames como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.output_name }}-blender
+          path: |
+            dist/*.mp4
+            dist/*.jpg
+            dist/*.png
+            dist/frames/*.png
+          retention-days: 30
