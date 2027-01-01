@@ -15,10 +15,10 @@
       height: 1920px;
       z-index: 1;
     }
-    /* Phase A (0.00 - 2.25s local): Deja de regalar margen */
+    /* Phase A (0.00 - 2.10s local): Deja de regalar margen */
     #s4-punch {
       position: absolute;
-      top: 290px;
+      top: 280px;
       left: 64px;
       right: 64px;
       display: flex;
@@ -57,17 +57,18 @@
       margin-top: 8px;
     }
 
-    /* Phase B (2.25 - 7.35s local): Clean lockup + single CTA block */
+    /* Phase B (2.10 - 6.15s local): Bevelled 3D emblem (zero fuzzy halo) + single closing CTA */
     #s4-close {
       position: absolute;
-      top: 260px;
-      left: 60px;
-      right: 60px;
+      top: 245px;
+      left: 56px;
+      right: 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 28px;
+      gap: 26px;
+      perspective: 1100px;
       z-index: 22;
       opacity: 0;
     }
@@ -76,16 +77,31 @@
       align-items: center;
       justify-content: center;
       gap: 24px;
+      transform-style: preserve-3d;
     }
+    /* Relief 3D badge with subtle lateral rim highlight & clean crisp shadow (no yellow halo) */
     .lockup-mark {
-      width: 138px;
-      height: 138px;
-      border-radius: 32px;
+      width: 144px;
+      height: 144px;
+      border-radius: 34px;
       overflow: hidden;
-      border: 3px solid rgba(244, 246, 245, 0.28);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
-      background: #F4F6F5;
+      background: linear-gradient(145deg, #FFFFFF 0%, #E7ECEA 100%);
+      border-top: 3px solid rgba(255, 255, 255, 0.95);
+      border-left: 3px solid rgba(255, 255, 255, 0.85);
+      border-right: 3px solid rgba(8, 23, 29, 0.45);
+      border-bottom: 5px solid rgba(8, 23, 29, 0.55);
+      box-shadow:
+        10px 18px 36px rgba(0, 0, 0, 0.52),
+        inset 0 2px 6px rgba(255, 255, 255, 0.7);
       flex-shrink: 0;
+      position: relative;
+    }
+    .lockup-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 48%);
+      pointer-events: none;
     }
     .lockup-mark img {
       width: 100%;
@@ -94,15 +110,16 @@
       display: block;
     }
     .lockup-word {
-      font-size: 96px;
+      font-size: 98px;
       font-weight: 900;
       letter-spacing: -3px;
       color: #F4F6F5;
+      text-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
     .tiktok-handle {
       padding: 12px 28px;
       border-radius: 999px;
-      background: rgba(8, 23, 29, 0.92);
+      background: rgba(8, 23, 29, 0.94);
       border: 2.5px solid #FBBF24;
       font-size: 32px;
       font-weight: 900;
@@ -110,15 +127,15 @@
       letter-spacing: 0.4px;
     }
     .cta-single-box {
-      padding: 28px 46px;
+      padding: 26px 44px;
       border-radius: 999px;
       background: #E05A47;
       border: 3px solid #F4F6F5;
       color: #F4F6F5;
-      font-size: 38px;
+      font-size: 37px;
       font-weight: 900;
       letter-spacing: 0.2px;
-      box-shadow: 0 24px 52px rgba(224, 90, 71, 0.42);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
   </style>
 
@@ -133,7 +150,7 @@
     </div>
 
     <div id="s4-close">
-      <div class="lockup-row">
+      <div class="lockup-row" id="s4-emblem">
         <div class="lockup-mark">
           <img src="assets/logo_mark.png" alt="ENRUTA" />
         </div>
@@ -149,22 +166,27 @@
   <script src="assets/route3d.js"></script>
   <script>
     if (window.ENRUTA_ROUTE3D) {
-      window.ENRUTA_ROUTE3D("s4-3d", { horizonY: 0.56, camSpeed: 9.0, logoAlpha: 0.12 });
+      window.ENRUTA_ROUTE3D("s4-3d", {
+        horizonY: 0.48,
+        startOffset: 20.25,
+        camSpeed: 225.0 / 26.4,
+        loopDuration: 26.4,
+      });
     }
 
     const tl = gsap.timeline({ paused: true });
 
-    // 20.65 - 28.00s global (7.35s local): Deja de regalar margen -> clean ENRUTA lockup + single CTA
-    tl.fromTo("#s4-punch", { y: 26, opacity: 0.90 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.00)
-      .fromTo("#s4-pbar", { scaleX: 0.2 }, { scaleX: 1, duration: 0.50, ease: "power3.out" }, 0.05)
-      .to("#s4-punch", { y: -32, opacity: 0, duration: 0.38, ease: "power2.in" }, 1.95)
+    // 20.25 - 26.40s global (6.15s local): Punch -> 3D bevelled emblem + single CTA -> clean loop exit to 00:00
+    tl.fromTo("#s4-punch", { y: 26, opacity: 0.90 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.00)
+      .fromTo("#s4-pbar", { scaleX: 0.2 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.04)
+      .to("#s4-punch", { y: -30, opacity: 0, duration: 0.35, ease: "power2.in" }, 1.85)
 
-      .fromTo("#s4-close", { y: 36, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "power3.out", immediateRender: false }, 2.15)
-      .to("#s4-cta", { scale: 1.05, duration: 0.34, ease: "power2.out" }, 3.40)
-      .to("#s4-cta", { scale: 1.00, duration: 0.38, ease: "power2.inOut" }, 3.76)
-      .to("#s4-cta", { scale: 1.05, duration: 0.34, ease: "power2.out" }, 5.10)
-      .to("#s4-cta", { scale: 1.00, duration: 0.38, ease: "power2.inOut" }, 5.46)
-      .to("#s4-close", { scale: 1.02, duration: 2.00, ease: "sine.inOut" }, 5.30);
+      .fromTo("#s4-close", { y: 36, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.50, ease: "power3.out", immediateRender: false }, 2.05)
+      .fromTo("#s4-emblem", { rotateY: -12 }, { rotateY: 6, duration: 1.80, ease: "sine.inOut", immediateRender: false }, 2.15)
+      .to("#s4-emblem", { rotateY: 0, duration: 1.40, ease: "sine.inOut" }, 4.00)
+      .to("#s4-cta", { scale: 1.05, duration: 0.32, ease: "power2.out" }, 3.20)
+      .to("#s4-cta", { scale: 1.00, duration: 0.36, ease: "power2.inOut" }, 3.54)
+      .to("#s4-close", { opacity: 0, y: -18, duration: 0.40, ease: "power2.in" }, 5.72);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s4_fan_bid"] = tl;

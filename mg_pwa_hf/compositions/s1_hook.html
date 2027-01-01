@@ -8,12 +8,11 @@
       overflow: hidden;
       background: #0F2D37;
     }
-    #s1-blender-vid {
+    #s1-3d {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
-      object-fit: cover;
       z-index: 1;
     }
     .s1-top-scrim {
@@ -21,21 +20,21 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 360px;
-      background: linear-gradient(180deg, rgba(15, 45, 55, 0.96) 0%, rgba(15, 45, 55, 0.78) 65%, rgba(15, 45, 55, 0) 100%);
-      z-index: 5;
+      height: 280px;
+      background: linear-gradient(180deg, rgba(11, 34, 42, 0.96) 58%, rgba(11, 34, 42, 0) 100%);
+      z-index: 8;
       pointer-events: none;
     }
     .s1-top-bar {
       position: absolute;
       top: 52px;
-      left: 48px;
-      right: 48px;
+      left: 44px;
+      right: 44px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
-      z-index: 10;
+      gap: 14px;
+      z-index: 12;
     }
     .s1-brand-pill {
       display: inline-flex;
@@ -43,12 +42,12 @@
       gap: 12px;
       padding: 8px 20px;
       border-radius: 999px;
-      background: rgba(8, 23, 29, 0.90);
-      border: 2px solid rgba(251, 191, 36, 0.65);
+      background: rgba(8, 23, 29, 0.92);
+      border: 2px solid rgba(251, 191, 36, 0.7);
     }
     .s1-brand-pill img {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       object-fit: contain;
     }
     .s1-brand-pill span {
@@ -58,7 +57,7 @@
       color: #FBBF24;
     }
     .s1-single-line {
-      font-size: 48px;
+      font-size: 46px;
       font-weight: 900;
       line-height: 1.08;
       letter-spacing: -1px;
@@ -77,19 +76,72 @@
       border-radius: 999px;
       background: #E05A47;
     }
+
+    /* 3D Perspective Smartphone strictly above captions (225 + 830 = 1055px < 1165px) */
+    .s1-stage {
+      position: absolute;
+      top: 225px;
+      left: 0;
+      right: 0;
+      height: 830px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      z-index: 16;
+    }
+    #s1-phone-rig {
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .phone-frame {
+      width: 416px;
+      height: 830px;
+      border-radius: 42px;
+      border: 9px solid #08171D;
+      background: #08171D;
+      box-shadow:
+        -18px 26px 64px rgba(0, 0, 0, 0.62),
+        inset 0 0 0 2px rgba(244, 246, 245, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+    .phone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .s1-tag-float {
+      position: absolute;
+      right: 40px;
+      top: 390px;
+      padding: 14px 22px;
+      border-radius: 20px;
+      background: rgba(8, 23, 29, 0.95);
+      border: 3px solid #E05A47;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      z-index: 24;
+      opacity: 0;
+    }
+    .s1-tag-float span {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      color: #FBBF24;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+    .s1-tag-float strong {
+      font-size: 26px;
+      font-weight: 900;
+      color: #F4F6F5;
+    }
   </style>
 
   <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
-    <video
-      id="s1-blender-vid"
-      src="assets/blender_hook.mp4"
-      data-start="0"
-      data-duration="5.35"
-      data-track-index="0"
-      muted
-      playsinline
-    ></video>
-
+    <canvas id="s1-3d" width="1080" height="1920"></canvas>
     <div class="s1-top-scrim"></div>
 
     <div class="s1-top-bar" id="s1-top-bar">
@@ -100,17 +152,42 @@
       <div class="s1-single-line" id="s1-headline">¿PIERDES MARGEN? <em>COBRO DIRECTO</em></div>
       <div class="s1-accent-line" id="s1-bar"></div>
     </div>
+
+    <div class="s1-stage">
+      <div id="s1-phone-rig">
+        <div class="phone-frame">
+          <img src="assets/shots/home.png" alt="ENRUTA App Inicio Tasa BCV" />
+        </div>
+      </div>
+    </div>
+
+    <div class="s1-tag-float" id="s1-tag">
+      <span>SIN INTERMEDIARIOS</span>
+      <strong>Directo del cliente</strong>
+    </div>
   </div>
 
+  <script src="assets/route3d.js"></script>
   <script>
+    if (window.ENRUTA_ROUTE3D) {
+      window.ENRUTA_ROUTE3D("s1-3d", {
+        horizonY: 0.48,
+        startOffset: 0.0,
+        camSpeed: 225.0 / 26.4,
+        loopDuration: 26.4,
+      });
+    }
+
     const tl = gsap.timeline({ paused: true });
 
-    // Frame 0 already shows clean headline without overlapping the lower 3D phone mockup
-    tl.fromTo("#s1-headline", { y: -14, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.00)
-      .fromTo("#s1-bar", { scaleX: 0.25 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 0.05)
-      .to("#s1-headline", { scale: 1.03, duration: 0.35, ease: "power2.out" }, 2.35)
-      .to("#s1-headline", { scale: 1.00, duration: 0.45, ease: "power2.inOut" }, 2.75)
-      .to("#s1-top-bar", { opacity: 0, y: -16, duration: 0.30, ease: "power2.in" }, 5.02);
+    // 00.00 - 05.20s: Crisp 3D fly-through + tilted 3D phone mockup clearly below single-line headline
+    tl.fromTo("#s1-headline", { y: -16, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.00)
+      .fromTo("#s1-bar", { scaleX: 0.25 }, { scaleX: 1, duration: 0.50, ease: "power3.out" }, 0.04)
+      .fromTo("#s1-phone-rig", { y: 120, scale: 0.88, rotateY: -12, rotateX: 4 }, { y: 0, scale: 1.0, rotateY: -5, rotateX: 0, duration: 0.72, ease: "power3.out" }, 0.00)
+      .to("#s1-phone-rig", { rotateY: 5, y: -10, duration: 3.40, ease: "sine.inOut" }, 0.85)
+      .fromTo("#s1-tag", { opacity: 0, x: 46 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 2.10)
+      .to("#s1-tag", { opacity: 0, x: 36, duration: 0.30, ease: "power2.in" }, 4.75)
+      .to("#s1-phone-rig", { y: -24, scale: 0.94, opacity: 0.9, duration: 0.32, ease: "power2.in" }, 4.86);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s1_hook"] = tl;

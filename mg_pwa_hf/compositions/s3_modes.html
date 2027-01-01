@@ -15,7 +15,7 @@
       height: 1920px;
       z-index: 1;
     }
-    /* Dynamic 3-word rhythm pills at top: ABRE -> PUJA -> RUEDA */
+    /* Dynamic 3-word rhythm pills at top: ABRE -> PUJA -> RUEDA (only 1 active at a time, exits before direct pay) */
     .rhythm-bar {
       position: absolute;
       top: 52px;
@@ -36,45 +36,39 @@
       font-weight: 900;
       letter-spacing: 1px;
     }
-    .r-pill.active-amber {
-      background: #FBBF24;
-      color: #08171D;
-      border-color: #F4F6F5;
-    }
-    .r-pill.active-terra {
-      background: #E05A47;
-      color: #F4F6F5;
-      border-color: #FBBF24;
-    }
 
-    /* Phase A: Registration mockup (rider_modal.png) */
+    /* Phase A: Registration mockup strictly above captions (165 + 845 = 1010px < 1165px) */
     #s3-reg-wrap {
       position: absolute;
-      top: 165px;
+      top: 162px;
       left: 0;
       right: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
+      perspective: 1200px;
       z-index: 18;
     }
     .reg-sub {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       color: #FBBF24;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .phone-frame {
-      width: 450px;
-      height: 890px;
-      border-radius: 44px;
-      border: 10px solid #08171D;
+      width: 416px;
+      height: 820px;
+      border-radius: 42px;
+      border: 9px solid #08171D;
       background: #08171D;
-      box-shadow: 0 34px 72px rgba(0, 0, 0, 0.58);
+      box-shadow:
+        -16px 26px 64px rgba(0, 0, 0, 0.62),
+        inset 0 0 0 2px rgba(244, 246, 245, 0.14);
       overflow: hidden;
       position: relative;
+      transform-style: preserve-3d;
     }
     .phone-frame img {
       width: 100%;
@@ -85,25 +79,25 @@
     }
     .reg-badge {
       position: absolute;
-      bottom: 24px;
-      left: 24px;
-      right: 24px;
-      padding: 14px 18px;
+      bottom: 22px;
+      left: 20px;
+      right: 20px;
+      padding: 13px 16px;
       border-radius: 16px;
       background: rgba(8, 23, 29, 0.94);
       border: 2.5px solid #FBBF24;
       color: #F4F6F5;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       text-align: center;
     }
 
-    /* Phase B: Direct payment Cliente -> Motorizado */
+    /* Phase B: Direct payment Cliente -> Motorizado with generous breathing room & zero right-edge clipping */
     #s3-pay-wrap {
       position: absolute;
-      top: 210px;
-      left: 64px;
-      right: 64px;
+      top: 190px;
+      left: 52px;
+      right: 52px;
       z-index: 22;
       opacity: 0;
     }
@@ -111,24 +105,26 @@
       background: rgba(8, 23, 29, 0.96);
       border: 3.5px solid #E05A47;
       border-radius: 34px;
-      padding: 40px 34px;
+      padding: 36px 28px;
       box-shadow: 0 32px 70px rgba(0, 0, 0, 0.62);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
+      width: 100%;
     }
     .pay-kicker {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
       color: #FBBF24;
       text-transform: uppercase;
+      text-align: center;
     }
     .pay-title {
-      font-size: 56px;
+      font-size: 52px;
       font-weight: 900;
-      line-height: 1.05;
+      line-height: 1.06;
       color: #F4F6F5;
       text-align: center;
     }
@@ -138,40 +134,43 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin: 8px 0;
+      gap: 14px;
+      margin: 6px 0;
     }
     .pf-node {
-      flex: 1;
-      padding: 24px 16px;
-      border-radius: 22px;
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 20px 10px;
+      border-radius: 20px;
       background: #0F2D37;
       border: 2.5px solid #2A6376;
       text-align: center;
       color: #F4F6F5;
-      font-size: 28px;
+      font-size: 25px;
       font-weight: 900;
+      white-space: nowrap;
     }
     .pf-node.you {
       border-color: #FBBF24;
       color: #FBBF24;
     }
     .pf-arrow {
-      flex: 0 0 64px;
+      flex: 0 0 54px;
       display: flex;
       justify-content: center;
     }
     .pay-pill {
-      padding: 16px 30px;
+      padding: 15px 28px;
       border-radius: 999px;
       background: #FBBF24;
       color: #08171D;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 900;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+      text-align: center;
     }
     .pay-note {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 700;
       color: #F4F6F5;
       text-align: center;
@@ -182,7 +181,7 @@
   <div id="root" data-composition-id="s3_modes" data-width="1080" data-height="1920">
     <canvas id="s3-3d" width="1080" height="1920"></canvas>
 
-    <div class="rhythm-bar">
+    <div class="rhythm-bar" id="s3-rhythm-bar">
       <div class="r-pill" id="s3-p1">ABRE</div>
       <div class="r-pill" id="s3-p2">PUJA</div>
       <div class="r-pill" id="s3-p3">RUEDA</div>
@@ -203,7 +202,7 @@
         <div class="pay-flow">
           <div class="pf-node">Cliente</div>
           <div class="pf-arrow" id="s3-arrow">
-            <svg width="56" height="36" viewBox="0 0 56 36">
+            <svg width="50" height="34" viewBox="0 0 56 36">
               <line x1="4" y1="18" x2="44" y2="18" stroke="#E05A47" stroke-width="7" stroke-linecap="round" />
               <polyline points="32,7 46,18 32,29" fill="none" stroke="#E05A47" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -219,24 +218,42 @@
   <script src="assets/route3d.js"></script>
   <script>
     if (window.ENRUTA_ROUTE3D) {
-      window.ENRUTA_ROUTE3D("s3-3d", { horizonY: 0.54, camSpeed: 8.5, logoAlpha: 0.11 });
+      window.ENRUTA_ROUTE3D("s3-3d", {
+        horizonY: 0.48,
+        startOffset: 12.00,
+        camSpeed: 225.0 / 26.4,
+        loopDuration: 26.4,
+      });
     }
 
     const tl = gsap.timeline({ paused: true });
 
-    // 12.20 - 20.65s global (8.45s local): ABRE -> PUJA -> RUEDA + rider_modal -> Cliente -> Motorizado
-    tl.fromTo("#s3-phone", { y: 36, scale: 0.94 }, { y: 0, scale: 1.0, duration: 0.55, ease: "power3.out" }, 0.00)
-      .to("#s3-p1", { scale: 1.12, backgroundColor: "#FBBF24", color: "#08171D", borderColor: "#F4F6F5", duration: 0.28, ease: "back.out(2)" }, 0.35)
-      .to("#s3-p1", { scale: 1.0, duration: 0.25 }, 0.95)
-      .to("#s3-p2", { scale: 1.12, backgroundColor: "#E05A47", color: "#F4F6F5", borderColor: "#FBBF24", duration: 0.28, ease: "back.out(2)" }, 1.65)
-      .to("#s3-p2", { scale: 1.0, duration: 0.25 }, 2.25)
-      .to("#s3-p3", { scale: 1.12, backgroundColor: "#FBBF24", color: "#08171D", borderColor: "#F4F6F5", duration: 0.28, ease: "back.out(2)" }, 3.00)
-      .to("#s3-p3", { scale: 1.0, duration: 0.25 }, 3.60)
+    const OFF = {
+      scale: 1.0,
+      backgroundColor: "rgba(8, 23, 29, 0.92)",
+      color: "#F4F6F5",
+      borderColor: "rgba(244, 246, 245, 0.25)",
+      duration: 0.22,
+      ease: "power2.out",
+    };
 
-      // Transition from registration view to direct Cliente -> Motorizado payment card (4.10s local = 16.30s global)
-      .to("#s3-reg-wrap", { x: -1100, opacity: 0, duration: 0.48, ease: "power3.inOut" }, 3.95)
-      .fromTo("#s3-pay-wrap", { x: 900, opacity: 0 }, { x: 0, opacity: 1, duration: 0.52, ease: "power3.out", immediateRender: false }, 4.15)
-      .fromTo("#s3-arrow", { x: -10 }, { x: 10, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 4.85);
+    // 12.00 - 20.25s global (8.25s local): Single active pill at a time -> rhythm bar exits cleanly before Cobro Directo
+    tl.fromTo("#s3-phone", { y: 36, scale: 0.92, rotateY: 6 }, { y: 0, scale: 1.0, rotateY: -3, duration: 0.58, ease: "power3.out" }, 0.00)
+      .to("#s3-p1", { scale: 1.12, backgroundColor: "#FBBF24", color: "#08171D", borderColor: "#F4F6F5", duration: 0.26, ease: "back.out(2)" }, 0.25)
+      .to("#s3-p1", OFF, 1.35)
+      .to("#s3-p2", { scale: 1.12, backgroundColor: "#E05A47", color: "#F4F6F5", borderColor: "#FBBF24", duration: 0.26, ease: "back.out(2)" }, 1.50)
+      .to("#s3-p2", OFF, 2.65)
+      .to("#s3-p3", { scale: 1.12, backgroundColor: "#FBBF24", color: "#08171D", borderColor: "#F4F6F5", duration: 0.26, ease: "back.out(2)" }, 2.80)
+      .to("#s3-p3", OFF, 3.65)
+
+      // Exit both rhythm bar & registration phone together before Cobro Directo
+      .to("#s3-rhythm-bar", { y: -90, opacity: 0, duration: 0.36, ease: "power2.in" }, 3.70)
+      .to("#s3-reg-wrap", { x: -1100, opacity: 0, duration: 0.46, ease: "power3.inOut" }, 3.75)
+
+      // Enter clean Cliente -> Motorizado direct payment card (4.00 - 8.25s local)
+      .fromTo("#s3-pay-wrap", { x: 900, opacity: 0 }, { x: 0, opacity: 1, duration: 0.50, ease: "power3.out", immediateRender: false }, 3.98)
+      .fromTo("#s3-arrow", { x: -8 }, { x: 8, duration: 0.42, yoyo: true, repeat: 4, ease: "sine.inOut", immediateRender: false }, 4.65)
+      .to("#s3-pay-wrap", { y: -24, opacity: 0, duration: 0.32, ease: "power2.in" }, 7.90);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s3_modes"] = tl;
