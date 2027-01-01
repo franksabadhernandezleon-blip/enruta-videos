@@ -6,7 +6,7 @@
       inset: 0;
       font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
       overflow: hidden;
-      background: #F4F6F5;
+      background: #0F2D37;
     }
     #s2-3d {
       position: absolute;
@@ -15,179 +15,205 @@
       height: 1920px;
       z-index: 1;
     }
-    .chain-hdr {
+    .s2-hdr {
       position: absolute;
-      top: 56px;
-      left: 48px;
-      right: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      z-index: 20;
-    }
-    .hdr-mark {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: #F4F6F5;
-      border: 3px solid #E05A47;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(15, 45, 55, 0.20);
-    }
-    .hdr-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .hdr-txt {
-      font-size: 46px;
-      font-weight: 900;
-      color: #0F2D37;
-      letter-spacing: -1.5px;
-    }
-    .hdr-txt span { color: #E05A47; }
-
-    .chain-stage {
-      position: absolute;
-      top: 140px;
+      top: 0;
       left: 0;
       right: 0;
-      height: 970px;
-      z-index: 12;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 52px 52px 36px;
+      background: linear-gradient(180deg, rgba(15, 45, 55, 0.98) 72%, rgba(15, 45, 55, 0) 100%);
+      text-align: center;
+      z-index: 30;
     }
-    .chain-block {
-      position: absolute;
-      width: 820px;
-      padding: 28px 34px;
-      border-radius: 36px;
-      background: #0F2D37;
-      border: 4px solid #E05A47;
-      box-shadow: 0 32px 68px rgba(15, 45, 55, 0.34);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
-    .blk-badge {
-      padding: 8px 22px;
-      border-radius: 999px;
-      background: #FBBF24;
-      color: #08171D;
-      font-size: 22px;
+    .s2-kicker {
+      font-size: 24px;
       font-weight: 900;
-      letter-spacing: 2px;
+      letter-spacing: 3.5px;
+      color: #FBBF24;
       text-transform: uppercase;
+      margin-bottom: 8px;
     }
-    .blk-badge.terra { background: #E05A47; color: #F4F6F5; }
-    .blk-title {
-      font-size: 52px;
+    .s2-title {
+      font-size: 54px;
       font-weight: 900;
       color: #F4F6F5;
       letter-spacing: -1.5px;
-      text-align: center;
     }
-    .blk-phone {
-      width: 390px;
-      height: 700px;
-      border-radius: 36px;
-      border: 8px solid #08171D;
+    .s2-title span { color: #E05A47; }
+
+    .s2-stage {
+      position: absolute;
+      top: 195px;
+      left: 0;
+      right: 0;
+      height: 920px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      z-index: 16;
+    }
+    #s2-phone-rig {
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .phone-frame {
+      width: 450px;
+      height: 900px;
+      border-radius: 44px;
+      border: 10px solid #08171D;
       background: #08171D;
+      box-shadow: 0 34px 72px rgba(0, 0, 0, 0.58);
       overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      position: relative;
     }
-    .blk-phone img {
+    .phone-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
       display: block;
     }
-    /* Block 3 split selector */
-    .split-row {
-      width: 100%;
-      display: flex;
-      gap: 24px;
-      justify-content: center;
-      margin-top: 8px;
-    }
-    .sel-card {
-      flex: 1;
-      background: #F4F6F5;
-      border: 4px solid #E05A47;
-      border-radius: 28px;
-      padding: 34px 22px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 16px 34px rgba(8, 23, 29, 0.25);
-    }
-    .sel-card.amber { border-color: #FBBF24; }
-    .sel-ico { font-size: 74px; line-height: 1; }
-    .sel-name { font-size: 40px; font-weight: 900; color: #0F2D37; letter-spacing: -1px; }
-    .sel-sub { font-size: 22px; font-weight: 700; color: #0F2D37; opacity: 0.85; }
-    .sel-pill {
-      padding: 8px 22px;
+    /* Crisp #FBBF24 focus ring around Tasa BCV inside radar_active.png */
+    #s2-bcv-ring {
+      position: absolute;
+      left: 20px;
+      top: 61px;
+      width: 195px;
+      height: 36px;
       border-radius: 999px;
-      background: #FBBF24;
-      color: #08171D;
-      font-size: 20px;
+      border: 3.5px solid #FBBF24;
+      background: rgba(251, 191, 36, 0.16);
+      opacity: 0;
+      z-index: 22;
+    }
+    /* Side service cards outside phone frame */
+    .mode-badge {
+      position: absolute;
+      padding: 16px 24px;
+      border-radius: 22px;
+      background: rgba(8, 23, 29, 0.96);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.52);
+      z-index: 26;
+      opacity: 0;
+    }
+    .mb-moto {
+      left: 34px;
+      top: 390px;
+      border: 3px solid #FBBF24;
+    }
+    .mb-deli {
+      right: 34px;
+      top: 525px;
+      border: 3px solid #E05A47;
+    }
+    .mb-tag {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .mb-moto .mb-tag { color: #FBBF24; }
+    .mb-deli .mb-tag { color: #E05A47; }
+    .mb-main {
+      font-size: 28px;
+      font-weight: 900;
+      color: #F4F6F5;
+    }
+
+    /* Live counteroffer card visible above safe-zone captions (top: 1145px) */
+    #s2-offer-card {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 948px;
+      padding: 18px 22px;
+      border-radius: 24px;
+      background: rgba(8, 23, 29, 0.96);
+      border: 3px solid #FBBF24;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.62);
+      z-index: 28;
+      opacity: 0;
+    }
+    .oc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .oc-lbl {
+      font-size: 21px;
+      font-weight: 900;
+      color: #FBBF24;
+      letter-spacing: 0.8px;
+    }
+    .oc-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: #F4F6F5;
+      background: #E05A47;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    .oc-chips {
+      display: flex;
+      gap: 10px;
+    }
+    .oc-chip {
+      flex: 1;
+      text-align: center;
+      padding: 11px 6px;
+      border-radius: 14px;
+      background: #0F2D37;
+      border: 2px solid rgba(244, 246, 245, 0.20);
+      color: #F4F6F5;
+      font-size: 24px;
       font-weight: 900;
     }
-    .sel-pill.terra { background: #E05A47; color: #F4F6F5; }
+    .oc-chip.active {
+      background: #FBBF24;
+      color: #08171D;
+      border-color: #F4F6F5;
+    }
   </style>
 
   <div id="root" data-composition-id="s2_radar" data-width="1080" data-height="1920">
     <canvas id="s2-3d" width="1080" height="1920"></canvas>
 
-    <div class="chain-hdr">
-      <div class="hdr-mark">
-        <img src="assets/logo_mark.png" alt="ENRUTA" />
-      </div>
-      <div class="hdr-txt"><span>ENRUTA</span> · ENCADENADO</div>
+    <div class="s2-hdr">
+      <div class="s2-kicker">RADAR EN VIVO · TASA BCV</div>
+      <div class="s2-title">Puja tu tarifa en el <span>radar</span></div>
     </div>
 
-    <div class="chain-stage">
-      <!-- Block 1: ABRES EL RADAR (visible at t=0.00) -->
-      <div class="chain-block" id="s2-blk1">
-        <div class="blk-badge">1 · ABRES EL RADAR</div>
-        <div class="blk-title">Pedidos y tasa BCV al instante</div>
-        <div class="blk-phone">
-          <img src="assets/shots/home.png" alt="Inicio y Tasa BCV ENRUTA" />
+    <div class="s2-stage">
+      <div id="s2-phone-rig">
+        <div class="phone-frame">
+          <img src="assets/shots/radar_active.png" alt="Radar ENRUTA con tasa BCV y contraoferta" />
+          <div id="s2-bcv-ring"></div>
         </div>
       </div>
+    </div>
 
-      <!-- Block 2: PEDIDOS CERCA (pushes Block 1 left) -->
-      <div class="chain-block" id="s2-blk2">
-        <div class="blk-badge terra">2 · PEDIDOS CERCA</div>
-        <div class="blk-title">Mapa vivo en tu zona</div>
-        <div class="blk-phone">
-          <img src="assets/shots/radar_active.png" alt="Radar de pedidos cerca ENRUTA" />
-        </div>
+    <div class="mode-badge mb-moto" id="s2-moto">
+      <div class="mb-tag">SERVICIO 1</div>
+      <div class="mb-main">Mototaxi</div>
+    </div>
+
+    <div class="mode-badge mb-deli" id="s2-deli">
+      <div class="mb-tag">SERVICIO 2</div>
+      <div class="mb-main">Delivery</div>
+    </div>
+
+    <div id="s2-offer-card">
+      <div class="oc-row">
+        <span class="oc-lbl">CONTRAOFERTA EN RADAR</span>
+        <span class="oc-val" id="s2-oc-val">$4.20 → $5.20</span>
       </div>
-
-      <!-- Block 3: SELECTOR AL INSTANTE (pushes Block 2 left & splits modes) -->
-      <div class="chain-block" id="s2-blk3">
-        <div class="blk-badge">3 · SELECTOR INSTANTÁNEO</div>
-        <div class="blk-title">Separa tu modo al toque</div>
-        <div class="split-row">
-          <div class="sel-card amber" id="s2-sel-moto">
-            <div class="sel-ico">🏍️</div>
-            <div class="sel-name">MOTOTAXI</div>
-            <div class="sel-sub">Viajes directos y rápidos</div>
-            <div class="sel-pill">ACTIVO</div>
-          </div>
-          <div class="sel-card" id="s2-sel-deliv">
-            <div class="sel-ico">📦</div>
-            <div class="sel-name">DELIVERY</div>
-            <div class="sel-sub">Entregas en tu zona</div>
-            <div class="sel-pill terra">ACTIVO</div>
-          </div>
-        </div>
+      <div class="oc-chips">
+        <div class="oc-chip">+$0.50</div>
+        <div class="oc-chip active" id="s2-oc-hit">+$1.00</div>
+        <div class="oc-chip">+$2.00</div>
       </div>
     </div>
   </div>
@@ -195,35 +221,21 @@
   <script src="assets/route3d.js"></script>
   <script>
     if (window.ENRUTA_ROUTE3D) {
-      window.ENRUTA_ROUTE3D("s2-3d", {
-        bg: "#F4F6F5",
-        lightMode: true,
-        horizonY: 0.56,
-        camSpeed: 7.5,
-        parallaxLogo: false,
-        parallaxCards: true,
-      });
+      window.ENRUTA_ROUTE3D("s2-3d", { horizonY: 0.54, camSpeed: 8.0, logoAlpha: 0.11 });
     }
 
     const tl = gsap.timeline({ paused: true });
 
-    // Frame 0 already shows Block 1 settling cleanly
-    gsap.set("#s2-blk1", { x: 80, scale: 0.96, opacity: 1 });
-    gsap.set("#s2-blk2", { x: 1120, scale: 0.95, opacity: 1 });
-    gsap.set("#s2-blk3", { x: 1120, scale: 0.95, opacity: 1 });
-
-    // 09.00 - 12.20s (0.00 - 3.20s local): Block 1 lands
-    tl.to("#s2-blk1", { x: 0, scale: 1.0, duration: 0.55, ease: "power3.out" }, 0.00)
-
-    // 12.20 - 15.20s (3.20 - 6.20s local): Block 2 slams in from right & physically pushes Block 1 left!
-      .to("#s2-blk2", { x: 0, scale: 1.0, duration: 0.62, ease: "back.out(1.15)" }, 3.15)
-      .to("#s2-blk1", { x: -1120, rotation: -4, scale: 0.94, duration: 0.58, ease: "power3.inOut" }, 3.22)
-
-    // 15.20 - 19.00s (6.20 - 10.00s local): Block 3 slams in & physically pushes Block 2 left, then splits cards!
-      .to("#s2-blk3", { x: 0, scale: 1.0, duration: 0.62, ease: "back.out(1.15)" }, 6.15)
-      .to("#s2-blk2", { x: -1120, rotation: -4, scale: 0.94, duration: 0.58, ease: "power3.inOut" }, 6.22)
-      .to("#s2-sel-moto", { x: -12, y: -6, duration: 0.50, ease: "power2.out" }, 7.15)
-      .to("#s2-sel-deliv", { x: 12, y: 6, duration: 0.50, ease: "power2.out" }, 7.15);
+    // 05.35 - 12.20s global (6.85s local): Real radar mockup + Tasa BCV + Mototaxi/Delivery + Contraoferta
+    tl.fromTo("#s2-phone-rig", { scale: 0.90, y: 36, rotateY: -7 }, { scale: 1.0, y: 0, rotateY: 2, duration: 0.65, ease: "power3.out" }, 0.00)
+      .fromTo("#s2-bcv-ring", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1.05, duration: 0.42, ease: "power2.out", immediateRender: false }, 0.95)
+      .fromTo("#s2-moto", { opacity: 0, x: -46 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 2.15)
+      .fromTo("#s2-deli", { opacity: 0, x: 46 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 2.75)
+      .fromTo("#s2-offer-card", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out", immediateRender: false }, 3.85)
+      .to("#s2-oc-hit", { scale: 1.15, duration: 0.28, ease: "power2.out" }, 4.55)
+      .to("#s2-oc-hit", { scale: 1.00, duration: 0.30, ease: "power2.inOut" }, 4.85)
+      .to("#s2-oc-val", { scale: 1.08, backgroundColor: "#FBBF24", color: "#08171D", duration: 0.30, ease: "power2.out" }, 4.90)
+      .to("#s2-phone-rig", { rotateY: -3, scale: 1.02, duration: 2.80, ease: "sine.inOut" }, 3.60);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s2_radar"] = tl;

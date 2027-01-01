@@ -1,49 +1,35 @@
 1
-00:00:00,250 --> 00:00:03,800
-Si sigues cobrando tarde
-o perdiendo margen por entrega,
+00:00:00,120 --> 00:00:02,250
+¿Te quitan parte de cada carrera?
 
 2
-00:00:03,950 --> 00:00:08,100
-el problema no es tu moto:
-es el intermediario.
+00:00:02,350 --> 00:00:05,250
+En ENRUTA cobras directo del cliente.
 
 3
-00:00:09,150 --> 00:00:13,100
-En ENRUTA todo encadena:
-abres el radar y ves pedidos cerca.
+00:00:05,400 --> 00:00:09,800
+Abres el link, ves la tasa BCV
+y eliges mototaxi o delivery
 
 4
-00:00:13,250 --> 00:00:18,000
-El selector te separa al instante
-entre mototaxi y delivery.
+00:00:09,900 --> 00:00:12,150
+pujando tu tarifa en el radar.
 
 5
-00:00:19,150 --> 00:00:23,100
-Insignia de verificado
-y contraoferta en tu pantalla.
+00:00:12,350 --> 00:00:16,050
+Si tienes moto, activas tu cuenta
+directo en minutos.
 
 6
-00:00:23,250 --> 00:00:27,200
-Tú decides si subes el monto
-antes de arrancar.
+00:00:16,150 --> 00:00:20,550
+Sin comisiones escondidas:
+pago directo al motorizado.
 
 7
-00:00:29,150 --> 00:00:32,900
-Aceptas y se abre la ruta activa
-con origen y destino claros.
+00:00:20,750 --> 00:00:23,550
+Deja de regalar margen en cada viaje.
 
 8
-00:00:33,050 --> 00:00:36,800
-Distancia exacta en el mapa,
-sin rodeos ni confusiones.
-
-9
-00:00:39,150 --> 00:00:43,500
-Cero esperas de liberación:
-pago directo del cliente al motorizado.
-
-10
-00:00:43,700 --> 00:00:48,500
-Entra por el link en la bio
-de TikTok @enruta58.
+00:00:23,650 --> 00:00:27,600
+Entra a enruta.cc
+desde el link de la bio.

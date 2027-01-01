@@ -8,201 +8,109 @@
       overflow: hidden;
       background: #0F2D37;
     }
-    .mask-panel {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-    }
-    #s1-p1 { z-index: 5; background: #0F2D37; }
-    #s1-p2 {
-      z-index: 12;
-      background: #E05A47;
-      clip-path: inset(100% 0% 0% 0%);
-    }
-    #s1-p3 {
-      z-index: 18;
-      background: #0F2D37;
-      clip-path: inset(0% 0% 0% 100%);
-    }
-    .canvas-3d {
+    #s1-blender-vid {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
+      object-fit: cover;
       z-index: 1;
     }
-    .tag-top {
+    .s1-top-scrim {
       position: absolute;
-      top: 76px;
-      left: 52px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 26px;
-      font-weight: 800;
-      color: #FBBF24;
-      letter-spacing: 0.8px;
-      z-index: 30;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 360px;
+      background: linear-gradient(180deg, rgba(15, 45, 55, 0.96) 0%, rgba(15, 45, 55, 0.78) 65%, rgba(15, 45, 55, 0) 100%);
+      z-index: 5;
+      pointer-events: none;
     }
-    .tag-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      background: #F4F6F5;
-      border: 2.5px solid #E05A47;
-      padding: 5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(8, 23, 29, 0.35);
-    }
-    .tag-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .mask-stage {
+    .s1-top-bar {
       position: absolute;
-      left: 60px;
-      right: 60px;
-      top: 320px;
-      z-index: 10;
+      top: 52px;
+      left: 48px;
+      right: 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 16px;
+      z-index: 10;
+    }
+    .s1-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(8, 23, 29, 0.90);
+      border: 2px solid rgba(251, 191, 36, 0.65);
+    }
+    .s1-brand-pill img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+    .s1-brand-pill span {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #FBBF24;
+    }
+    .s1-single-line {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -1px;
+      color: #F4F6F5;
       text-align: center;
-      gap: 22px;
+      white-space: nowrap;
+      text-shadow: 0 6px 24px rgba(8, 23, 29, 0.85);
     }
-    .pill-kicker {
-      padding: 12px 28px;
-      border-radius: 999px;
-      background: rgba(8, 23, 29, 0.92);
-      border: 2.5px solid #FBBF24;
-      color: #FBBF24;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+    .s1-single-line em {
+      font-style: normal;
+      color: #E05A47;
     }
-    .pill-kicker.dark {
-      background: #0F2D37;
-      border-color: #F4F6F5;
-      color: #F4F6F5;
-    }
-    .mask-title-box {
-      overflow: hidden;
-      padding: 8px 16px;
-    }
-    .hero-hl {
-      font-size: 124px;
-      font-weight: 900;
-      line-height: 0.95;
-      letter-spacing: -4px;
-      color: #F4F6F5;
-      text-transform: uppercase;
-    }
-    .hero-hl span {
-      color: #FBBF24;
-      display: block;
-    }
-    .hero-hl.terra span {
-      color: #0F2D37;
-    }
-    .accent-bar {
-      width: 340px;
-      height: 12px;
+    .s1-accent-line {
+      width: 240px;
+      height: 7px;
       border-radius: 999px;
       background: #E05A47;
-    }
-    .accent-bar.dark {
-      background: #0F2D37;
-    }
-    .sub-card {
-      padding: 18px 34px;
-      border-radius: 22px;
-      background: rgba(8, 23, 29, 0.88);
-      border: 2px solid rgba(244, 246, 245, 0.25);
-      color: #F4F6F5;
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
-    .sub-card.terra-pill {
-      background: #E05A47;
-      border-color: #FBBF24;
     }
   </style>
 
   <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
-    <div class="tag-top">
-      <div class="tag-badge">
+    <video
+      id="s1-blender-vid"
+      src="assets/blender_hook.mp4"
+      data-start="0"
+      data-duration="5.35"
+      data-track-index="0"
+      muted
+      playsinline
+    ></video>
+
+    <div class="s1-top-scrim"></div>
+
+    <div class="s1-top-bar" id="s1-top-bar">
+      <div class="s1-brand-pill">
         <img src="assets/logo_mark.png" alt="ENRUTA" />
+        <span>ENRUTA · @enruta.cc</span>
       </div>
-      <span>@enruta58 · ENRUTA</span>
-    </div>
-
-    <!-- Beat 1 (0.00-3.20s): Máscara direccional izquierda -> derecha: COBRAS TARDE -->
-    <div class="mask-panel" id="s1-p1">
-      <canvas id="s1-3d-1" class="canvas-3d" width="1080" height="1920"></canvas>
-      <div class="mask-stage">
-        <div class="pill-kicker" id="s1-k1">ATENCIÓN MOTORIZADO</div>
-        <div class="mask-title-box">
-          <div class="hero-hl" id="s1-h1">COBRAS<span>TARDE</span></div>
-        </div>
-        <div class="accent-bar" id="s1-b1"></div>
-        <div class="sub-card" id="s1-c1">Esperas días por tu dinero</div>
-      </div>
-    </div>
-
-    <!-- Beat 2 (3.20-5.80s): Máscara vertical sobre #E05A47: MENOS MARGEN -->
-    <div class="mask-panel" id="s1-p2">
-      <div class="mask-stage">
-        <div class="pill-kicker dark">POR CADA ENTREGA</div>
-        <div class="mask-title-box">
-          <div class="hero-hl terra" id="s1-h2">MENOS<span>MARGEN</span></div>
-        </div>
-        <div class="accent-bar dark" id="s1-b2"></div>
-        <div class="sub-card">Te descuentan porcentaje</div>
-      </div>
-    </div>
-
-    <!-- Beat 3 (5.80-9.00s): Máscara horizontal sobre #0F2D37 3D: ES EL INTERMEDIARIO -->
-    <div class="mask-panel" id="s1-p3">
-      <canvas id="s1-3d-3" class="canvas-3d" width="1080" height="1920"></canvas>
-      <div class="mask-stage">
-        <div class="pill-kicker">EL PROBLEMA NO ES TU MOTO</div>
-        <div class="mask-title-box">
-          <div class="hero-hl" id="s1-h3">ES EL<span>INTERMEDIARIO</span></div>
-        </div>
-        <div class="sub-card terra-pill" id="s1-c3">ENRUTA lo elimina</div>
-      </div>
+      <div class="s1-single-line" id="s1-headline">¿PIERDES MARGEN? <em>COBRO DIRECTO</em></div>
+      <div class="s1-accent-line" id="s1-bar"></div>
     </div>
   </div>
 
-  <script src="assets/route3d.js"></script>
   <script>
-    if (window.ENRUTA_ROUTE3D) {
-      window.ENRUTA_ROUTE3D("s1-3d-1", { horizonY: 0.56, camSpeed: 8.5, logoAlpha: 0.12 });
-      window.ENRUTA_ROUTE3D("s1-3d-3", { horizonY: 0.56, camSpeed: 9.5, logoAlpha: 0.14 });
-    }
-
     const tl = gsap.timeline({ paused: true });
 
-    // Frame 0 already visible: directional clip-path reveal on COBRAS TARDE
-    tl.fromTo("#s1-h1", { clipPath: "inset(0% 55% 0% 0%)", x: -40 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.65, ease: "power3.out" }, 0.00)
-      .fromTo("#s1-b1", { scaleX: 0.25 }, { scaleX: 1.0, duration: 0.55, ease: "power3.out" }, 0.10)
-      .fromTo("#s1-c1", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.48, ease: "power3.out" }, 0.45)
-
-    // 3.15 - 5.80s: Directional vertical clip-path wipe to #E05A47 MENOS MARGEN
-      .fromTo("#s1-p2", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.inOut", immediateRender: false }, 3.15)
-      .fromTo("#s1-h2", { clipPath: "inset(0% 100% 0% 0%)", y: 24 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.55, ease: "power3.out", immediateRender: false }, 3.45)
-      .fromTo("#s1-b2", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", immediateRender: false }, 3.70)
-
-    // 5.75 - 9.00s: Directional horizontal wipe to #0F2D37 3D ES EL INTERMEDIARIO
-      .fromTo("#s1-p3", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.inOut", immediateRender: false }, 5.75)
-      .fromTo("#s1-h3", { clipPath: "inset(100% 0% 0% 0%)", y: 30 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.60, ease: "power3.out", immediateRender: false }, 6.05)
-      .fromTo("#s1-c3", { scale: 0.88, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.45, ease: "back.out(1.3)", immediateRender: false }, 6.65);
+    // Frame 0 already shows clean headline without overlapping the lower 3D phone mockup
+    tl.fromTo("#s1-headline", { y: -14, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.00)
+      .fromTo("#s1-bar", { scaleX: 0.25 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 0.05)
+      .to("#s1-headline", { scale: 1.03, duration: 0.35, ease: "power2.out" }, 2.35)
+      .to("#s1-headline", { scale: 1.00, duration: 0.45, ease: "power2.inOut" }, 2.75)
+      .to("#s1-top-bar", { opacity: 0, y: -16, duration: 0.30, ease: "power2.in" }, 5.02);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s1_hook"] = tl;

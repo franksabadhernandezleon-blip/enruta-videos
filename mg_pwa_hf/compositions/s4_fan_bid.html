@@ -15,232 +15,156 @@
       height: 1920px;
       z-index: 1;
     }
-    /* Phase A (29:00-31:50): Centered Aceptar pedido button card before morphing */
-    #s4-pre {
+    /* Phase A (0.00 - 2.25s local): Deja de regalar margen */
+    #s4-punch {
       position: absolute;
-      inset: 0;
+      top: 290px;
+      left: 64px;
+      right: 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 0 72px 260px;
       text-align: center;
-      z-index: 10;
+      gap: 14px;
+      z-index: 20;
     }
-    .pre-kicker {
+    .p-kicker {
       font-size: 26px;
       font-weight: 900;
-      letter-spacing: 4px;
+      letter-spacing: 3.5px;
       color: #FBBF24;
       text-transform: uppercase;
-      margin-bottom: 18px;
     }
-    .pre-title {
-      font-size: 66px;
+    .p-line1 {
+      font-size: 74px;
       font-weight: 900;
       color: #F4F6F5;
-      letter-spacing: -2px;
       line-height: 1.04;
-      margin-bottom: 42px;
+      letter-spacing: -2px;
     }
-    #s4-btn-morph-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .p-line2 {
+      font-size: 92px;
+      font-weight: 900;
+      color: #E05A47;
+      line-height: 1.0;
+      letter-spacing: -2.5px;
     }
-    #s4-tap-ring {
-      position: absolute;
-      inset: -14px;
+    .p-bar {
+      width: 300px;
+      height: 8px;
       border-radius: 999px;
-      border: 5px solid #FBBF24;
+      background: #FBBF24;
+      margin-top: 8px;
+    }
+
+    /* Phase B (2.25 - 7.35s local): Clean lockup + single CTA block */
+    #s4-close {
+      position: absolute;
+      top: 260px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+      z-index: 22;
       opacity: 0;
     }
-    #s4-accept-btn {
-      width: 480px;
-      height: 120px;
-      border-radius: 999px;
-      background: #E05A47;
-      color: #F4F6F5;
-      font-size: 42px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
+    .lockup-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 24px 52px rgba(8, 23, 29, 0.55);
+      gap: 24px;
     }
-    /* Expanding morph fill -> reveals active route UI */
-    #s4-morph-shell {
-      position: absolute;
-      left: 50%;
-      top: 46%;
-      width: 480px;
-      height: 120px;
-      margin-left: -240px;
-      margin-top: -60px;
+    .lockup-mark {
+      width: 138px;
+      height: 138px;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 3px solid rgba(244, 246, 245, 0.28);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      background: #F4F6F5;
+      flex-shrink: 0;
+    }
+    .lockup-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .lockup-word {
+      font-size: 96px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      color: #F4F6F5;
+    }
+    .tiktok-handle {
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: rgba(8, 23, 29, 0.92);
+      border: 2.5px solid #FBBF24;
+      font-size: 32px;
+      font-weight: 900;
+      color: #FBBF24;
+      letter-spacing: 0.4px;
+    }
+    .cta-single-box {
+      padding: 28px 46px;
       border-radius: 999px;
       background: #E05A47;
-      opacity: 0;
-      z-index: 16;
-    }
-    #s4-ui-stage {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
-      opacity: 0;
-    }
-    .ui-hdr {
-      position: absolute;
-      top: 56px;
-      left: 52px;
-      right: 52px;
-      text-align: center;
-    }
-    .ui-kicker {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 4px;
-      color: #FBBF24;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .ui-title {
-      font-size: 56px;
-      font-weight: 900;
+      border: 3px solid #F4F6F5;
       color: #F4F6F5;
-      letter-spacing: -1.5px;
-    }
-    .ui-title span { color: #E05A47; }
-
-    .ui-phone {
-      position: absolute;
-      left: 50%;
-      top: 190px;
-      width: 450px;
-      height: 900px;
-      margin-left: -225px;
-      border-radius: 44px;
-      border: 10px solid #08171D;
-      background: #08171D;
-      box-shadow: 0 34px 74px rgba(0, 0, 0, 0.58);
-      overflow: hidden;
-      z-index: 22;
-    }
-    .ui-phone img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-    .ui-side-shot {
-      position: absolute;
-      right: 24px;
-      top: 320px;
-      width: 240px;
-      height: 490px;
-      border-radius: 26px;
-      border: 4px solid #FBBF24;
-      background: #08171D;
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.48);
-      overflow: hidden;
-      z-index: 18;
-      opacity: 0;
-    }
-    .ui-side-shot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-    /* Route callouts (Origen, Destino, Distancia) */
-    .callout {
-      position: absolute;
-      padding: 12px 20px;
-      border-radius: 18px;
-      background: rgba(8, 23, 29, 0.96);
-      border: 3px solid #FBBF24;
-      color: #F4F6F5;
-      font-size: 22px;
+      font-size: 38px;
       font-weight: 900;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
-      z-index: 26;
-      opacity: 0;
+      letter-spacing: 0.2px;
+      box-shadow: 0 24px 52px rgba(224, 90, 71, 0.42);
     }
-    .c-origen { left: 38px; top: 430px; border-color: #FBBF24; }
-    .c-origen span { color: #FBBF24; display: block; font-size: 16px; letter-spacing: 2px; }
-    .c-destino { right: 38px; top: 240px; border-color: #E05A47; }
-    .c-destino span { color: #E05A47; display: block; font-size: 16px; letter-spacing: 2px; }
-    .c-dist { left: 38px; top: 615px; border-color: #F4F6F5; }
-    .c-dist span { color: #FBBF24; display: block; font-size: 16px; letter-spacing: 2px; }
   </style>
 
   <div id="root" data-composition-id="s4_fan_bid" data-width="1080" data-height="1920">
     <canvas id="s4-3d" width="1080" height="1920"></canvas>
 
-    <!-- Phase A: Aceptar pedido button -->
-    <div id="s4-pre">
-      <div class="pre-kicker">UN SOLO TOQUE</div>
-      <div class="pre-title">El botón se vuelve ruta</div>
-      <div id="s4-btn-morph-wrap">
-        <div id="s4-tap-ring"></div>
-        <div id="s4-accept-btn">Aceptar pedido</div>
-      </div>
+    <div id="s4-punch">
+      <div class="p-kicker">TU RUTA · TU GANANCIA</div>
+      <div class="p-line1">DEJA DE REGALAR</div>
+      <div class="p-line2">MARGEN</div>
+      <div class="p-bar" id="s4-pbar"></div>
     </div>
 
-    <!-- Morph shell expanding from button into interface -->
-    <div id="s4-morph-shell"></div>
-
-    <!-- Phase B: Active route UI with real screenshots & callouts -->
-    <div id="s4-ui-stage">
-      <div class="ui-hdr">
-        <div class="ui-kicker">RUTA ACTIVA · SIN RODEOS</div>
-        <div class="ui-title">Origen, destino y <span>distancia</span></div>
+    <div id="s4-close">
+      <div class="lockup-row">
+        <div class="lockup-mark">
+          <img src="assets/logo_mark.png" alt="ENRUTA" />
+        </div>
+        <div class="lockup-word">ENRUTA</div>
       </div>
 
-      <div class="ui-side-shot" id="s4-side">
-        <img src="assets/shots/rider_modal.png" alt="Activación motorizado ENRUTA" />
-      </div>
+      <div class="tiktok-handle">TikTok: @enruta.cc</div>
 
-      <div class="ui-phone" id="s4-phone">
-        <img src="assets/shots/radar_active.png" alt="Ruta activa origen destino distancia ENRUTA" />
-      </div>
-
-      <div class="callout c-origen" id="s4-co"><span>ORIGEN · PUNTO A</span>Recogida confirmada</div>
-      <div class="callout c-destino" id="s4-cd"><span>DESTINO · PUNTO B</span>Entrega directa</div>
-      <div class="callout c-dist" id="s4-ckm"><span>DISTANCIA REAL</span>2.8 km · Sin rodeos</div>
+      <div class="cta-single-box" id="s4-cta">www.enruta.cc · Link en la bio</div>
     </div>
   </div>
 
   <script src="assets/route3d.js"></script>
   <script>
     if (window.ENRUTA_ROUTE3D) {
-      window.ENRUTA_ROUTE3D("s4-3d", { horizonY: 0.54, camSpeed: 7.5, logoAlpha: 0.11 });
+      window.ENRUTA_ROUTE3D("s4-3d", { horizonY: 0.56, camSpeed: 9.0, logoAlpha: 0.12 });
     }
 
     const tl = gsap.timeline({ paused: true });
 
-    // 29.00 - 31.30s (0.00 - 2.30s local): Button visible at Frame 0 -> tap pulse
-    tl.fromTo("#s4-accept-btn", { scale: 0.94 }, { scale: 1.0, duration: 0.45, ease: "power3.out" }, 0.00)
-      .to("#s4-accept-btn", { scale: 0.92, duration: 0.18, ease: "power2.in" }, 1.45)
-      .to("#s4-accept-btn", { scale: 1.05, duration: 0.24, ease: "back.out(1.5)" }, 1.63)
-      .fromTo("#s4-tap-ring", { opacity: 0.95, scale: 0.9 }, { opacity: 0, scale: 1.38, duration: 0.55, ease: "power2.out", immediateRender: false }, 1.60)
+    // 20.65 - 28.00s global (7.35s local): Deja de regalar margen -> clean ENRUTA lockup + single CTA
+    tl.fromTo("#s4-punch", { y: 26, opacity: 0.90 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.00)
+      .fromTo("#s4-pbar", { scaleX: 0.2 }, { scaleX: 1, duration: 0.50, ease: "power3.out" }, 0.05)
+      .to("#s4-punch", { y: -32, opacity: 0, duration: 0.38, ease: "power2.in" }, 1.95)
 
-    // 31.30 - 33.60s (2.30 - 4.60s local): Button morphs/expands to fill frame -> reveals active route UI!
-      .set("#s4-morph-shell", { opacity: 1, scaleX: 1, scaleY: 1, y: 0 }, 2.25)
-      .to("#s4-morph-shell", { scaleX: 2.8, scaleY: 18.5, y: 76, duration: 0.72, ease: "power3.inOut" }, 2.26)
-      .to("#s4-pre", { opacity: 0, duration: 0.25 }, 2.35)
-      .to("#s4-morph-shell", { opacity: 0, duration: 0.35, ease: "power2.out" }, 2.98)
-      .fromTo("#s4-ui-stage", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1.0, duration: 0.55, ease: "power3.out", immediateRender: false }, 2.86)
-
-    // 33.60 - 39.00s (4.60 - 10.00s local): Highlight Origen, Destino, Distancia + secondary shot
-      .fromTo("#s4-co", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 4.20)
-      .fromTo("#s4-cd", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 4.80)
-      .fromTo("#s4-ckm", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 5.40)
-      .fromTo("#s4-side", { opacity: 0, x: 50, rotation: 0 }, { opacity: 0.92, x: 0, rotation: 6, duration: 0.65, ease: "power3.out", immediateRender: false }, 5.90)
-      .to("#s4-phone", { scale: 1.03, duration: 2.20, ease: "sine.inOut" }, 6.90);
+      .fromTo("#s4-close", { y: 36, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "power3.out", immediateRender: false }, 2.15)
+      .to("#s4-cta", { scale: 1.05, duration: 0.34, ease: "power2.out" }, 3.40)
+      .to("#s4-cta", { scale: 1.00, duration: 0.38, ease: "power2.inOut" }, 3.76)
+      .to("#s4-cta", { scale: 1.05, duration: 0.34, ease: "power2.out" }, 5.10)
+      .to("#s4-cta", { scale: 1.00, duration: 0.38, ease: "power2.inOut" }, 5.46)
+      .to("#s4-close", { scale: 1.02, duration: 2.00, ease: "sine.inOut" }, 5.30);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s4_fan_bid"] = tl;
