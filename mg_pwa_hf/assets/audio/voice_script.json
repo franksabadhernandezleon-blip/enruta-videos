@@ -1,0 +1,32 @@
+{
+  "voice": "es-VE-SebastianNeural",
+  "rate": "+6%",
+  "total_duration": 26.4,
+  "clauses": [
+    {
+      "start": 0.08,
+      "text": "¿Te quitan parte de cada carrera? En ENRUTA cobras directo del cliente."
+    },
+    {
+      "start": 5.08,
+      "text": "Abres el link, ves la tasa BCV al momento y eliges mototaxi o delivery pujando tu tarifa en el radar."
+    },
+    {
+      "start": 12.05,
+      "text": "Si tienes moto, activas tu cuenta directo en minutos. Sin comisiones escondidas: el cliente paga directo al motorizado."
+    },
+    {
+      "start": 20.28,
+      "text": "Deja de regalar margen en cada viaje. Entra a enruta, punto ce, ce, desde el link en la bio."
+    }
+  ],
+  "sfx_cues": [
+    { "time": 2.24, "role": "pop", "label": "s1_cobro_directo_accent" },
+    { "time": 4.96, "role": "whoosh", "label": "cut_s2_radar" },
+    { "time": 8.45, "role": "pop", "label": "s2_counteroffer_snap" },
+    { "time": 11.96, "role": "whoosh", "label": "cut_s3_rider_modal" },
+    { "time": 15.82, "role": "pop", "label": "s3_cobro_directo_swipe" },
+    { "time": 20.20, "role": "whoosh", "label": "cut_s4_closing_punch" },
+    { "time": 21.97, "role": "impact", "label": "s4_emblem_lockup" }
+  ]
+}

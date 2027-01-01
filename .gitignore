@@ -8,6 +8,7 @@ bin/
 ffmpeg/
 whisper.cpp/
 tools/
+.agents/
 exports
 
 # Temporales y proyectos locales previos (no subir al repo de HyperFrames)
@@ -19,6 +20,7 @@ skills_fallback/
 *.sh
 *.ppm
 *.wav
+!**/assets/audio/*.wav
 *.tmp
 concat.mp4
 concat.txt
