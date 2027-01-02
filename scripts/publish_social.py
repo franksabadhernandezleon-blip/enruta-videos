@@ -251,6 +251,29 @@ def publish_tiktok_video(
         return {"publish_id": publish_id, "mode": mode, "bytes": size}
 
 
+def refresh_tiktok_access_token(
+    client_key: str,
+    client_secret: str,
+    refresh_token: str,
+) -> tuple[str, str | None]:
+    """Exchange a TikTok v2 refresh_token for a fresh access_token (and optional rotated refresh_token)."""
+    res = http_json(
+        "https://open.tiktokapis.com/v2/oauth/token/",
+        method="POST",
+        data={
+            "client_key": client_key,
+            "client_secret": client_secret,
+            "grant_type": "refresh_token",
+            "refresh_token": refresh_token,
+        },
+        form_encoded=True,
+    )
+    new_access = res.get("access_token")
+    if not new_access:
+        raise RuntimeError(f"TikTok refresh_token failed: {res}")
+    return new_access, res.get("refresh_token")
+
+
 def publish_via_postiz(
     video_url: str,
     post: dict[str, Any],
@@ -311,7 +334,10 @@ def has_any_publisher_credentials() -> dict[str, bool]:
     fb_token = os.getenv("FB_PAGE_ACCESS_TOKEN", "").strip() or meta_token
     ig_ok = bool(meta_token and os.getenv("IG_USER_ID"))
     fb_ok = bool(fb_token and os.getenv("FB_PAGE_ID"))
-    tt_ok = bool(os.getenv("TIKTOK_ACCESS_TOKEN"))
+    tt_ok = bool(
+        os.getenv("TIKTOK_ACCESS_TOKEN")
+        or (os.getenv("TIKTOK_CLIENT_KEY") and os.getenv("TIKTOK_CLIENT_SECRET") and os.getenv("TIKTOK_REFRESH_TOKEN"))
+    )
     return {"postiz": postiz_ok, "instagram": ig_ok, "facebook": fb_ok, "tiktok": tt_ok}
 
 
@@ -400,10 +426,23 @@ def process_post(
                 mutated = True
             elif plat == "tiktok":
                 if not creds["tiktok"]:
-                    print(f"[{post_id}] tiktok skipped: TIKTOK_ACCESS_TOKEN missing.")
+                    print(f"[{post_id}] tiktok skipped: TikTok credentials missing.")
                     continue
                 tt_mode = os.getenv("TIKTOK_MODE", "draft").strip().lower()
-                res = publish_tiktok_video(video_url, caption, os.environ["TIKTOK_ACCESS_TOKEN"], mode=tt_mode)
+                tt_tok = os.getenv("TIKTOK_ACCESS_TOKEN", "").strip()
+                c_key = os.getenv("TIKTOK_CLIENT_KEY", "").strip()
+                c_sec = os.getenv("TIKTOK_CLIENT_SECRET", "").strip()
+                r_tok = os.getenv("TIKTOK_REFRESH_TOKEN", "").strip()
+                if not tt_tok and c_key and c_sec and r_tok:
+                    tt_tok, _ = refresh_tiktok_access_token(c_key, c_sec, r_tok)
+                try:
+                    res = publish_tiktok_video(video_url, caption, tt_tok, mode=tt_mode)
+                except Exception as first_err:
+                    if c_key and c_sec and r_tok and ("401" in str(first_err) or "access_token" in str(first_err).lower()):
+                        tt_tok, _ = refresh_tiktok_access_token(c_key, c_sec, r_tok)
+                        res = publish_tiktok_video(video_url, caption, tt_tok, mode=tt_mode)
+                    else:
+                        raise
                 results[plat] = {"status": "published", "via": "tiktok_api", "at": utc_now().isoformat(), **res}
                 mutated = True
         except Exception as exc:
