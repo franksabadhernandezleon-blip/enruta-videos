@@ -1,7 +1,7 @@
 {
   "voice": "es-VE-SebastianNeural",
   "rate": "+8%",
-  "total_duration": 25.7,
+  "total_duration": 27.15,
   "clauses": [
     {
       "start": 0.08,
@@ -17,11 +17,11 @@
     },
     {
       "start": 15.32,
-      "text": "Solo diez por ciento de comisión, cero retenciones y tu plata contigo al momento."
+      "text": "Las comisiones más bajas de toda Venezuela, cero retenciones y tu plata contigo al momento."
     },
     {
-      "start": 19.76,
-      "text": "Activa tu moto hoy en enruta, punto ce ce, o síguenos en arroba enruta, punto ce ce."
+      "start": 20.22,
+      "text": "Activa tu moto en enruta, punto ce ce. ¡Esperamos que te unas, arroba enruta, punto ce ce!"
     }
   ],
   "sfx_cues": [
@@ -31,8 +31,8 @@
     { "time": 9.86, "role": "whoosh", "label": "cut_s3_wave_fan" },
     { "time": 12.10, "role": "pop", "label": "s3_beats_snap" },
     { "time": 15.20, "role": "whoosh", "label": "cut_s4_direct_stack" },
-    { "time": 17.55, "role": "pop", "label": "s4_stack_lock" },
-    { "time": 19.66, "role": "whoosh", "label": "cut_s5_outro" },
-    { "time": 21.10, "role": "impact", "label": "s5_logo_lockup" }
+    { "time": 17.80, "role": "pop", "label": "s4_stack_lock" },
+    { "time": 20.10, "role": "whoosh", "label": "cut_s5_outro" },
+    { "time": 21.65, "role": "impact", "label": "s5_logo_lockup" }
   ]
 }

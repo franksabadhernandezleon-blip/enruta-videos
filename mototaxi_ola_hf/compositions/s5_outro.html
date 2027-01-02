@@ -122,7 +122,7 @@
       </div>
 
       <div id="s5-tt-pill">TikTok <span>@enruta.cc</span></div>
-      <div id="s5-note">Directo en tu navegador · Solo 10% · Pago directo</div>
+      <div id="s5-note">¡Esperamos que te unas! · Comisiones más bajas de Venezuela</div>
     </div>
   </div>
 
@@ -133,15 +133,15 @@
         horizonY: 0.54,
         routeMaxZ: 22.0,
         pulseCount: 4,
-        startOffset: 19.70,
-        camSpeed: 225.0 / 25.7,
-        loopDuration: 25.7,
+        startOffset: 20.15,
+        camSpeed: 225.0 / 27.15,
+        loopDuration: 27.15,
       });
     }
 
     const tl = gsap.timeline({ paused: true });
 
-    // 0.00 - 6.00s: Clean centered emblem + www.enruta.cc + @enruta.cc lockup
+    // 0.00 - 7.00s: Clean centered emblem + www.enruta.cc + @enruta.cc lockup
     tl.fromTo("#s5-logo", { opacity: 0, scale: 0.72, y: 34 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.52, ease: "back.out(1.6)" }, 0.06)
       .fromTo("#s5-brand", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.34)
       .fromTo("#s5-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.56)
@@ -149,8 +149,8 @@
       .fromTo("#s5-tt-pill", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 1.25)
       .fromTo("#s5-note", { opacity: 0 }, { opacity: 1, duration: 0.36, ease: "power2.out" }, 1.55)
 
-      // Subtle pulse on URL CTA at logo_lockup beat (21.10s global = 1.40s local)
-      .to("#s5-url-pill", { scale: 1.05, duration: 0.32, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.42);
+      // Subtle pulse on URL CTA at logo_lockup beat (21.65s global = 1.50s local)
+      .to("#s5-url-pill", { scale: 1.05, duration: 0.32, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.50);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s5_outro"] = tl;

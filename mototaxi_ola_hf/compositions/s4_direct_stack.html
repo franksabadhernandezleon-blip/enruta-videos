@@ -86,11 +86,11 @@
       border-color: rgba(224, 90, 71, 0.65);
     }
     .stat-val {
-      font-size: 86px;
+      font-size: 62px;
       font-weight: 900;
-      line-height: 1.0;
+      line-height: 1.04;
       color: #FBBF24;
-      letter-spacing: -2px;
+      letter-spacing: -1.5px;
     }
     .stat-card.terra .stat-val { color: #E05A47; }
     .stat-lbl {
@@ -113,18 +113,18 @@
     <div class="s4-kicker" id="s4-kicker">Sin intermediarios ni esperas</div>
 
     <div class="stack-wrap">
-      <div class="st-row" id="sr1">SOLO <span class="hi-amber">10%</span> COMISIÓN</div>
+      <div class="st-row" id="sr1">COMISIONES <span class="hi-amber">MÁS BAJAS</span></div>
       <div class="st-row hero" id="sr2">TU <span class="hi-amber">PLATA</span> AL MOMENTO</div>
       <div class="st-row" id="sr3">CERO <span class="hi-terra">RETENCIONES</span></div>
       <div class="st-row hero" id="sr4">PAGO <span class="hi-terra">DIRECTO</span></div>
-      <div class="st-row" id="sr5">AL <span class="hi-amber">MOTORIZADO</span></div>
+      <div class="st-row" id="sr5">EN <span class="hi-amber">TODA VENEZUELA</span></div>
     </div>
 
     <div class="cards-grid">
       <div class="stat-card" id="sc1">
-        <div class="stat-val">10%</div>
-        <div class="stat-lbl">Comisión fija</div>
-        <div class="stat-sub">vs 25–30% otras apps</div>
+        <div class="stat-val">MÍNIMA</div>
+        <div class="stat-lbl">Comisión más baja</div>
+        <div class="stat-sub">de toda Venezuela</div>
       </div>
       <div class="stat-card terra" id="sc2">
         <div class="stat-val">0 Bs</div>
@@ -143,14 +143,14 @@
         routeMaxZ: 20.0,
         pulseCount: 4,
         startOffset: 15.25,
-        camSpeed: 225.0 / 25.7,
-        loopDuration: 25.7,
+        camSpeed: 225.0 / 27.15,
+        loopDuration: 27.15,
       });
     }
 
     const tl = gsap.timeline({ paused: true });
 
-    // 0.00 - 4.45s: Cascading vertical word stack + stat lock
+    // 0.00 - 4.90s: Cascading vertical word stack + stat lock
     tl.fromTo("#s4-kicker", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" }, 0.04)
       .fromTo("#sr1", { opacity: 0, y: -36 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 0.08)
       .fromTo("#sr2", { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.32, ease: "back.out(1.6)" }, 0.24)
@@ -162,10 +162,10 @@
       .fromTo("#sc2", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.5)" }, 1.45)
 
       // Subtle beat pulse on "tu plata contigo al momento"
-      .to("#sr2", { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.25)
-      .to("#sc2", { scale: 1.04, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.35)
+      .to("#sr2", { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.45)
+      .to("#sc2", { scale: 1.04, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.55)
 
-      .to([".stack-wrap", ".cards-grid", "#s4-kicker"], { opacity: 0, y: -24, duration: 0.26, ease: "power2.in" }, 4.18);
+      .to([".stack-wrap", ".cards-grid", "#s4-kicker"], { opacity: 0, y: -24, duration: 0.26, ease: "power2.in" }, 4.62);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s4_direct_stack"] = tl;

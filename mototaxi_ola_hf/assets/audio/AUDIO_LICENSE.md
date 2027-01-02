@@ -2,7 +2,7 @@
 
 - **Proyecto:** `mototaxi_ola_hf`
 - **Estado de ánimo detectado:** `urban_velocity_tech` (keywords: `moto, radar, directo, carrera, bcv, enruta`)
-- **Duración objetivo:** `25.700 s`
+- **Duración objetivo:** `27.150 s`
 
 ## Pista Musical Instrumental
 - **Archivo local:** `music_bed.mp3`
@@ -25,6 +25,6 @@
 - `9.86s` -> `whoosh` (cut_s3_wave_fan)
 - `12.10s` -> `pop` (s3_beats_snap)
 - `15.20s` -> `whoosh` (cut_s4_direct_stack)
-- `17.55s` -> `pop` (s4_stack_lock)
-- `19.66s` -> `whoosh` (cut_s5_outro)
-- `21.10s` -> `impact` (s5_logo_lockup)
+- `17.80s` -> `pop` (s4_stack_lock)
+- `20.10s` -> `whoosh` (cut_s5_outro)
+- `21.65s` -> `impact` (s5_logo_lockup)
