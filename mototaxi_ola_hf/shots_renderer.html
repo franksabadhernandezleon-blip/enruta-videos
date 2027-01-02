@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ENRUTA Mototaxi Shots Renderer (390x844 @2x)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #08171d;
+        font-family: 'Inter', 'Liberation Sans', system-ui, sans-serif;
+        color: #f4f6f5;
+        display: flex;
+        gap: 32px;
+        padding: 24px;
+      }
+      .shot-frame {
+        width: 390px;
+        height: 844px;
+        background: #0f2d37;
+        color: #f4f6f5;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .app-header {
+        background: #0b1f2a;
+        border-bottom: 1px solid rgba(244, 246, 245, 0.12);
+        padding: 16px 14px 12px;
+      }
+      .hdr-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .brand-row img {
+        width: 32px;
+        height: 32px;
+        padding: 3px;
+        border-radius: 9px;
+        background: #f4f6f5;
+        object-fit: contain;
+      }
+      .brand-row strong {
+        font-size: 17px;
+        font-weight: 900;
+        letter-spacing: 0.4px;
+      }
+      .status-pill {
+        background: rgba(224, 90, 71, 0.18);
+        border: 1px solid #e05a47;
+        color: #f4f6f5;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+      .status-pill.ok {
+        background: rgba(16, 185, 129, 0.16);
+        border-color: #10b981;
+        color: #6ee7b7;
+      }
+      .meta-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .meta-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #153b48;
+        border: 1px solid #235464;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .meta-chip.bcv {
+        border: 1.5px solid #fbbf24;
+        padding: 6px 12px;
+        font-size: 12.5px;
+        gap: 6px;
+      }
+      .meta-label {
+        color: #b6cdd4;
+      }
+      .bcv-val {
+        color: #fbbf24;
+        font-weight: 900;
+      }
+      .page-body {
+        flex: 1;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        overflow: hidden;
+      }
+      .radar-map-box {
+        position: relative;
+        height: 215px;
+        border-radius: 18px;
+        background: #0b1f2a;
+        border: 1px solid rgba(251, 191, 36, 0.28);
+        overflow: hidden;
+      }
+      .radar-dist-pill {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: rgba(8, 23, 29, 0.92);
+        border: 1px solid rgba(251, 191, 36, 0.55);
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #fbbf24;
+      }
+      .card-box {
+        background: #153b48;
+        border: 1px solid rgba(244, 246, 245, 0.14);
+        border-radius: 18px;
+        padding: 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card-box.hi {
+        border-color: rgba(224, 90, 71, 0.65);
+        box-shadow: 0 10px 24px rgba(4, 15, 20, 0.35);
+      }
+      .row-between {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .badge-v {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.16);
+        border: 1px solid rgba(110, 231, 183, 0.45);
+        color: #6ee7b7;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .badge-amber {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(251, 191, 36, 0.16);
+        border: 1px solid rgba(251, 191, 36, 0.55);
+        color: #fbbf24;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .addr-txt {
+        font-size: 12.5px;
+        color: #d8e5e9;
+        line-height: 1.48;
+      }
+      .addr-txt strong {
+        color: #ffffff;
+      }
+      .bid-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .bid-chip {
+        text-align: center;
+        padding: 9px 6px;
+        border-radius: 12px;
+        background: #0b1f2a;
+        border: 1px solid #235464;
+        font-size: 13px;
+        font-weight: 900;
+        color: #f4f6f5;
+      }
+      .bid-chip.picked {
+        background: rgba(251, 191, 36, 0.18);
+        border: 1.5px solid #fbbf24;
+        color: #fbbf24;
+      }
+      .actions-row {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 8px;
+      }
+      .btn-sec {
+        background: #0b1f2a;
+        border: 1px solid #235464;
+        color: #d8e5e9;
+        text-align: center;
+        padding: 12px 8px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .btn-terra {
+        background: #e05a47;
+        color: #ffffff;
+        text-align: center;
+        padding: 12px 8px;
+        border-radius: 12px;
+        font-size: 13.5px;
+        font-weight: 900;
+        box-shadow: 0 6px 16px rgba(224, 90, 71, 0.38);
+      }
+      .btn-amber {
+        background: #fbbf24;
+        color: #08171d;
+        text-align: center;
+        padding: 12px 10px;
+        border-radius: 12px;
+        font-size: 13.5px;
+        font-weight: 900;
+      }
+      .pay-method {
+        background: #0b1f2a;
+        border: 1px solid #235464;
+        border-radius: 14px;
+        padding: 12px 13px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .pay-method.active {
+        border-color: #fbbf24;
+        background: rgba(251, 191, 36, 0.1);
+      }
+      .pay-title {
+        font-size: 13.5px;
+        font-weight: 900;
+        color: #ffffff;
+      }
+      .pay-sub {
+        font-size: 11.5px;
+        color: #b6cdd4;
+        margin-top: 2px;
+      }
+      .amount-hero {
+        background: linear-gradient(135deg, #153b48 0%, #0b1f2a 100%);
+        border: 2px solid #fbbf24;
+        border-radius: 20px;
+        padding: 18px 16px;
+        text-align: center;
+      }
+      .amount-hero .lbl {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        color: #fbbf24;
+        text-transform: uppercase;
+      }
+      .amount-hero .usd {
+        font-size: 40px;
+        font-weight: 900;
+        color: #ffffff;
+        margin: 4px 0 2px;
+      }
+      .amount-hero .bs {
+        font-size: 14px;
+        font-weight: 800;
+        color: #6ee7b7;
+      }
+      .field-lbl {
+        font-size: 11px;
+        font-weight: 800;
+        color: #b6cdd4;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+      }
+      .input-mock {
+        background: #0b1f2a;
+        border: 1px solid #2a5d6e;
+        border-radius: 10px;
+        padding: 9px 11px;
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #f4f6f5;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .bottom-nav {
+        margin-top: auto;
+        background: #0b1f2a;
+        border-top: 1px solid rgba(244, 246, 245, 0.12);
+        padding: 10px 8px 14px;
+        display: flex;
+        justify-content: space-around;
+        font-size: 11px;
+        font-weight: 700;
+        color: #8ab0bc;
+      }
+      .bottom-nav .is-on {
+        color: #fbbf24;
+        font-weight: 900;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. home.png -> Radar de Carreras Mototaxi (Venezuela) -->
+    <div id="shot-home" class="shot-frame">
+      <div class="app-header">
+        <div class="hdr-top">
+          <div class="brand-row">
+            <img src="assets/logo_mark.png" alt="ENRUTA" />
+            <strong>www.enruta.cc</strong>
+          </div>
+          <span class="status-pill ok">● En línea · Moto</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-chip">🇻🇪 Venezuela</span>
+          <span class="meta-chip bcv">
+            <span class="meta-label">BCV</span>
+            <span class="bcv-val">949,22 Bs/$</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="radar-map-box">
+          <svg viewBox="0 0 362 215" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="362" height="215" fill="#0B1F2A" />
+            <g stroke="#153B48" stroke-width="2">
+              <line x1="0" y1="44" x2="362" y2="44" />
+              <line x1="0" y1="98" x2="362" y2="98" />
+              <line x1="0" y1="154" x2="362" y2="154" />
+              <line x1="64" y1="0" x2="64" y2="215" />
+              <line x1="168" y1="0" x2="168" y2="215" />
+              <line x1="278" y1="0" x2="278" y2="215" />
+            </g>
+            <path d="M 68 158 C 122 146, 146 68, 206 78 C 246 84, 268 48, 304 54" fill="none" stroke="rgba(224,90,71,0.32)" stroke-width="14" stroke-linecap="round" />
+            <path d="M 68 158 C 122 146, 146 68, 206 78 C 246 84, 268 48, 304 54" fill="none" stroke="#E05A47" stroke-width="6" stroke-linecap="round" />
+            <circle cx="68" cy="158" r="20" fill="rgba(251,191,36,0.22)" />
+            <circle cx="68" cy="158" r="11" fill="#FBBF24" stroke="#08171D" stroke-width="2.5" />
+            <text x="68" y="162" text-anchor="middle" font-size="11" font-weight="900" fill="#08171D">A</text>
+            <rect x="34" y="120" width="76" height="22" rx="11" fill="#08171D" stroke="#FBBF24" stroke-width="1.5" />
+            <text x="72" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="#FBBF24">Recogida</text>
+
+            <circle cx="304" cy="54" r="20" fill="rgba(224,90,71,0.24)" />
+            <circle cx="304" cy="54" r="11" fill="#E05A47" stroke="#F4F6F5" stroke-width="2.5" />
+            <text x="304" y="58" text-anchor="middle" font-size="11" font-weight="900" fill="#F4F6F5">B</text>
+            <rect x="262" y="18" width="74" height="22" rx="11" fill="#08171D" stroke="#E05A47" stroke-width="1.5" />
+            <text x="299" y="33" text-anchor="middle" font-size="10" font-weight="800" fill="#F4F6F5">Destino</text>
+          </svg>
+          <div class="radar-dist-pill">📍 2.6 km · Base $4.00</div>
+        </div>
+
+        <div class="card-box hi">
+          <div class="row-between">
+            <strong style="font-size: 14px">Carrera #ENR-2041 · Mototaxi</strong>
+            <span class="badge-v">✓ Pasajero verificado</span>
+          </div>
+          <div class="addr-txt">
+            <strong>Recoger:</strong> Av. Bolívar, Torre Centro<br />
+            <strong>Destino:</strong> Urb. Los Samanes, Calle 4<br />
+            <strong>Pago directo:</strong> Pago Móvil o Efectivo
+          </div>
+          <div class="bid-strip">
+            <div class="bid-chip">+$0.50</div>
+            <div class="bid-chip picked">+$1.00</div>
+            <div class="bid-chip">+$1.50</div>
+          </div>
+          <div class="actions-row">
+            <div class="btn-sec">Aceptar $4.00</div>
+            <div id="btn-contraofertar" class="btn-terra">Contraofertar</div>
+          </div>
+        </div>
+
+        <div class="card-box" style="padding: 11px 13px">
+          <div class="row-between">
+            <span style="font-size: 12.5px; font-weight: 800">Solo 10% comisión de plataforma</span>
+            <span class="badge-amber">Sin retención</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <span class="is-on">Radar</span>
+        <span>Activos</span>
+        <span>Liquidación</span>
+        <span>Mi Cuenta</span>
+      </div>
+    </div>
+
+    <!-- 2. account.png -> Contraoferta Aceptada -->
+    <div id="shot-account" class="shot-frame">
+      <div class="app-header">
+        <div class="hdr-top">
+          <div class="brand-row">
+            <img src="assets/logo_mark.png" alt="ENRUTA" />
+            <strong>Contraoferta ENRUTA</strong>
+          </div>
+          <span class="status-pill ok">✓ Aceptada</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-chip">🏍️ Carrera #ENR-2041</span>
+          <span class="meta-chip bcv">
+            <span class="meta-label">BCV</span>
+            <span class="bcv-val">949,22 Bs/$</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="amount-hero">
+          <div class="lbl">Tu contraoferta acordada</div>
+          <div class="usd">$5.00 USD</div>
+          <div class="bs">Equivalente: 4.746,10 Bs (BCV)</div>
+        </div>
+
+        <div class="card-box">
+          <div class="row-between">
+            <span style="font-size: 13px; font-weight: 900">Desglose transparente</span>
+            <span class="badge-v">Tú decides tu tarifa</span>
+          </div>
+          <div class="two-col">
+            <div class="input-mock">Oferta base: $4.00</div>
+            <div class="input-mock" style="border-color: #fbbf24; color: #fbbf24">Tu puja: $5.00</div>
+          </div>
+          <div class="pay-method active">
+            <div>
+              <div class="pay-title">Comisión ENRUTA (10%)</div>
+              <div class="pay-sub">Frente a 25–30% en otras apps</div>
+            </div>
+            <strong style="color: #fbbf24; font-size: 16px">$0.50</strong>
+          </div>
+          <div class="pay-method">
+            <div>
+              <div class="pay-title">Neto directo para ti</div>
+              <div class="pay-sub">Sin retención de saldo</div>
+            </div>
+            <strong style="color: #6ee7b7; font-size: 16px">$4.50</strong>
+          </div>
+        </div>
+
+        <div id="btn-trabajar" class="btn-amber" style="margin-top: auto">
+          Iniciar carrera ahora →
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <span>Radar</span>
+        <span class="is-on">Activos</span>
+        <span>Liquidación</span>
+        <span>Mi Cuenta</span>
+      </div>
+    </div>
+
+    <!-- 3. rider_modal.png -> Pago Directo Sin Retención -->
+    <div id="shot-rider-modal" class="shot-frame">
+      <div class="app-header">
+        <div class="hdr-top">
+          <div class="brand-row">
+            <img src="assets/logo_mark.png" alt="ENRUTA" />
+            <strong>Cobro Directo</strong>
+          </div>
+          <span class="status-pill ok">● Al instante</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-chip">Cliente → Motorizado</span>
+          <span class="meta-chip bcv">
+            <span class="meta-label">BCV</span>
+            <span class="bcv-val">949,22</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="amount-hero" style="border-color: #10b981">
+          <div class="lbl" style="color: #6ee7b7">Pago directo recibido</div>
+          <div class="usd">$5.00</div>
+          <div class="bs">4.746,10 Bs · Sin esperar retiros</div>
+        </div>
+
+        <div class="card-box">
+          <div class="row-between">
+            <strong style="font-size: 13.5px">El pasajero te paga directo</strong>
+            <span class="badge-amber">0% retención</span>
+          </div>
+
+          <div class="pay-method active">
+            <div>
+              <div class="pay-title">📱 Pago Móvil directo</div>
+              <div class="pay-sub">A tu cuenta · Tasa BCV del día</div>
+            </div>
+            <span class="badge-v">Activo</span>
+          </div>
+
+          <div class="pay-method">
+            <div>
+              <div class="pay-title">💵 Efectivo USD / Bs</div>
+              <div class="pay-sub">En mano al llegar al destino</div>
+            </div>
+            <span class="badge-v">Activo</span>
+          </div>
+
+          <div class="pay-method">
+            <div>
+              <div class="pay-title">🤝 Acuerdo directo</div>
+              <div class="pay-sub">Transferencia nacional inmediata</div>
+            </div>
+            <span class="badge-v">Activo</span>
+          </div>
+        </div>
+
+        <div id="btn-enviar" class="btn-terra" style="margin-top: auto">
+          ✓ Dinero en tu cuenta al momento
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <span>Radar</span>
+        <span>Activos</span>
+        <span class="is-on">Liquidación</span>
+        <span>Mi Cuenta</span>
+      </div>
+    </div>
+
+    <!-- 4. radar_active.png -> Web Ligera en Navegador (www.enruta.cc) -->
+    <div id="shot-radar-active" class="shot-frame">
+      <div class="app-header">
+        <div class="hdr-top">
+          <div class="brand-row">
+            <img src="assets/logo_mark.png" alt="ENRUTA" />
+            <strong>Activa tu Moto</strong>
+          </div>
+          <span class="status-pill">www.enruta.cc</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-chip">Sin descargar app pesada</span>
+          <span class="meta-chip bcv">
+            <span class="meta-label">Comisión</span>
+            <span class="bcv-val">Solo 10%</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="card-box hi">
+          <div class="row-between">
+            <strong style="font-size: 14px">Registro rápido de mototaxista</strong>
+            <span class="badge-v">En minutos</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <div class="field-lbl">Cédula</div>
+              <div class="input-mock">V- 28.198.652</div>
+            </div>
+            <div>
+              <div class="field-lbl">Vehículo</div>
+              <div class="input-mock" style="border-color: #fbbf24; color: #fbbf24">Moto 🏍️</div>
+            </div>
+          </div>
+          <div>
+            <div class="field-lbl">Moto y Placa</div>
+            <div class="two-col">
+              <div class="input-mock">Bera SBR 150</div>
+              <div class="input-mock">AB123CD</div>
+            </div>
+          </div>
+          <div>
+            <div class="field-lbl">Tu Pago Móvil directo</div>
+            <div class="input-mock">Banesco · 0414-1234567 · V-28.198.652</div>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="pay-method active">
+            <div>
+              <div class="pay-title">Carreras en toda Venezuela</div>
+              <div class="pay-sub">Avisa directo en el radar sin esperas</div>
+            </div>
+            <span style="font-size: 20px">🇻🇪</span>
+          </div>
+        </div>
+
+        <div class="btn-terra" style="margin-top: auto">Entrar directo en www.enruta.cc</div>
+      </div>
+
+      <div class="bottom-nav">
+        <span class="is-on">Radar</span>
+        <span>Activos</span>
+        <span>Liquidación</span>
+        <span>Mi Cuenta</span>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+    }
+    #cap-host {
+      position: absolute;
+      top: 1185px;
+      left: 56px;
+      right: 56px;
+      display: flex;
+      justify-content: center;
+      text-align: center;
+    }
+    #cap-box {
+      display: inline-block;
+      max-width: 960px;
+      padding: 16px 32px;
+      border-radius: 24px;
+      background: rgba(8, 23, 29, 0.88);
+      border: 2px solid rgba(244, 246, 245, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      color: #F4F6F5;
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1.24;
+      letter-spacing: -0.4px;
+      opacity: 0;
+    }
+    .kw { color: #FBBF24; }
+    .kw-t { color: #E05A47; }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-host">
+      <div id="cap-box"></div>
+    </div>
+  </div>
+
+  <script>
+    const cues = [
+      {
+        s: 0.08,
+        e: 2.42,
+        html: '¿Otra hora <span class="kw">parado</span> en la esquina<br/>esperando carrera?',
+      },
+      {
+        s: 2.48,
+        e: 4.65,
+        html: '¡Y que te quiten hasta <span class="kw-t">30%</span><br/>de comisión!',
+      },
+      {
+        s: 4.86,
+        e: 7.35,
+        html: 'Entra en <span class="kw">www.enruta.cc</span>,<br/>abre el radar en vivo',
+      },
+      {
+        s: 7.40,
+        e: 9.75,
+        html: 'y <span class="kw-t">contraoferta</span> tu precio<br/>en segundos.',
+      },
+      {
+        s: 9.96,
+        e: 12.60,
+        html: 'En toda <span class="kw">Venezuela</span> aceptas,<br/>ruedas y cobras directo',
+      },
+      {
+        s: 12.65,
+        e: 15.10,
+        html: 'por <span class="kw">Pago Móvil</span> o efectivo<br/>a tasa <span class="kw-t">BCV</span>.',
+      },
+      {
+        s: 15.32,
+        e: 17.45,
+        html: 'Solo <span class="kw">10%</span> de comisión,<br/>cero retenciones',
+      },
+      {
+        s: 17.50,
+        e: 19.55,
+        html: 'y <span class="kw">tu plata contigo</span><br/>al momento.',
+      },
+    ];
+
+    const box = document.getElementById("cap-box");
+    const state = { t: 0 };
+
+    function renderCue(t) {
+      let active = null;
+      for (let i = 0; i < cues.length; i++) {
+        if (t >= cues[i].s && t <= cues[i].e) {
+          active = cues[i];
+          break;
+        }
+      }
+      if (!active) {
+        box.style.opacity = "0";
+        box.innerHTML = "";
+        return;
+      }
+      if (box.dataset.cueS !== String(active.s)) {
+        box.dataset.cueS = String(active.s);
+        box.innerHTML = active.html;
+      }
+      const fadeIn = Math.min(1, (t - active.s) / 0.10);
+      const fadeOut = Math.min(1, (active.e - t) / 0.10);
+      box.style.opacity = String(Math.max(0, Math.min(fadeIn, fadeOut)));
+    }
+    renderCue(0);
+
+    const tl = gsap.timeline({ paused: true });
+    tl.to(state, {
+      t: 25.70,
+      duration: 25.70,
+      ease: "none",
+      onUpdate: () => renderCue(state.t),
+    }, 0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

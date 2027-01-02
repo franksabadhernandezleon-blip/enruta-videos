@@ -1,0 +1,343 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+      background: #08171D;
+    }
+    #s2-gl {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 1;
+    }
+    .horizon-glow {
+      position: absolute;
+      left: -140px;
+      right: -140px;
+      bottom: 340px;
+      height: 460px;
+      background: radial-gradient(ellipse at center, rgba(224, 90, 71, 0.36) 0%, rgba(251, 191, 36, 0.14) 45%, rgba(8, 23, 29, 0) 75%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Dual top editorial title (solo estilo 3) */
+    .s2-hdr {
+      position: absolute;
+      top: 56px;
+      left: 52px;
+      right: 52px;
+      text-align: center;
+      z-index: 28;
+    }
+    .s2-kicker {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 3.5px;
+      color: #FBBF24;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .s2-title {
+      font-size: 62px;
+      font-weight: 900;
+      color: #F4F6F5;
+      letter-spacing: -1.6px;
+      line-height: 1.04;
+    }
+    .s2-title span { color: #E05A47; }
+
+    /* Floating background telemetry cards behind phone (solo estilo 3) */
+    .bg-card {
+      position: absolute;
+      width: 310px;
+      padding: 18px 22px;
+      border-radius: 22px;
+      background: rgba(15, 45, 55, 0.86);
+      border: 1.5px solid rgba(244, 246, 245, 0.16);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+      z-index: 10;
+      opacity: 0;
+    }
+    .bg-card.left { left: 42px; top: 340px; }
+    .bg-card.right { right: 42px; top: 470px; border-color: rgba(251, 191, 36, 0.35); }
+    .bg-card small {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: #FBBF24;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .bg-card strong {
+      font-size: 24px;
+      font-weight: 900;
+      color: #F4F6F5;
+      line-height: 1.18;
+    }
+
+    /* Curved orange speed/rate line (solo estilo 3) */
+    #s2-curve-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    /* Center 3D smartphone rig strictly above captions */
+    .s2-stage {
+      position: absolute;
+      top: 210px;
+      left: 0;
+      right: 0;
+      height: 870px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      z-index: 18;
+    }
+    #s2-phone-rig {
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .phone-frame {
+      width: 404px;
+      height: 836px;
+      border-radius: 44px;
+      border: 8px solid #0B1F2A;
+      background: #0B1F2A;
+      box-shadow: 0 32px 68px rgba(0, 0, 0, 0.62);
+      overflow: hidden;
+      position: relative;
+    }
+    .phone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* Cursor click + expanding impact ring right on Contraofertar button */
+    #s2-ripple {
+      position: absolute;
+      right: 68px;
+      bottom: 132px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 5px solid #FBBF24;
+      background: rgba(251, 191, 36, 0.25);
+      transform: translate(50%, 50%) scale(0.2);
+      opacity: 0;
+      z-index: 24;
+      pointer-events: none;
+    }
+    #s2-cursor {
+      position: absolute;
+      right: -30px;
+      bottom: 40px;
+      width: 68px;
+      height: 68px;
+      z-index: 26;
+      opacity: 0;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+      pointer-events: none;
+    }
+    #s2-offer-toast {
+      position: absolute;
+      left: 50%;
+      bottom: 165px;
+      transform: translateX(-50%);
+      padding: 12px 24px;
+      border-radius: 16px;
+      background: #08171D;
+      border: 2.5px solid #10B981;
+      color: #6EE7B7;
+      font-size: 24px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      z-index: 28;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2_radar_3d" data-width="1080" data-height="1920">
+    <canvas id="s2-gl" width="1080" height="1920"></canvas>
+    <div class="horizon-glow"></div>
+
+    <div class="s2-hdr">
+      <div class="s2-kicker">Directo desde tu navegador</div>
+      <div class="s2-title">WWW.ENRUTA.<span>CC</span></div>
+    </div>
+
+    <svg id="s2-curve-svg" viewBox="0 0 1080 1920">
+      <path
+        id="s2-curve-glow"
+        d="M -40 760 C 210 610, 320 420, 560 540 C 760 640, 880 460, 1140 340"
+        fill="none"
+        stroke="rgba(224,90,71,0.34)"
+        stroke-width="20"
+        stroke-linecap="round"
+        stroke-dasharray="1600"
+        stroke-dashoffset="1600"
+      />
+      <path
+        id="s2-curve-line"
+        d="M -40 760 C 210 610, 320 420, 560 540 C 760 640, 880 460, 1140 340"
+        fill="none"
+        stroke="#E05A47"
+        stroke-width="7"
+        stroke-linecap="round"
+        stroke-dasharray="1600"
+        stroke-dashoffset="1600"
+      />
+    </svg>
+
+    <div class="bg-card left" id="s2-card-l">
+      <small>Sin app pesada</small>
+      <strong>Abres el link<br />en 2 segundos</strong>
+    </div>
+
+    <div class="bg-card right" id="s2-card-r">
+      <small>Radar activo</small>
+      <strong>Tú pujas tu<br />propia tarifa</strong>
+    </div>
+
+    <div class="s2-stage">
+      <div id="s2-phone-rig">
+        <div class="phone-frame">
+          <img src="assets/shots/home.png" alt="Radar Mototaxi ENRUTA" />
+          <div id="s2-ripple"></div>
+          <div id="s2-offer-toast">✓ Puja $5.00 enviada</div>
+        </div>
+        <svg id="s2-cursor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 6 L16 40 L23 29 L35 33 Z" fill="#FFFFFF" stroke="#08171D" stroke-width="3" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
+  <script>
+    // Deterministic 3D particle starfield (Three.js with clean Canvas2D fallback for headless Chromium)
+    (function initSpace() {
+      const canvas = document.getElementById("s2-gl");
+      const count = 140;
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        const s1 = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+        const s2 = Math.sin(i * 39.3467 + 11.135) * 24634.6345;
+        const s3 = Math.sin(i * 73.1561 + 52.819) * 19283.1731;
+        pts.push({
+          x: ((s1 - Math.floor(s1)) - 0.5) * 16,
+          y: ((s2 - Math.floor(s2)) - 0.5) * 26,
+          z: (s3 - Math.floor(s3)) * 18,
+          amber: i % 5 === 0,
+        });
+      }
+
+      let useThree = false;
+      let renderer, scene, camera, group;
+      try {
+        if (window.THREE) {
+          renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+          renderer.setSize(1080, 1920, false);
+          scene = new THREE.Scene();
+          camera = new THREE.PerspectiveCamera(54, 1080 / 1920, 0.1, 100);
+          camera.position.set(0, 0, 12);
+          group = new THREE.Group();
+          const geoW = new THREE.BufferGeometry();
+          const pos = new Float32Array(count * 3);
+          const col = new Float32Array(count * 3);
+          for (let i = 0; i < count; i++) {
+            pos[i * 3] = pts[i].x;
+            pos[i * 3 + 1] = pts[i].y;
+            pos[i * 3 + 2] = -pts[i].z;
+            if (pts[i].amber) {
+              col[i * 3] = 0.98; col[i * 3 + 1] = 0.75; col[i * 3 + 2] = 0.14;
+            } else {
+              col[i * 3] = 0.96; col[i * 3 + 1] = 0.96; col[i * 3 + 2] = 0.96;
+            }
+          }
+          geoW.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+          geoW.setAttribute("color", new THREE.BufferAttribute(col, 3));
+          const mat = new THREE.PointsMaterial({ size: 0.16, vertexColors: true, transparent: true, opacity: 0.85 });
+          group.add(new THREE.Points(geoW, mat));
+          scene.add(group);
+          useThree = true;
+        }
+      } catch (e) {
+        useThree = false;
+      }
+
+      const ctx2d = !useThree ? canvas.getContext("2d") : null;
+      window.__drawS2Space = function (t) {
+        if (useThree) {
+          group.rotation.y = t * 0.09;
+          group.position.z = (t * 0.7) % 4;
+          renderer.render(scene, camera);
+          return;
+        }
+        if (!ctx2d) return;
+        ctx2d.clearRect(0, 0, 1080, 1920);
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const z = ((p.z - t * 1.4) % 18 + 18) % 18 + 1.5;
+          const px = 540 + (p.x * 110) / z;
+          const py = 820 + (p.y * 110) / z;
+          const r = Math.max(1.2, 6.5 / z);
+          ctx2d.fillStyle = p.amber ? "rgba(251,191,36,0.75)" : "rgba(244,246,245,0.52)";
+          ctx2d.beginPath();
+          ctx2d.arc(px, py, r, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+      };
+      window.__drawS2Space(0);
+    })();
+
+    const driver = { t: 0 };
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to(driver, {
+      t: 5.10,
+      duration: 5.10,
+      ease: "none",
+      onUpdate: () => window.__drawS2Space(driver.t),
+    }, 0)
+      .fromTo(".s2-hdr", { opacity: 0, y: -26 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.05)
+      .fromTo("#s2-phone-rig", { scale: 0.84, y: 55, rotateY: 18, rotateX: 8 }, { scale: 0.98, y: 0, rotateY: -9, rotateX: 2, duration: 0.65, ease: "power3.out" }, 0.00)
+      .fromTo("#s2-card-l", { opacity: 0, x: -70 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.42)
+      .fromTo("#s2-card-r", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.68)
+      .to("#s2-curve-glow", { strokeDashoffset: 0, duration: 1.45, ease: "power2.out" }, 1.10)
+      .to("#s2-curve-line", { strokeDashoffset: 0, duration: 1.45, ease: "power2.out" }, 1.10)
+
+      // Zoom in toward Contraofertar + cursor glide + click + impact ripple at 3.15s (7.95s global)
+      .to("#s2-phone-rig", { scale: 1.16, y: -86, rotateY: 5, rotateX: -3, duration: 0.72, ease: "power3.inOut" }, 2.25)
+      .fromTo("#s2-cursor", { opacity: 0, x: 140, y: 120 }, { opacity: 1, x: -95, y: -96, duration: 0.56, ease: "power3.out" }, 2.50)
+      .to("#s2-cursor", { scale: 0.82, duration: 0.10, ease: "power2.in" }, 3.10)
+      .to("#s2-cursor", { scale: 1.0, duration: 0.14, ease: "back.out(2)" }, 3.20)
+      .fromTo("#s2-ripple", { opacity: 0.95, scale: 0.2 }, { opacity: 0, scale: 1.9, duration: 0.55, ease: "power2.out" }, 3.15)
+      .fromTo("#s2-offer-toast", { opacity: 0, y: 20, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "back.out(1.7)" }, 3.28)
+      .to("#s2-phone-rig", { y: -96, rotateY: -4, duration: 1.35, ease: "sine.inOut" }, 3.35)
+
+      .to("#s2-card-l", { opacity: 0, x: -50, duration: 0.24, ease: "power2.in" }, 4.75)
+      .to("#s2-card-r", { opacity: 0, x: 50, duration: 0.24, ease: "power2.in" }, 4.75)
+      .to("#s2-phone-rig", { opacity: 0, scale: 1.04, duration: 0.28, ease: "power2.in" }, 4.78);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s2_radar_3d"] = tl;
+  </script>
+</template>

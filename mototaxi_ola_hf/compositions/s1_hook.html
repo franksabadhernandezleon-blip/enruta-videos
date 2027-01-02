@@ -1,0 +1,224 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+      background: #0F2D37;
+    }
+    #s1-bg-swap {
+      position: absolute;
+      inset: 0;
+      background: #E05A47;
+      opacity: 0;
+      z-index: 1;
+    }
+    .grid-tex {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(244, 246, 245, 0.12) 2px, transparent 2px);
+      background-size: 46px 46px;
+      z-index: 2;
+      opacity: 0.42;
+    }
+
+    /* Pendulum arm (estilo 1) */
+    #s1-pendulum {
+      position: absolute;
+      top: -20px;
+      left: 540px;
+      width: 6px;
+      height: 330px;
+      transform-origin: top center;
+      z-index: 20;
+    }
+    .pend-rod {
+      width: 6px;
+      height: 270px;
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.2), #FBBF24);
+      border-radius: 99px;
+      margin: 0 auto;
+    }
+    .pend-bob {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: #FBBF24;
+      border: 6px solid #08171D;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: -6px auto 0;
+      transform: translateX(-39px);
+    }
+
+    /* Phase 1: Waiting at stop */
+    #s1-phase1 {
+      position: absolute;
+      top: 340px;
+      left: 64px;
+      right: 64px;
+      text-align: center;
+      z-index: 12;
+    }
+    .tag-top {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(8, 23, 29, 0.72);
+      border: 2px solid #FBBF24;
+      color: #FBBF24;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .h1-giant {
+      font-size: 98px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -2.5px;
+      color: #F4F6F5;
+      text-transform: uppercase;
+      text-shadow: 0 12px 32px rgba(4, 15, 20, 0.45);
+    }
+    .h1-giant span {
+      color: #FBBF24;
+    }
+    .beat-row {
+      margin-top: 42px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+    .beat-chip {
+      padding: 16px 26px;
+      border-radius: 18px;
+      background: #08171D;
+      border: 2px solid rgba(244, 246, 245, 0.16);
+      color: #F4F6F5;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      opacity: 0;
+    }
+    .beat-chip.warn {
+      border-color: #E05A47;
+      color: #E05A47;
+    }
+
+    /* Phase 2: Stark background swap -> 30% commission pain */
+    #s1-phase2 {
+      position: absolute;
+      top: 290px;
+      left: 56px;
+      right: 56px;
+      text-align: center;
+      z-index: 15;
+      opacity: 0;
+    }
+    .p2-kicker {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: #08171D;
+      color: #F4F6F5;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .p2-num {
+      font-size: 220px;
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -6px;
+      color: #FBBF24;
+      text-shadow: 0 14px 0 #08171D, 0 28px 46px rgba(0, 0, 0, 0.45);
+    }
+    .p2-sub {
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      color: #08171D;
+      text-transform: uppercase;
+      margin-top: 14px;
+    }
+    .p2-pill {
+      display: inline-block;
+      margin-top: 38px;
+      padding: 18px 34px;
+      border-radius: 22px;
+      background: #08171D;
+      color: #F4F6F5;
+      font-size: 32px;
+      font-weight: 800;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
+    }
+    .p2-pill strong { color: #FBBF24; }
+  </style>
+
+  <div id="root" data-composition-id="s1_hook" data-width="1080" data-height="1920">
+    <div id="s1-bg-swap"></div>
+    <div class="grid-tex"></div>
+
+    <div id="s1-pendulum">
+      <div class="pend-rod"></div>
+      <div class="pend-bob">⏱️</div>
+    </div>
+
+    <div id="s1-phase1">
+      <div class="tag-top" id="s1-tag">Mototaxista en Venezuela</div>
+      <div class="h1-giant" id="s1-h1">
+        ¿OTRA HORA<br /><span>PARADO</span><br />SIN CARRERAS?
+      </div>
+      <div class="beat-row">
+        <div class="beat-chip" id="b1">ESPERAS</div>
+        <div class="beat-chip" id="b2">SOL</div>
+        <div class="beat-chip warn" id="b3">0 Bs</div>
+      </div>
+    </div>
+
+    <div id="s1-phase2">
+      <div class="p2-kicker">Y EN OTRAS APPS...</div>
+      <div class="p2-num" id="p2-num">30%</div>
+      <div class="p2-sub">QUE TE QUITAN</div>
+      <div class="p2-pill">Y te <strong>retienen</strong> el pago</div>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s1-pendulum", { xPercent: -50 });
+    const tl = gsap.timeline({ paused: true });
+
+    // 0.00 - 4.80s: Pendulum drop + quick 1-word punches -> solid color slam swap at 2.40s
+    tl.fromTo("#s1-pendulum", { xPercent: -50, y: -380, rotation: -18 }, { xPercent: -50, y: 0, rotation: 16, duration: 0.58, ease: "back.out(1.4)" }, 0.00)
+      .fromTo("#s1-tag", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.06)
+      .fromTo("#s1-h1", { opacity: 0, scale: 0.86, y: 26 }, { opacity: 1, scale: 1, y: 0, duration: 0.44, ease: "power3.out" }, 0.14)
+      .to("#s1-pendulum", { rotation: -22, duration: 0.72, ease: "sine.inOut" }, 0.62)
+      .fromTo("#b1", { opacity: 0, y: 26, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(1.7)" }, 0.85)
+      .fromTo("#b2", { opacity: 0, y: 26, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(1.7)" }, 1.25)
+      .fromTo("#b3", { opacity: 0, y: 26, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "back.out(1.9)" }, 1.65)
+      .to("#s1-pendulum", { rotation: 28, duration: 0.68, ease: "power2.in" }, 1.55)
+
+      // 2.34 -> 2.46s: Stark solid background swap (solo estilo 1)
+      .to("#s1-phase1", { opacity: 0, scale: 1.08, y: -40, duration: 0.18, ease: "power2.in" }, 2.26)
+      .to("#s1-pendulum", { y: -400, opacity: 0, duration: 0.20, ease: "power2.in" }, 2.26)
+      .to("#s1-bg-swap", { opacity: 1, duration: 0.10, ease: "none" }, 2.38)
+      .fromTo("#s1-phase2", { opacity: 0, scale: 0.72, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.6)" }, 2.42)
+      .to("#p2-num", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.25)
+      .to("#s1-phase2", { opacity: 0, y: -32, duration: 0.24, ease: "power2.in" }, 4.54);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s1_hook"] = tl;
+  </script>
+</template>

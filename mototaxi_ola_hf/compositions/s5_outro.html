@@ -1,0 +1,158 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+      background: #0F2D37;
+    }
+    #s5-3d {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 1;
+    }
+    .s5-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 44%, rgba(15, 45, 55, 0.25) 0%, rgba(8, 23, 29, 0.86) 76%);
+      z-index: 4;
+    }
+
+    /* Centered clean lockup strictly inside safe zone (top: 290 .. 1210px, no yellow halo) */
+    .lockup {
+      position: absolute;
+      top: 290px;
+      left: 64px;
+      right: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 20;
+    }
+    #s5-logo {
+      width: 280px;
+      height: 280px;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.55));
+      opacity: 0;
+    }
+    #s5-brand {
+      margin-top: 24px;
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #F4F6F5;
+      line-height: 1.0;
+      opacity: 0;
+    }
+    #s5-sub {
+      margin-top: 14px;
+      font-size: 32px;
+      font-weight: 800;
+      color: #FBBF24;
+      letter-spacing: 0.6px;
+      opacity: 0;
+    }
+
+    /* Search-bar style URL CTA + TikTok handle */
+    #s5-url-pill {
+      margin-top: 46px;
+      padding: 24px 52px;
+      border-radius: 999px;
+      background: #E05A47;
+      border: 3px solid rgba(244, 246, 245, 0.36);
+      box-shadow: 0 24px 48px rgba(224, 90, 71, 0.44);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      opacity: 0;
+    }
+    .url-ico {
+      font-size: 34px;
+    }
+    .url-txt {
+      font-size: 46px;
+      font-weight: 900;
+      color: #F4F6F5;
+      letter-spacing: -0.6px;
+    }
+
+    #s5-tt-pill {
+      margin-top: 24px;
+      padding: 16px 38px;
+      border-radius: 999px;
+      background: rgba(8, 23, 29, 0.90);
+      border: 2px solid #FBBF24;
+      color: #F4F6F5;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      opacity: 0;
+    }
+    #s5-tt-pill span { color: #FBBF24; }
+
+    #s5-note {
+      margin-top: 22px;
+      font-size: 25px;
+      font-weight: 700;
+      color: #B6CDD4;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5_outro" data-width="1080" data-height="1920">
+    <canvas id="s5-3d" width="1080" height="1920"></canvas>
+    <div class="s5-vignette"></div>
+
+    <div class="lockup">
+      <img id="s5-logo" src="assets/logo.png" alt="ENRUTA" />
+      <div id="s5-brand">ENRUTA</div>
+      <div id="s5-sub">Activa tu moto en toda Venezuela</div>
+
+      <div id="s5-url-pill">
+        <span class="url-ico">🌐</span>
+        <span class="url-txt">www.enruta.cc</span>
+      </div>
+
+      <div id="s5-tt-pill">TikTok <span>@enruta.cc</span></div>
+      <div id="s5-note">Directo en tu navegador · Solo 10% · Pago directo</div>
+    </div>
+  </div>
+
+  <script src="assets/route3d.js"></script>
+  <script>
+    if (window.ENRUTA_ROUTE3D) {
+      window.ENRUTA_ROUTE3D("s5-3d", {
+        horizonY: 0.54,
+        routeMaxZ: 22.0,
+        pulseCount: 4,
+        startOffset: 19.70,
+        camSpeed: 225.0 / 25.7,
+        loopDuration: 25.7,
+      });
+    }
+
+    const tl = gsap.timeline({ paused: true });
+
+    // 0.00 - 6.00s: Clean centered emblem + www.enruta.cc + @enruta.cc lockup
+    tl.fromTo("#s5-logo", { opacity: 0, scale: 0.72, y: 34 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.52, ease: "back.out(1.6)" }, 0.06)
+      .fromTo("#s5-brand", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.34)
+      .fromTo("#s5-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.56)
+      .fromTo("#s5-url-pill", { opacity: 0, scale: 0.86, y: 24 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.44, ease: "back.out(1.6)" }, 0.88)
+      .fromTo("#s5-tt-pill", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 1.25)
+      .fromTo("#s5-note", { opacity: 0 }, { opacity: 1, duration: 0.36, ease: "power2.out" }, 1.55)
+
+      // Subtle pulse on URL CTA at logo_lockup beat (21.10s global = 1.40s local)
+      .to("#s5-url-pill", { scale: 1.05, duration: 0.32, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.42);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s5_outro"] = tl;
+  </script>
+</template>

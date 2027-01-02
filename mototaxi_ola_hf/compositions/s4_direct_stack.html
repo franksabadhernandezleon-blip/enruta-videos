@@ -1,0 +1,173 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: 'Montserrat', 'Inter', 'Liberation Sans', sans-serif;
+      background: #08171D;
+    }
+    #s4-3d {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 1;
+      opacity: 0.72;
+    }
+    .s4-kicker {
+      position: absolute;
+      top: 76px;
+      left: 56px;
+      right: 56px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #FBBF24;
+      text-transform: uppercase;
+      z-index: 20;
+    }
+
+    /* Vertical stacked kinetic text (solo estilo 1 signature) */
+    .stack-wrap {
+      position: absolute;
+      top: 146px;
+      left: 48px;
+      right: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 20;
+    }
+    .st-row {
+      font-size: 82px;
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -2.4px;
+      text-transform: uppercase;
+      color: rgba(244, 246, 245, 0.28);
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .st-row .hi-amber { color: #FBBF24; }
+    .st-row .hi-terra { color: #E05A47; }
+    .st-row.hero {
+      font-size: 94px;
+      color: #F4F6F5;
+      text-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Dual contrast stat cards strictly above captions (top: 735 .. 1045) */
+    .cards-grid {
+      position: absolute;
+      top: 745px;
+      left: 60px;
+      right: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      z-index: 24;
+    }
+    .stat-card {
+      background: #0F2D37;
+      border-radius: 28px;
+      border: 2.5px solid rgba(251, 191, 36, 0.5);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+    }
+    .stat-card.terra {
+      border-color: rgba(224, 90, 71, 0.65);
+    }
+    .stat-val {
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1.0;
+      color: #FBBF24;
+      letter-spacing: -2px;
+    }
+    .stat-card.terra .stat-val { color: #E05A47; }
+    .stat-lbl {
+      font-size: 26px;
+      font-weight: 900;
+      color: #F4F6F5;
+      margin-top: 8px;
+    }
+    .stat-sub {
+      font-size: 20px;
+      font-weight: 700;
+      color: #B6CDD4;
+      margin-top: 6px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4_direct_stack" data-width="1080" data-height="1920">
+    <canvas id="s4-3d" width="1080" height="1920"></canvas>
+
+    <div class="s4-kicker" id="s4-kicker">Sin intermediarios ni esperas</div>
+
+    <div class="stack-wrap">
+      <div class="st-row" id="sr1">SOLO <span class="hi-amber">10%</span> COMISIÓN</div>
+      <div class="st-row hero" id="sr2">TU <span class="hi-amber">PLATA</span> AL MOMENTO</div>
+      <div class="st-row" id="sr3">CERO <span class="hi-terra">RETENCIONES</span></div>
+      <div class="st-row hero" id="sr4">PAGO <span class="hi-terra">DIRECTO</span></div>
+      <div class="st-row" id="sr5">AL <span class="hi-amber">MOTORIZADO</span></div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="stat-card" id="sc1">
+        <div class="stat-val">10%</div>
+        <div class="stat-lbl">Comisión fija</div>
+        <div class="stat-sub">vs 25–30% otras apps</div>
+      </div>
+      <div class="stat-card terra" id="sc2">
+        <div class="stat-val">0 Bs</div>
+        <div class="stat-lbl">Saldo retenido</div>
+        <div class="stat-sub">Pago Móvil o Efectivo</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/route3d.js"></script>
+  <script>
+    if (window.ENRUTA_ROUTE3D) {
+      window.ENRUTA_ROUTE3D("s4-3d", {
+        bg: "#08171D",
+        horizonY: 0.62,
+        routeMaxZ: 20.0,
+        pulseCount: 4,
+        startOffset: 15.25,
+        camSpeed: 225.0 / 25.7,
+        loopDuration: 25.7,
+      });
+    }
+
+    const tl = gsap.timeline({ paused: true });
+
+    // 0.00 - 4.45s: Cascading vertical word stack + stat lock
+    tl.fromTo("#s4-kicker", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" }, 0.04)
+      .fromTo("#sr1", { opacity: 0, y: -36 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 0.08)
+      .fromTo("#sr2", { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.32, ease: "back.out(1.6)" }, 0.24)
+      .fromTo("#sr3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 0.42)
+      .fromTo("#sr4", { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.32, ease: "back.out(1.6)" }, 0.58)
+      .fromTo("#sr5", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 0.74)
+
+      .fromTo("#sc1", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.5)" }, 1.15)
+      .fromTo("#sc2", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.5)" }, 1.45)
+
+      // Subtle beat pulse on "tu plata contigo al momento"
+      .to("#sr2", { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.25)
+      .to("#sc2", { scale: 1.04, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.35)
+
+      .to([".stack-wrap", ".cards-grid", "#s4-kicker"], { opacity: 0, y: -24, duration: 0.26, ease: "power2.in" }, 4.18);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s4_direct_stack"] = tl;
+  </script>
+</template>

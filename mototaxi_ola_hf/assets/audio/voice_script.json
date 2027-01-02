@@ -1,0 +1,38 @@
+{
+  "voice": "es-VE-SebastianNeural",
+  "rate": "+8%",
+  "total_duration": 25.7,
+  "clauses": [
+    {
+      "start": 0.08,
+      "text": "¿Otra hora parado en la esquina esperando carrera? ¡Y que te quiten treinta por ciento!"
+    },
+    {
+      "start": 4.86,
+      "text": "Entra directo en enruta, punto ce ce, abre el radar y contraoferta tu precio en segundos."
+    },
+    {
+      "start": 9.96,
+      "text": "En toda Venezuela tú aceptas, ruedas y cobras directo por Pago Móvil o efectivo a tasa be ce ve."
+    },
+    {
+      "start": 15.32,
+      "text": "Solo diez por ciento de comisión, cero retenciones y tu plata contigo al momento."
+    },
+    {
+      "start": 19.76,
+      "text": "Activa tu moto hoy en enruta, punto ce ce, o síguenos en arroba enruta, punto ce ce."
+    }
+  ],
+  "sfx_cues": [
+    { "time": 2.42, "role": "impact", "label": "s1_pendulum_swap" },
+    { "time": 4.76, "role": "whoosh", "label": "cut_s2_radar_3d" },
+    { "time": 7.95, "role": "pop", "label": "s2_cursor_click_contraofertar" },
+    { "time": 9.86, "role": "whoosh", "label": "cut_s3_wave_fan" },
+    { "time": 12.10, "role": "pop", "label": "s3_beats_snap" },
+    { "time": 15.20, "role": "whoosh", "label": "cut_s4_direct_stack" },
+    { "time": 17.55, "role": "pop", "label": "s4_stack_lock" },
+    { "time": 19.66, "role": "whoosh", "label": "cut_s5_outro" },
+    { "time": 21.10, "role": "impact", "label": "s5_logo_lockup" }
+  ]
+}

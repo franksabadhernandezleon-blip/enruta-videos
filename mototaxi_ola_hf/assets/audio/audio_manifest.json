@@ -1,0 +1,79 @@
+{
+  "project": "mototaxi_ola_hf",
+  "script_hash": "f104ee60cdedfcd2",
+  "mood": "urban_velocity_tech",
+  "music": {
+    "role": "music_bed",
+    "title": "Electronic",
+    "repository": "OpenGameArt",
+    "page_url": "https://opengameart.org/content/electronic",
+    "download_url": "https://opengameart.org/sites/default/files/Techno_6.mp3",
+    "license": "CC0 1.0 Universal (Public Domain Dedication)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "local_file": "music_bed.mp3",
+    "probe": {
+      "duration": 134.712,
+      "bit_rate": 320025,
+      "size": 5388911,
+      "codec": "mp3",
+      "sample_rate": 48000,
+      "channels": 2
+    }
+  },
+  "sfx": [
+    {
+      "role": "sfx_whoosh",
+      "title": "Whoosh.flac",
+      "repository": "Internet Archive (Sound_Effects)",
+      "page_url": "https://archive.org/details/Sound_Effects",
+      "download_url": "https://archive.org/download/Sound_Effects/Whoosh.flac",
+      "license": "CC0 1.0 Universal",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "local_file": "sfx_whoosh.wav",
+      "probe": {
+        "duration": 0.28,
+        "bit_rate": 1538228,
+        "size": 53838,
+        "codec": "pcm_s16le",
+        "sample_rate": 48000,
+        "channels": 2
+      }
+    },
+    {
+      "role": "sfx_pop",
+      "title": "confirm_delivery.mp3",
+      "repository": "Internet Archive (slack_sfx)",
+      "page_url": "https://archive.org/details/slack_sfx",
+      "download_url": "https://archive.org/download/slack_sfx/confirm_delivery.mp3",
+      "license": "CC0 1.0 Universal",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "local_file": "sfx_pop.wav",
+      "probe": {
+        "duration": 0.18,
+        "bit_rate": 1539466,
+        "size": 34638,
+        "codec": "pcm_s16le",
+        "sample_rate": 48000,
+        "channels": 2
+      }
+    },
+    {
+      "role": "sfx_impact",
+      "title": "Chime High.flac",
+      "repository": "Internet Archive (Sound_Effects)",
+      "page_url": "https://archive.org/details/Sound_Effects",
+      "download_url": "https://archive.org/download/Sound_Effects/Chime%20High.flac",
+      "license": "CC0 1.0 Universal",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "local_file": "sfx_impact.wav",
+      "probe": {
+        "duration": 0.35,
+        "bit_rate": 1537782,
+        "size": 67278,
+        "codec": "pcm_s16le",
+        "sample_rate": 48000,
+        "channels": 2
+      }
+    }
+  ]
+}
