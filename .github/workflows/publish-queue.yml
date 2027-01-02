@@ -68,7 +68,7 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
           mkdir -p dist/queue_media
-          URL_MAP="$(python3 - <<'PY'
+          python3 - <<'PY'
           import datetime as dt, json, os, pathlib, shutil, subprocess
 
           data = json.loads(pathlib.Path("queue/posts.json").read_text(encoding="utf-8"))
@@ -152,10 +152,9 @@ jobs:
                   subprocess.run(["gh", "release", "upload", "queue-media", str(local_mp4), "--clobber"], check=True)
                   url_map[post["id"]] = f"https://github.com/{repo}/releases/download/queue-media/{mp4_name}"
 
-          print(json.dumps(url_map))
+          pathlib.Path("dist/url_map.json").write_text(json.dumps(url_map), encoding="utf-8")
+          print("Resolved url_map:", json.dumps(url_map))
           PY
-          )"
-          echo "url_map=$URL_MAP" >> "$GITHUB_OUTPUT"
 
       - name: Publish due posts
         if: steps.check.outputs.due_count != '0'
@@ -170,10 +169,14 @@ jobs:
           POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
           POSTIZ_INTEGRATION_IDS: ${{ secrets.POSTIZ_INTEGRATION_IDS }}
         run: |
+          URL_MAP_JSON="{}"
+          if [ -f dist/url_map.json ]; then
+            URL_MAP_JSON="$(cat dist/url_map.json)"
+          fi
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            python3 scripts/publish_social.py --queue queue/posts.json --video-url-map '${{ steps.media.outputs.url_map }}' --dry-run
+            python3 scripts/publish_social.py --queue queue/posts.json --video-url-map "$URL_MAP_JSON" --dry-run
           else
-            python3 scripts/publish_social.py --queue queue/posts.json --video-url-map '${{ steps.media.outputs.url_map }}' --update-queue
+            python3 scripts/publish_social.py --queue queue/posts.json --video-url-map "$URL_MAP_JSON" --update-queue
           fi
 
       - name: Commit updated queue state
