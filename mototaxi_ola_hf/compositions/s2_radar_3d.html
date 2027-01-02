@@ -97,10 +97,10 @@
     /* Center 3D smartphone rig strictly above captions */
     .s2-stage {
       position: absolute;
-      top: 210px;
+      top: 235px;
       left: 0;
       right: 0;
-      height: 870px;
+      height: 820px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -112,8 +112,8 @@
       transform-style: preserve-3d;
     }
     .phone-frame {
-      width: 404px;
-      height: 836px;
+      width: 392px;
+      height: 810px;
       border-radius: 44px;
       border: 8px solid #0B1F2A;
       background: #0B1F2A;
@@ -129,11 +129,11 @@
       display: block;
     }
 
-    /* Cursor click + expanding impact ring right on Contraofertar button */
+    /* Cursor click + expanding impact ring directly on Contraofertar button */
     #s2-ripple {
       position: absolute;
-      right: 68px;
-      bottom: 132px;
+      right: 98px;
+      bottom: 368px;
       width: 96px;
       height: 96px;
       border-radius: 50%;
@@ -158,7 +158,7 @@
     #s2-offer-toast {
       position: absolute;
       left: 50%;
-      bottom: 165px;
+      bottom: 245px;
       transform: translateX(-50%);
       padding: 12px 24px;
       border-radius: 16px;
@@ -318,24 +318,24 @@
       onUpdate: () => window.__drawS2Space(driver.t),
     }, 0)
       .fromTo(".s2-hdr", { opacity: 0, y: -26 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.05)
-      .fromTo("#s2-phone-rig", { scale: 0.84, y: 55, rotateY: 18, rotateX: 8 }, { scale: 0.98, y: 0, rotateY: -9, rotateX: 2, duration: 0.65, ease: "power3.out" }, 0.00)
+      .fromTo("#s2-phone-rig", { scale: 0.84, y: 55, rotateY: 18, rotateX: 8 }, { scale: 0.96, y: 0, rotateY: -9, rotateX: 2, duration: 0.65, ease: "power3.out" }, 0.00)
       .fromTo("#s2-card-l", { opacity: 0, x: -70 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.42)
       .fromTo("#s2-card-r", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.68)
       .to("#s2-curve-glow", { strokeDashoffset: 0, duration: 1.45, ease: "power2.out" }, 1.10)
       .to("#s2-curve-line", { strokeDashoffset: 0, duration: 1.45, ease: "power2.out" }, 1.10)
 
-      // Zoom in toward Contraofertar + cursor glide + click + impact ripple at 3.15s (7.95s global)
-      .to("#s2-phone-rig", { scale: 1.16, y: -86, rotateY: 5, rotateX: -3, duration: 0.72, ease: "power3.inOut" }, 2.25)
-      .fromTo("#s2-cursor", { opacity: 0, x: 140, y: 120 }, { opacity: 1, x: -95, y: -96, duration: 0.56, ease: "power3.out" }, 2.50)
+      // Fade flanking cards before controlled zoom toward Contraofertar + cursor click at 3.15s
+      .to("#s2-card-l", { opacity: 0, x: -48, duration: 0.32, ease: "power2.in" }, 2.15)
+      .to("#s2-card-r", { opacity: 0, x: 48, duration: 0.32, ease: "power2.in" }, 2.15)
+      .to("#s2-phone-rig", { scale: 1.07, y: -14, rotateY: 4, rotateX: -2, duration: 0.68, ease: "power3.inOut" }, 2.25)
+      .fromTo("#s2-cursor", { opacity: 0, x: 140, y: 40 }, { opacity: 1, x: -76, y: -328, duration: 0.56, ease: "power3.out" }, 2.50)
       .to("#s2-cursor", { scale: 0.82, duration: 0.10, ease: "power2.in" }, 3.10)
       .to("#s2-cursor", { scale: 1.0, duration: 0.14, ease: "back.out(2)" }, 3.20)
       .fromTo("#s2-ripple", { opacity: 0.95, scale: 0.2 }, { opacity: 0, scale: 1.9, duration: 0.55, ease: "power2.out" }, 3.15)
       .fromTo("#s2-offer-toast", { opacity: 0, y: 20, scale: 0.88 }, { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "back.out(1.7)" }, 3.28)
-      .to("#s2-phone-rig", { y: -96, rotateY: -4, duration: 1.35, ease: "sine.inOut" }, 3.35)
+      .to("#s2-phone-rig", { y: -20, rotateY: -4, duration: 1.35, ease: "sine.inOut" }, 3.35)
 
-      .to("#s2-card-l", { opacity: 0, x: -50, duration: 0.24, ease: "power2.in" }, 4.75)
-      .to("#s2-card-r", { opacity: 0, x: 50, duration: 0.24, ease: "power2.in" }, 4.75)
-      .to("#s2-phone-rig", { opacity: 0, scale: 1.04, duration: 0.28, ease: "power2.in" }, 4.78);
+      .to("#s2-phone-rig", { opacity: 0, scale: 1.02, duration: 0.28, ease: "power2.in" }, 4.78);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["s2_radar_3d"] = tl;
