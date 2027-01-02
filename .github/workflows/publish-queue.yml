@@ -1,0 +1,188 @@
+name: Publish Social Queue (GitOps)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "queue/**"
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Solo validar cola sin publicar"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish-queue:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check due posts & configured secrets
+        id: check
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          POSTIZ_URL: ${{ secrets.POSTIZ_URL }}
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_INTEGRATION_IDS: ${{ secrets.POSTIZ_INTEGRATION_IDS }}
+        run: |
+          SUMMARY="$(python3 scripts/publish_social.py --queue queue/posts.json --check-due)"
+          echo "$SUMMARY"
+          DUE_COUNT="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["due_count"])' "$SUMMARY")"
+          ANY_CREDS="$(python3 -c 'import json,sys; print("true" if json.loads(sys.argv[1])["any_credentials"] else "false")' "$SUMMARY")"
+          echo "due_count=$DUE_COUNT" >> "$GITHUB_OUTPUT"
+          echo "any_credentials=$ANY_CREDS" >> "$GITHUB_OUTPUT"
+          echo "summary=$SUMMARY" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node & FFmpeg (only if media resolution needed)
+        if: steps.check.outputs.due_count != '0' && (steps.check.outputs.any_credentials == 'true' || github.event.inputs.dry_run == 'true')
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Resolve or render MP4 & publish to GitHub Release (queue-media)
+        id: media
+        if: steps.check.outputs.due_count != '0' && (steps.check.outputs.any_credentials == 'true' || github.event.inputs.dry_run == 'true')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          mkdir -p dist/queue_media
+          URL_MAP="$(python3 - <<'PY'
+          import datetime as dt, json, os, pathlib, shutil, subprocess
+
+          data = json.loads(pathlib.Path("queue/posts.json").read_text(encoding="utf-8"))
+          repo = os.environ["GITHUB_REPOSITORY"]
+          dry = os.environ.get("DRY_RUN", "false") == "true"
+          now = dt.datetime.now(dt.timezone.utc)
+
+          def is_due(p):
+              if p.get("status") not in {"pending", "partial"}:
+                  return False
+              raw = p.get("publish_at")
+              if not raw:
+                  return True
+              val = raw.strip()
+              if val.endswith("Z"):
+                  val = val[:-1] + "+00:00"
+              t = dt.datetime.fromisoformat(val)
+              if t.tzinfo is None:
+                  t = t.replace(tzinfo=dt.timezone.utc)
+              return t.astimezone(dt.timezone.utc) <= now
+
+          url_map = {}
+          for post in data.get("posts", []):
+              if not is_due(post):
+                  continue
+              if post.get("video_url"):
+                  url_map[post["id"]] = post["video_url"]
+                  continue
+              out_name = post.get("output_name") or post["id"]
+              proj = post.get("project_dir") or ""
+              mp4_name = f"{out_name}.mp4"
+              if dry:
+                  url_map[post["id"]] = f"https://github.com/{repo}/releases/download/queue-media/{mp4_name}"
+                  continue
+
+              local_mp4 = pathlib.Path("dist/queue_media") / mp4_name
+              runs_json = subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/actions/workflows/render.yml/runs?status=success&per_page=15"],
+                  text=True,
+              )
+              downloaded = False
+              for run in json.loads(runs_json).get("workflow_runs", []):
+                  arts_json = subprocess.check_output(
+                      ["gh", "api", f"repos/{repo}/actions/runs/{run['id']}/artifacts"],
+                      text=True,
+                  )
+                  for art in json.loads(arts_json).get("artifacts", []):
+                      if art["name"] == f"{out_name}-mp4" and not art.get("expired"):
+                          subprocess.run(["gh", "run", "download", str(run["id"]), "-n", art["name"], "-D", "dist/queue_media"], check=True)
+                          found = list(pathlib.Path("dist/queue_media").rglob(mp4_name))
+                          if found:
+                              if found[0] != local_mp4:
+                                  shutil.move(str(found[0]), str(local_mp4))
+                              downloaded = True
+                              break
+                  if downloaded:
+                      break
+
+              if not downloaded and proj and pathlib.Path(proj).exists():
+                  subprocess.run(["npm", "ci", "--no-audit", "--no-fund"], check=True)
+                  if pathlib.Path(proj, "capture_shots.mjs").exists():
+                      subprocess.run(["node", f"{proj}/capture_shots.mjs"], check=True)
+                  raw_mp4 = pathlib.Path(f"dist/{out_name}_raw.mp4")
+                  subprocess.run(["npx", "hyperframes", "render", proj, "-c", "index.html", "-o", str(raw_mp4), "--resolution", "portrait", "--fps", "30"], check=True)
+                  subprocess.run([
+                      "ffmpeg", "-y", "-i", str(raw_mp4),
+                      "-vf", "scale=1080:1920:flags=lanczos,setsar=1",
+                      "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                      "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "320k", "-ar", "48000",
+                      str(local_mp4),
+                  ], check=True)
+
+              if local_mp4.exists():
+                  rel_check = subprocess.run(["gh", "release", "view", "queue-media"], capture_output=True)
+                  if rel_check.returncode != 0:
+                      subprocess.run([
+                          "gh", "release", "create", "queue-media",
+                          "--title", "Queue Media Assets",
+                          "--notes", "Temporary public MP4 assets for GitOps social publishing",
+                      ], check=True)
+                  subprocess.run(["gh", "release", "upload", "queue-media", str(local_mp4), "--clobber"], check=True)
+                  url_map[post["id"]] = f"https://github.com/{repo}/releases/download/queue-media/{mp4_name}"
+
+          print(json.dumps(url_map))
+          PY
+          )"
+          echo "url_map=$URL_MAP" >> "$GITHUB_OUTPUT"
+
+      - name: Publish due posts
+        if: steps.check.outputs.due_count != '0'
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_MODE: ${{ secrets.TIKTOK_MODE }}
+          POSTIZ_URL: ${{ secrets.POSTIZ_URL }}
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_INTEGRATION_IDS: ${{ secrets.POSTIZ_INTEGRATION_IDS }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python3 scripts/publish_social.py --queue queue/posts.json --video-url-map '${{ steps.media.outputs.url_map }}' --dry-run
+          else
+            python3 scripts/publish_social.py --queue queue/posts.json --video-url-map '${{ steps.media.outputs.url_map }}' --update-queue
+          fi
+
+      - name: Commit updated queue state
+        if: steps.check.outputs.due_count != '0' && github.event.inputs.dry_run != 'true'
+        run: |
+          if ! git diff --quiet queue/posts.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add queue/posts.json
+            git commit -m "chore(queue): update social publish statuses [skip ci]"
+            git push
+          fi

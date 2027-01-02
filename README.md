@@ -53,3 +53,16 @@ Herramientas instaladas en `/data/user/0/com.agy/files/videcoms` (y enlazadas en
      ```bash
      python3 scripts/auto_audio_mix.py mg_pwa_hf --force-search
      ```
+
+7. **Publicación automática GitOps (`queue/posts.json` + `scripts/publish_social.py` + `publish-queue.yml`)**
+   - Cola declarativa en [queue/posts.json](./queue/posts.json) con programación opcional (`publish_at` en UTC), plataformas (`instagram`, `facebook`, `tiktok`) y descripciones/hashtags por red.
+   - El workflow [.github/workflows/publish-queue.yml](./.github/workflows/publish-queue.yml) se dispara automáticamente al hacer push en `queue/**` o cada 2 horas por `schedule` (`cron`). Si el post no tiene `video_url` fija, toma el `.mp4` renderizado por `render.yml` y lo aloja gratis en el Release público `queue-media`.
+   - Modos gratuitos soportados en [scripts/publish_social.py](./scripts/publish_social.py) (vía GitHub Secrets):
+     - **Meta Graph API (`$0` para siempre):** `META_ACCESS_TOKEN`, `IG_USER_ID`, `FB_PAGE_ID` (y opcional `FB_PAGE_ACCESS_TOKEN`).
+     - **TikTok Content Posting API (`$0`):** `TIKTOK_ACCESS_TOKEN`, `TIKTOK_MODE` (`draft` para bandeja de borradores sin auditoría, o `direct` cuando TikTok apruebe tu app).
+     - **Alternativa open-source autoalojada tipo Metricool (Postiz):** `POSTIZ_URL`, `POSTIZ_API_KEY`, `POSTIZ_INTEGRATION_IDS` (JSON `{"instagram":"...", "facebook":"...", "tiktok":"..."}`).
+   - Prueba local en seco:
+     ```bash
+     python3 scripts/publish_social.py --queue queue/posts.json --check-due
+     python3 scripts/publish_social.py --queue queue/posts.json --video-url-map '{"2027-01-02-mototaxi-ola":"https://example.com/demo.mp4"}' --dry-run
+     ```
