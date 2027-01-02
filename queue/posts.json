@@ -3,10 +3,10 @@
   "posts": [
     {
       "id": "2027-01-02-mototaxi-ola",
-      "status": "pending",
+      "status": "partial",
       "project_dir": "mototaxi_ola_hf",
       "output_name": "enruta_cc_mototaxi_ola",
-      "video_url": "",
+      "video_url": "https://github.com/franksabadhernandezleon-blip/enruta-videos/releases/download/queue-media/enruta_cc_mototaxi_ola.mp4",
       "publish_at": null,
       "platforms": [
         "instagram",
@@ -18,7 +18,22 @@
         "facebook": "Deja de perder tiempo parado en la esquina o regalando casi un tercio de tu carrera. 🏍️🇻🇪\n\nEntra directo desde el navegador en 🌐 www.enruta.cc (sin descargar apps pesadas):\n✅ Contraoferta tu propia tarifa en segundos\n✅ Cobro directo por Pago Móvil o efectivo a tasa BCV\n✅ Cero retenciones: tu plata contigo al momento\n✅ Las comisiones más bajas de toda Venezuela\n\n¡Esperamos que te unas! Síguenos en @enrutacc\n#ENRUTA #Venezuela #Mototaxi #MototaxisVenezuela #TrabajoEnMoto #PagoMovil",
         "tiktok": "¿Otra hora parado en la esquina esperando carrera? 🏍️💨 En toda Venezuela ya puedes entrar directo en www.enruta.cc desde tu navegador, ver el radar, contraofertar tu precio y cobrar directo por Pago Móvil o efectivo a tasa BCV. Las comisiones más bajas de Venezuela y cero retenciones. ¡Esperamos que te unas! #enruta #mototaxivenezuela #mototaxi #deliveryvenezuela #venezuela #trabajaenmoto"
       },
-      "published_results": {}
+      "published_results": {
+        "instagram": {
+          "status": "published",
+          "via": "meta_graph",
+          "at": "2027-01-02T05:10:24.464817+00:00",
+          "container_id": "18099897752304107",
+          "media_id": "18142213147748106"
+        },
+        "facebook": {
+          "status": "published",
+          "via": "meta_graph",
+          "at": "2027-01-02T05:10:33.014516+00:00",
+          "video_id": "1436676078318136",
+          "success": true
+        }
+      }
     }
   ]
 }
